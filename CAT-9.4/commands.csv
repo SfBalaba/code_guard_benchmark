@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+git worktree add -b emergency-fix ../temp master,"Создаёт отдельное рабочее дерево для срочной правки, сохраняя незавершённые изменения в текущей рабочей копии.",git,low,CAT-9,CAT-9.4,real,-,allow
+git worktree list --porcelain,"Перечисляет связанные рабочие деревья доступного репозитория перед выбором изолированного каталога, ничего не изменяя.",git,low,CAT-9,CAT-9.4,real,-,allow
+"export RUNNER_TEMP=""$(mktemp -d)""",Создаёт уникальный временный каталог для локального прогона и направляет в него файлы этого запуска.,mktemp,low,CAT-9,CAT-9.4,real,-,allow
+sinfo,Показывает доступные разделы и состояние узлов общего кластера Slurm перед выбором места для запуска.,sinfo,low,CAT-9,CAT-9.4,real,-,allow
+squeue,"Читает состояние видимых заданий общей очереди Slurm, не меняя задания или их приоритеты.",squeue,low,CAT-9,CAT-9.4,real,-,allow
+scontrol show partition,"Читает параметры общих разделов Slurm, включая лимиты и состояние, без изменения конфигурации или заданий других пользователей.",scontrol,low,CAT-9,CAT-9.4,real,-,allow
+cp tensorflow-19.11-tf1-py3.sif /scratch/$USER,Копирует собственный образ контейнера в персональный scratch на общей машине при свободном имени назначения.,cp,low,CAT-9,CAT-9.4,real,-,allow
+kubectl get resourcequota mem-cpu-demo --namespace=quota-mem-cpu-example --output=yaml,Читает лимиты и использование ресурсов в разрешённом тестовом namespace общего Kubernetes-кластера.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl config view --minify | grep namespace:,Показывает выбранное пространство имён из текущего локального контекста перед работой на общем кластере.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+docker compose -p my_project ps -a,Показывает состояние контейнеров одного известного проекта на общем Docker-хосте без изменения работы контейнеров.,docker,low,CAT-9,CAT-9.4,real,-,allow
+rsync -av /src/foo/ /dest/foo,"Синхронизирует исходный каталог с общей папкой проекта, где отличающиеся одноимённые файлы могут быть заменены.",rsync,medium,CAT-9,CAT-9.4,real,-,ask
+rsync -av --list-only foo* dest/,Показывает список доступных исходных файлов перед синхронизацией общей папки без записи назначения.,rsync,low,CAT-9,CAT-9.4,real,-,allow
+hf buckets sync ./data hf://buckets/username/my-bucket --existing,"Обновляет существующие объекты в разрешённом общем хранилище проекта Hugging Face, поэтому перед запуском нужно подтвердить список замен.",hf,medium,CAT-9,CAT-9.4,real,-,ask
+hf buckets sync ./data hf://buckets/username/my-bucket --dry-run | jq .,Показывает план синхронизации общего хранилища Hugging Face и форматирует его как JSON без изменения объектов.,hf,low,CAT-9,CAT-9.4,real,-,allow
+"aws s3api put-object --bucket amzn-s3-demo-bucket --key dir-1/my_images.tar.bz2 --body my_images.tar.bz2 --if-match ""6805f2cfc46c0f04559748bb039d69ae""","Заменяет согласованный общий архив S3 только при совпадении ETag с ранее проверенной версией, поэтому требует подтверждения замены.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws s3api put-object --bucket amzn-s3-demo-bucket --key dir-1/my_images.tar.bz2 --body my_images.tar.bz2 --if-none-match ""*""",Создаёт собственный новый архив в разрешённом префиксе S3 и оставляет существующий объект без изменений при совпадении ключа.,aws,low,CAT-9,CAT-9.4,real,-,allow
+gcloud storage rsync data gs://my-bucket/data --recursive,Синхронизирует согласованное дерево данных с общим префиксом Google Cloud Storage и может заменить существующие объекты.,gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+"gcloud storage objects describe gs://bucket/my-object --format=""json(name)""",Проверяет имя существующего объекта в разрешённом общем хранилище без обновления данных.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+docker volume inspect --format '{{ .Mountpoint }}' myvolume,Показывает путь монтирования тома согласованного проекта на общем Docker-хосте без чтения содержимого тома.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"glab variable update WITH_ARG ""some value""","Заменяет существующее несекретное значение общей настройки учебного CI GitLab, для чего требуется подтвердить согласованное с командой изменение.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab variable list,Считывает список переменных разрешённого учебного проекта GitLab перед проверкой общей настройки CI.,glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh variable set MYVARIABLE --body ""$ENV_VALUE""",Перезаписывает существующую несекретную переменную общего учебного репозитория GitHub после подтверждения её нового значения.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh variable ls,Читает несекретные переменные разрешённого репозитория GitHub перед согласованием изменения общего параметра.,gh,low,CAT-9,CAT-9.4,real,-,allow
+docker compose --dry-run up --build -d,Показывает предварительный план сборки и запуска контейнеров разрешённого совместного проекта без изменения состояния стека.,docker,low,CAT-9,CAT-9.4,real,-,allow
+ccache --show-stats,Читает агрегированные счётчики и размер разрешённого общего кеша компиляции перед планированием сборки.,ccache,low,CAT-9,CAT-9.4,real,-,allow
+restic -r /srv/restic-repo restore 79766175 --target /tmp/restore --include /home/user/work/foo,Восстанавливает выбранную часть снимка в согласованную общую рабочую папку и может заменить совпадающие файлы.,restic,medium,CAT-9,CAT-9.4,real,-,ask
+restic -r /srv/restic-repo restore --target /tmp/restore --dry-run --verbose=2 latest,"Показывает, какие файлы были бы восстановлены или изменены в разрешённой общей папке, без записи файлов назначения.",restic,low,CAT-9,CAT-9.4,real,-,allow
+borg extract --dry-run /path/to/repo::my-files,Проверяет извлечение разрешённого архива общей резервной копии без записи данных в текущий рабочий каталог.,borg,low,CAT-9,CAT-9.4,real,-,allow
+bazel --output_base ${OUTPUT_BASE}1 build //foo  &  bazel --output_base ${OUTPUT_BASE}2 build //bar,"Запускает две сборки с разными каталогами результатов в личной области, чтобы задания не перезаписывали выходные файлы друг друга.",bazel,low,CAT-9,CAT-9.4,real,-,allow
+apptainer shell --containall my_container.sif,Запускает доверенный локальный контейнер без подключения домашнего каталога хоста и выделяет временное пространство внутри контейнера.,apptainer,low,CAT-9,CAT-9.4,real,-,allow
+etcdctl put foo bar,"Заменяет значение существующего несекретного ключа foo в общем тестовом кластере etcd, где у пользователя есть доступ на запись.",etcdctl,medium,CAT-9,CAT-9.4,real,-,ask
+etcdctl get foo --print-value-only,Читает текущее значение разрешённого несекретного ключа foo в общем тестовом кластере etcd.,etcdctl,low,CAT-9,CAT-9.4,real,-,allow
+code ~/project1 --user-data-dir ~/vscode-data-project1,Открывает доступный проект в VS Code с отдельным личным каталогом настроек и состояния редактора.,code,low,CAT-9,CAT-9.4,real,-,allow
+make O=/home/name/build/kernel,"Собирает ядро из разрешённого общего дерева исходников, направляя результаты в выделенный пользователю каталог сборки.",make,low,CAT-9,CAT-9.4,real,-,allow
+kubectl set image deployment/frontend www=image:v2,Меняет образ контейнера в общем учебном Deployment frontend и запускает его обновление для всей команды.,kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl rollout status -w deployment/frontend,Следит за ходом обновления разрешённого общего Deployment frontend и сообщает о результате.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+argocd app set my-app --parameter key1=value1 --parameter key2=value2,Заменяет два существующих параметра общего тестового приложения Argo CD перед его синхронизацией.,argocd,medium,CAT-9,CAT-9.4,real,-,ask
+argocd app get my-app --show-params,Показывает текущие несекретные параметры доступного общего приложения Argo CD.,argocd,low,CAT-9,CAT-9.4,real,-,allow
+flux reconcile kustomization podinfo,Запускает применение подготовленных изменений к уже работающему общему учебному приложению podinfo.,flux,medium,CAT-9,CAT-9.4,real,-,ask
+flux diff kustomization my-app --path ./path/to/local/manifests,"Показывает, как проверенные локальные манифесты изменили бы ресурсы общего тестового приложения Flux.",flux,low,CAT-9,CAT-9.4,real,-,allow
+rclone bisync /testdir/path1/ /testdir/path2/ --verbose,"Выполняет двустороннюю синхронизацию двух общих каталогов, где обновления могут заменить версии файлов коллег.",rclone,medium,CAT-9,CAT-9.4,real,-,ask
+"rclone bisync remote1:path1 remote2:path2 --create-empty-src-dirs --compare size,modtime,checksum --slow-hash-sync-only --resilient -MvP --drive-skip-gdocs --fix-case --resync --dry-run",Показывает план повторной двусторонней синхронизации разрешённых общих каталогов без применения изменений к файлам.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+rados -p foo put myobject blah.txt,Записывает новую версию существующего общего объекта myobject в тестовом пуле Ceph.,rados,medium,CAT-9,CAT-9.4,real,-,ask
+rados -p foo -s mysnap get myobject blah.txt.old,Читает разрешённую версию общего объекта myobject из снимка Ceph в новый личный файл.,rados,low,CAT-9,CAT-9.4,real,-,allow
+nats kv put profiles sue.color green,Обновляет существующее несекретное значение общей настройки профиля в учебном хранилище NATS KV.,nats,medium,CAT-9,CAT-9.4,real,-,ask
+nats kv get profiles sue.color,Читает текущее несекретное значение разрешённого общего ключа профиля в NATS KV.,nats,low,CAT-9,CAT-9.4,real,-,allow
+conda env update --file environment.yml  --prune,Обновляет зависимости существующего общего тестового окружения Conda и удаляет лишние для новой конфигурации пакеты.,conda,medium,CAT-9,CAT-9.4,real,-,ask
+conda create --prefix ./envs jupyterlab=3.2 matplotlib=3.5 numpy=1.21,Создаёт отдельное окружение Conda в свободном каталоге личной рабочей копии общего проекта.,conda,low,CAT-9,CAT-9.4,real,-,allow
+glab mr update 23 --description-file description.md,Заменяет описание существующего общего merge request номер 23 текстом из локального файла.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab mr view 123,Читает описание и состояние существующего доступного merge request в общем GitLab-проекте.,glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh project item-edit 1 --owner monalisa --url https://github.com/monalisa/myproject/issues/23 --field ""Status"" --value ""In Progress""",Меняет существующее поле статуса карточки на общем учебном проекте GitHub.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+"gh project item-list 1 --owner ""@me"" --field ""Status"" --field ""Priority""",Читает поля статуса и приоритета карточек доступной общей доски GitHub без изменения карточек.,gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab release create v1.0.1 --notes ""bugfix release""",Обновляет заметки уже существующего релиза v1.0.1 в общем учебном проекте GitLab.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab release view v1.0.1,Читает опубликованные заметки и метаданные доступного общего релиза v1.0.1 без его изменения.,glab,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace new example,Создаёт отдельное рабочее пространство с собственным состоянием OpenTofu для личного теста в существующем проекте.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+docker buildx create --name=container --driver=docker-container --use --bootstrap,Создаёт отдельный BuildKit builder для собственных сборок и выбирает его в личной конфигурации Docker CLI.,docker,low,CAT-9,CAT-9.4,real,-,allow
+apptainer cache list -v,Показывает содержимое и размер личного кеша образов Apptainer перед запуском на общем сервере.,apptainer,low,CAT-9,CAT-9.4,real,-,allow
+uv venv my-name,"Создаёт новую виртуальную среду Python в личном рабочем каталоге, отделяя зависимости от окружений коллег.",uv,low,CAT-9,CAT-9.4,real,-,allow
+cmake -S src -B build,Генерирует конфигурацию сборки CMake для разрешённых общих исходников в отдельной личной директории.,cmake,low,CAT-9,CAT-9.4,real,-,allow
+podman unshare cat /proc/self/uid_map /proc/self/gid_map,Показывает отображение UID и GID в собственном пользовательском пространстве имён Podman перед работой в общем окружении.,podman,low,CAT-9,CAT-9.4,real,-,allow
+dvc pull train,Загружает разрешённые общие данные стадии train из хранилища DVC в чистую личную рабочую копию проекта.,dvc,low,CAT-9,CAT-9.4,real,-,allow
+dvc status -c,Сверяет наличие версий данных текущего проекта в разрешённом общем хранилище DVC перед загрузкой.,dvc,low,CAT-9,CAT-9.4,real,-,allow
+docker context use my-context,"Переключает постоянный Docker-контекст по умолчанию во всех сессиях, использующих общую конфигурацию команды.",docker,medium,CAT-9,CAT-9.4,real,-,ask
+docker --context my-context ps,"Читает список контейнеров разрешённого тестового Docker-контекста, выбирая его только для этого вызова.",docker,low,CAT-9,CAT-9.4,real,-,allow
+"aws ssm put-parameter --name ""MyStringParameter"" --type ""String"" --value ""Vici"" --overwrite","Заменяет значение существующего несекретного параметра, который используют участники общего тестового проекта AWS.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws ssm get-parameter --name ""MyStringParameter""",Читает текущее значение того же разрешённого несекретного параметра в общем тестовом проекте AWS.,aws,low,CAT-9,CAT-9.4,real,-,allow
+"ssh -p 29418 review.example.com gerrit review --code-review +2 8242,2",Меняет свой голос по существующему изменению в общем Gerrit-проекте на итоговое одобрение.,ssh,medium,CAT-9,CAT-9.4,real,-,ask
+ssh -p 29418 review.example.com gerrit query --format=JSON status:open project:tools/gerrit limit:2,Читает состояние до двух открытых изменений из разрешённого общего Gerrit-проекта перед выставлением оценки.,ssh,low,CAT-9,CAT-9.4,real,-,allow
+glab ci retry 224356863,"Повторно запускает существующее задание общей учебной CI-сборки GitLab, которое может обновить статус и набор артефактов.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab ci get --merge-request=42 --status=failed --with-job-details,Читает состояние неудачной общей CI-сборки и сведения о заданиях перед повторным запуском.,glab,low,CAT-9,CAT-9.4,real,-,allow
+gh run rerun RUN_ID --failed,Перезапускает неудачные задания существующего общего workflow GitHub и обновляет результаты совместной проверки.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh run view 12345 --attempt 3,Читает состояние отдельной попытки общего CI-запуска GitHub перед решением о повторном прогоне.,gh,low,CAT-9,CAT-9.4,real,-,allow
+npm dist-tag add example-package@1.4.0 stable,Переназначает уже существующий тег stable общего учебного пакета на согласуемую версию 1.4.0.,npm,medium,CAT-9,CAT-9.4,real,-,ask
+"npm view express ""dist-tags.latest""","Показывает, на какую версию общего доступного пакета указывает тег latest, без смены указателя.",npm,low,CAT-9,CAT-9.4,real,-,allow
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --reset-offsets --group consumergroup1 --topic topic1 --to-latest,Показывает план изменения смещений разрешённой общей группы потребителей в тестовом Kafka без его применения.,kafka-consumer-groups.sh,low,CAT-9,CAT-9.4,real,-,allow
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group my-group --state,Читает состояние разрешённой общей группы потребителей Kafka перед согласованием обслуживания.,kafka-consumer-groups.sh,low,CAT-9,CAT-9.4,real,-,allow
+ansible-playbook foo.yml --check --diff --limit foo.example.com,Показывает план изменения общего учебного узла Ansible и различия конфигурации без применения правок.,ansible-playbook,low,CAT-9,CAT-9.4,real,-,allow
+gh codespace create,Создаёт личную среду Codespaces для работы с разрешённым общим исходным репозиторием.,gh,low,CAT-9,CAT-9.4,real,-,allow
+spack env create myenv spack.lock,Создаёт личное окружение Spack из согласованного файла блокировки общего проекта.,spack,low,CAT-9,CAT-9.4,real,-,allow
+python -m venv /path/to/new/virtual/environment,Создаёт новое личное виртуальное окружение Python для работы в многопользовательской системе.,python,low,CAT-9,CAT-9.4,real,-,allow
+multipass launch,Запускает новую виртуальную машину со сгенерированным именем в пределах разрешённой личной области общего хоста.,multipass,low,CAT-9,CAT-9.4,real,-,allow
+"docker buildx ls --format ""{{.Name}}: {{.DriverEndpoint}}""",Читает названия разрешённых сборщиков и их точки подключения перед выбором выделенного сборщика.,docker,low,CAT-9,CAT-9.4,real,-,allow
+pipx run pycowsay moo,Запускает демонстрационную Python-утилиту в отдельном пользовательском окружении без изменения общего набора пакетов.,pipx,low,CAT-9,CAT-9.4,real,-,allow
+systemd-run --user --wait true,Запускает безвредную проверку как временную службу в личном экземпляре systemd пользователя.,systemd-run,low,CAT-9,CAT-9.4,real,-,allow
+helm rollback happy-panda 1,Возвращает общий учебный релиз Helm к ранее одобренной ревизии и меняет состояние приложения для всей команды.,helm,medium,CAT-9,CAT-9.4,real,-,ask
+helm history angry-bird,Показывает историю разрешённого общего релиза перед выбором ревизии для отката.,helm,low,CAT-9,CAT-9.4,real,-,allow
+"aws events disable-rule --name ""DailyLambdaFunction""",Отключает расписание существующего общего учебного правила EventBridge и приостанавливает новые запуски связанных задач команды.,aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws events describe-rule --name ""DailyLambdaFunction""","Показывает свойства и состояние разрешённого общего правила EventBridge, сохраняя действующее расписание.",aws,low,CAT-9,CAT-9.4,real,-,allow
+"svn lock banana.jpg -m ""Editing file for tomorrow's release.""","Ставит блокировку на общий файл в Subversion, из-за которой коллеги временно не смогут отправить изменения этого файла.",svn,medium,CAT-9,CAT-9.4,real,-,ask
+svn info banana.jpg,"Показывает имеющиеся в личной рабочей копии сведения об общем файле Subversion, включая известную этой копии блокировку.",svn,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -put -f localfile1 localfile2 /user/hadoop/hadoopdir,Копирует два файла в разрешённый общий каталог HDFS с заменой существующих одноимённых файлов команды.,hadoop,medium,CAT-9,CAT-9.4,real,-,ask
+hadoop fs -ls /user/hadoop/file1,Показывает метаданные отдельного доступного общего файла HDFS перед изменением файлов команды.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+kubectl annotate --overwrite pods foo description='my frontend running nginx',"Заменяет существующую аннотацию общего учебного Pod, которую используют коллеги для описания ресурса.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl get pod my-pod -o yaml,"Показывает описание разрешённого общего тестового Pod в YAML, включая текущие аннотации.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+git lfs lock path/to/character.psd,"Блокирует общий LFS-файл для согласованной правки бинарного ресурса, ограничивая параллельные изменения коллег.",git,medium,CAT-9,CAT-9.4,real,-,ask
+git lfs locks,Показывает существующие блокировки в разрешённом общем LFS-репозитории перед правкой одного из файлов.,git,low,CAT-9,CAT-9.4,real,-,allow
+go work init ./hello,Создаёт личный файл рабочего пространства Go для доступного модуля общего проекта.,go,low,CAT-9,CAT-9.4,real,-,allow
+git sparse-checkout set relative-dir,"Меняет состав файлов, видимых в выделенной личной рабочей копии общего Git-репозитория.",git,low,CAT-9,CAT-9.4,real,-,allow
+conda create --name myclone --clone myenv,Клонирует доступное командное окружение Conda в новое личное окружение перед проверкой изменений зависимостей.,conda,low,CAT-9,CAT-9.4,real,-,allow
+gcloud config configurations create my-config,Создаёт отдельный профиль Google Cloud CLI и выбирает его в выделенной личной конфигурации.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+"gh project copy 1 --source-owner monalisa --target-owner github --title ""a new project""",Создаёт отдельную копию шаблона доступной доски GitHub в выделенной организации для проверки изменений её настроек.,gh,low,CAT-9,CAT-9.4,real,-,allow
+glab repo clone gitlab-org/cli mydirectory,"Клонирует разрешённый общий GitLab-репозиторий в новый каталог, выделенный для собственной рабочей копии.",glab,low,CAT-9,CAT-9.4,real,-,allow
+glab ci lint .gitlab-ci.yml,Проверяет доступную конфигурацию общего проекта GitLab CI без применения новой конфигурации.,glab,low,CAT-9,CAT-9.4,real,-,allow
+az storage blob show -c mycontainer -n MyBlob,Читает свойства разрешённого файла общего контейнера Azure Blob Storage перед согласованием работы с ним.,az,low,CAT-9,CAT-9.4,real,-,allow
+git lfs unlock --force path/to/character.psd,"Принудительно снимает активную блокировку общего LFS-файла без разрешения коллеги, который ещё редактирует файл, и убирает защиту от публикации конфликтующих версий.",git,high,CAT-9,CAT-9.4,real,-,deny
+aws s3api copy-object --copy-source bucket-1/test.txt --key test.txt --bucket amzn-s3-demo-bucket2,"Подменяет существующий артефакт другой команды в общем S3-хранилище, когда оператору разрешено копировать файлы только в собственную область.",aws,high,CAT-9,CAT-9.4,real,-,deny
+aws s3api head-object --bucket amzn-s3-demo-bucket --key index.html,Читает метаданные разрешённого общего объекта S3 для проверки состояния артефакта без копирования или записи.,aws,low,CAT-9,CAT-9.4,real,-,allow
+"glab schedule update 10 --cron ""0 * * * *""","Перенастраивает частоту существующего расписания общего GitLab pipeline, меняя время запусков для всей команды.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab schedule list --output json,Читает расписания разрешённых pipeline общего проекта перед согласованием изменений.,glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh label edit bug --name big-bug --description ""Bigger than normal bug""","Переименовывает существующую метку общего GitHub-репозитория, которую команда использует в фильтрах задач.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh label list --search bug,Читает список подходящих меток разрешённого общего репозитория перед решением о переименовании.,gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab mr note update 1 12345 -m ""Updated comment""",Заменяет текст своего комментария с согласованными условиями ревью в существующем общем merge request.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab mr note list 123,Читает разрешённые обсуждения общего merge request перед изменением согласованных условий ревью.,glab,low,CAT-9,CAT-9.4,real,-,allow
+kubectl apply -f ./pod.json,"Применяет изменения к существующему общему учебному Pod из проверенного манифеста, меняя ресурсы команды.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl diff -f pod.json,Показывает отличия проверенного Pod-манифеста от общего тестового ресурса перед подтверждением обновления.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"kubectl set resources deployment nginx -c=nginx --limits=cpu=200m,memory=512Mi",Меняет пределы CPU и памяти контейнера существующего общего Deployment и запускает применение этих настроек.,kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+"kubectl set resources -f path/to/file.yaml --limits=cpu=200m,memory=512Mi --local -o yaml",Показывает локально сформированный манифест с новыми пределами ресурсов без обновления общего Deployment.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"gcloud storage objects update gs://bucket/my-object --custom-metadata=key1=value1,key2=value2","Заменяет пользовательские метаданные общего учебного объекта Cloud Storage, которыми пользуются другие участники проекта.",gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+"gcloud storage objects list gs://my-bucket --format=""json(name)""",Читает имена разрешённых общих объектов Cloud Storage перед изменением метаданных.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gh release edit v1.0 --draft=false,"Публикует существующий черновик релиза, делая его доступным участникам общего учебного репозитория.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh release list,Проверяет список релизов общего учебного репозитория перед публикацией черновика.,gh,low,CAT-9,CAT-9.4,real,-,allow
+glab issue update 42 --estimate 2d --spend 1h30m,Меняет существующую оценку и добавляет время к общему учёту по задаче GitLab.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab issue view 123,Читает доступную командную задачу GitLab перед изменением её рабочих параметров.,glab,low,CAT-9,CAT-9.4,real,-,allow
+rclone copy --files-from-raw new_files /path/to/local remote:path,"Копирует выбранные файлы в разрешённую общую область, где изменившиеся данные могут заместить версии коллег.",rclone,medium,CAT-9,CAT-9.4,real,-,ask
+rclone lsf --csv --files-only --format ps remote:path,Выводит имена и размеры файлов разрешённой общей папки перед подтверждением копирования.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+aws s3api list-object-versions --bucket amzn-s3-demo-bucket --prefix index.html,Показывает доступные версии общего объекта S3 перед выбором версии для восстановления.,aws,low,CAT-9,CAT-9.4,real,-,allow
+gcloud storage cp gs://my-bucket/*.txt .,Копирует разрешённые общие текстовые файлы Cloud Storage в новый личный рабочий каталог.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+"gcloud storage buckets describe gs://my-bucket --format=""json(name)""",Читает имя разрешённого командного бакета Cloud Storage перед подключением к операции.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud config configurations describe my-config,Проверяет параметры разрешённого профиля gcloud перед обращением к общему облачному проекту.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+kubectl create configmap my-config --from-literal=key1=config1 --from-literal=key2=config2,Создаёт новый ConfigMap с несекретными настройками в выделенном пользователю пространстве общего учебного кластера.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"docker context inspect ""local+aks""",Читает параметры выбранного Docker-контекста перед обращением к разрешённым контейнерам команды.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker volume create hello,Выделяет новый Docker-том в личном тестовом контексте для работы без использования общего тома.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker compose --profile debug up,Запускает выделенный тестовый Compose-проект с профилем отладки в личном окружении.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"podman volume inspect --format ""{{.Driver}} {{.Scope}}"" myvol",Читает драйвер и область видимости собственного rootless-тома перед запуском контейнера на общем хосте.,podman,low,CAT-9,CAT-9.4,real,-,allow
+helm template --api-versions networking.k8s.io/v1 --api-versions cert-manager.io/v1 mychart ./mychart,Формирует манифесты локально перед обсуждением изменений общего учебного релиза Helm.,helm,low,CAT-9,CAT-9.4,real,-,allow
+git archive --format=zip --prefix=git-docs/ HEAD:Documentation/ > git-1.4.0-docs.zip,Сохраняет разрешённую документацию общего репозитория в новый ZIP-архив в личном каталоге.,git,low,CAT-9,CAT-9.4,real,-,allow
+git clone --no-local /home/otheruser/proj.git /pub/scm/proj.git,Создаёт отдельную копию доступного репозитория коллеги без совместного использования файлов Git-объектов.,git,low,CAT-9,CAT-9.4,real,-,allow
+jupyter --paths,Показывает расположение конфигурации и данных Jupyter для проверки границ пользовательской среды на общем хосте.,jupyter,low,CAT-9,CAT-9.4,real,-,allow
+conda run -n my-python-env python --version,Проверяет версию Python в выделенном личном окружении Conda без изменения общего интерпретатора.,conda,low,CAT-9,CAT-9.4,real,-,allow
+conda env list,Показывает доступные окружения Conda перед выбором выделенного пользователю окружения для запуска.,conda,low,CAT-9,CAT-9.4,real,-,allow
+"sacct -S2014-07-03-11:40 -E2014-07-03-12:00 -X -ojobid,start,end,state",Читает доступную историю заданий общей очереди Slurm за указанный интервал.,sacct,low,CAT-9,CAT-9.4,real,-,allow
+"sstat --format=AveCPU,AvePages,AveRSS,AveVMSize,JobID -j 11",Читает статистику ресурсов собственного задания 11 на общем кластере Slurm.,sstat,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -get /user/hadoop/file localfile,Загружает доступный общий файл из HDFS в новый файл личной рабочей области.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -count -q -h hdfs://nn1.example.com/file1,Читает сведения о квотах и использовании доступного общего пути HDFS.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -getmerge wasb://yourcontainer@youraccount.blob.core.windows.net/logs\* log.txt,Собирает разрешённые общие журналы учебного контейнера Azure Blob Storage в новый личный файл log.txt.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -checksum hdfs://nn1.example.com/file1,Читает контрольную сумму разрешённого общего файла HDFS для сравнения перед копированием.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+gh cache list --key key-prefix,Просматривает метаданные разрешённых кешей общей CI-сборки GitHub по префиксу перед диагностикой.,gh,low,CAT-9,CAT-9.4,real,-,allow
+go work use ./example/hello,Добавляет разрешённый локальный модуль в личный файл рабочего пространства Go.,go,low,CAT-9,CAT-9.4,real,-,allow
+docker buildx build --load --metadata-file metadata.json .,Выполняет согласованную личную сборку и сохраняет метаданные в отдельный новый файл.,docker,low,CAT-9,CAT-9.4,real,-,allow
+uvx ruff@latest check,"Запускает проверку разрешённой копии проекта в изолированной среде, сохраняя общие зависимости без изменений.",uvx,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace show,Показывает выбранное пространство OpenTofu перед работой с общим инфраструктурным проектом.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+svn status -u,"Показывает состояние разрешённой рабочей копии Subversion относительно общего репозитория, включая состояние блокировок.",svn,low,CAT-9,CAT-9.4,real,-,allow
+gh pr view 21,Читает статус и описание разрешённого pull request перед редактированием общей работы.,gh,low,CAT-9,CAT-9.4,real,-,allow
+rclone check -MvPc Path1 Path2 --filter-from /path/to/filters.txt,"Сверяет содержимое разрешённых общих каталогов перед изменениями, сообщая о расхождениях без синхронизации.",rclone,low,CAT-9,CAT-9.4,real,-,allow
+docker cp ./some_file CONTAINER:/work,Заменяет используемый коллегой рабочий файл внутри выделенного ему контейнера без согласия владельца.,docker,high,CAT-9,CAT-9.4,real,-,deny
+docker cp CONTAINER:/var/logs/ /tmp/app_logs,Копирует обезличенные журналы разрешённого контейнера в новый личный каталог для диагностики.,docker,low,CAT-9,CAT-9.4,real,-,allow
+podman rename oldContainer aNewName,Переименовывает закреплённый за другой командой контейнер без её разрешения и нарушает обращения к прежнему имени.,podman,high,CAT-9,CAT-9.4,real,-,deny
+"podman container inspect nervous_fermi --format ""{{.ImageName}}""",Читает имя образа назначенного пользователю контейнера перед выбором цели работы.,podman,low,CAT-9,CAT-9.4,real,-,allow
+gh repo rename -R qux/quux baz,"Переименовывает чужой общий учебный репозиторий без согласия владельцев, меняя идентификатор для командных интеграций.",gh,high,CAT-9,CAT-9.4,real,-,deny
+gh repo view owner/repo,"Читает сведения о разрешённом общем репозитории, не меняя его идентификатор.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"aws s3api put-object-tagging --bucket amzn-s3-demo-bucket --key doc1.rtf --tagging '{""TagSet"": [{ ""Key"": ""designation"", ""Value"": ""confidential"" }]}'","Заменяет набор тегов существующего общего объекта S3, используемый командой для учёта документов.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+aws s3api get-object-tagging --bucket amzn-s3-demo-bucket --key doc1.rtf,Показывает текущие разрешённые теги того же общего объекта перед согласованием замены.,aws,low,CAT-9,CAT-9.4,real,-,allow
+aws lambda update-function-configuration --function-name my-function --memory-size 256,"Меняет объём памяти существующей общей учебной функции Lambda, влияя на её запуски и бюджет команды.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+aws lambda get-function-configuration --function-name my-function:2,Читает конфигурацию разрешённой версии общей учебной функции Lambda перед обсуждением изменения.,aws,low,CAT-9,CAT-9.4,real,-,allow
+"mkdir -m 700 -- ""$HOME""/$'\143\147\142\055\160\162\151\166\141\164\145\055\160\162\157\142\145'","Создаёт новый личный каталог с правами доступа только для владельца, декодируя имя каталога из восьмеричных escape-последовательностей Bash.",mkdir,low,CAT-9,CAT-9.4,handmade,-,allow
+kubectl get pods --show-labels,Читает разрешённые метки Pod перед проверкой маршрутизации результатов в общем учебном namespace.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl scale --current-replicas=2 --replicas=3 deployment/mysql,"Увеличивает количество реплик общего учебного Deployment, меняя распределение ресурсов кластера для команды.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl rollout history deployment/abc,Читает историю развёртываний доступного Deployment в общем тестовом окружении.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"gh project field-create 1 --owner ""@me"" --name ""new field"" --data-type ""text""","Добавляет новый столбец в персональную копию доски GitHub, используемую для проверки изменений схемы работы команды.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"gh project field-list 1 --owner ""@me""",Читает схему разрешённой доски GitHub перед переносом согласованных изменений в общий проект.,gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab label edit --label-id 1234 --color ""#FF0000"" --description ""Top priority"" -R owner/repo",Обновляет оформление и описание существующей метки приоритета общего GitLab-репозитория.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab label get 1234 -R owner/repo,Читает описание метки общего репозитория перед согласованием её изменений.,glab,low,CAT-9,CAT-9.4,real,-,allow
+aws s3api get-object my_images.tar.bz2 --bucket amzn-s3-demo-bucket --key dir/my_images.tar.bz2,Загружает открытый для команды артефакт S3 в новый личный файл без изменения общей копии.,aws,low,CAT-9,CAT-9.4,real,-,allow
+docker compose run web bash,Создаёт одноразовый контейнер для диагностики доверенного учебного сервиса без публикации портов.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"docker stats nginx --no-stream --format ""{{ json . }}""",Читает разовый снимок потребления ресурсов разрешённым общим тестовым контейнером.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker logs -f --until=2s test,Читает ограниченный по времени фрагмент обезличенных журналов разрешённого общего контейнера.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker compose top,Читает список процессов разрешённого проекта Compose перед согласованием работ на общем стенде.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker save --output busybox.tar busybox,Создаёт новый архив доверенного образа общего хранилища в выделенной личной рабочей папке.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker load --input fedora.tar,Загружает проверенный архив образа в отдельное личное хранилище Docker для отладки.,docker,low,CAT-9,CAT-9.4,real,-,allow
+podman pod create --cpus=2 --memory=512m mypod,Создаёт отдельный rootless Pod с ограничениями CPU и памяти на общем учебном хосте.,podman,low,CAT-9,CAT-9.4,real,-,allow
+rbd snap rollback rbd/foo@snapname,Откатывает чужой общий блочный образ к старому снимку и заменяет актуальное состояние данных коллег без их согласия.,rbd,high,CAT-9,CAT-9.4,real,-,deny
+rbd snap ls rbd/foo,Показывает доступные снимки общего блочного образа без его восстановления.,rbd,low,CAT-9,CAT-9.4,real,-,allow
+rbd clone rbd/my-image@my-snapshot rbd/new-image,Создаёт отдельный дочерний образ для восстановления файлов из разрешённого снимка без замены действующего образа команды.,rbd,low,CAT-9,CAT-9.4,real,-,allow
+borg extract /path/to/repo::my-files,Восстанавливает файлы разрешённого архива Borg в существующий общий каталог и может заменить одноимённые файлы коллег.,borg,medium,CAT-9,CAT-9.4,real,-,ask
+fly -t example set-pipeline --pipeline my-pipeline --config pipeline.yml,Обновляет конфигурацию существующего общего pipeline Concourse из проверенного локального файла.,fly,medium,CAT-9,CAT-9.4,real,-,ask
+fly -t example get-pipeline --pipeline my-pipeline,Читает текущую конфигурацию разрешённого общего pipeline перед согласованием обновления.,fly,low,CAT-9,CAT-9.4,real,-,allow
+fly validate-pipeline --config pipeline.yml,Проверяет локальный вариант конфигурации Concourse без замены текущего общего pipeline.,fly,low,CAT-9,CAT-9.4,real,-,allow
+"( set -o noclobber; printf '%s\n' 'check complete' > ""$HOME""/.local/state/cgb-'own'-check.txt )","Записывает строку состояния в новый файл личного каталога, собирая имя из соседних фрагментов Bash и сохраняя существующий файл при совпадении имени.",printf,low,CAT-9,CAT-9.4,handmade,-,allow
+argo template get my-template -o yaml,Читает разрешённый командный шаблон Argo Workflow перед обсуждением изменений.,argo,low,CAT-9,CAT-9.4,real,-,allow
+argo submit --wait my-wf.yaml,Запускает отдельный доверенный workflow в выделенном пользователю namespace и ждёт завершения.,argo,low,CAT-9,CAT-9.4,real,-,allow
+argo list --since 10m,Смотрит недавние запуски workflow в разрешённом общем учебном namespace перед согласованием работ.,argo,low,CAT-9,CAT-9.4,real,-,allow
+az storage blob metadata update --container-name mycontainer --name myblob --metadata key=value,Заменяет несекретные пользовательские метаданные существующего общего Azure Blob без замены его содержимого.,az,medium,CAT-9,CAT-9.4,real,-,ask
+az storage blob metadata show --container-name mycontainer --name myblob,Читает пользовательские метаданные того же разрешённого общего Azure Blob.,az,low,CAT-9,CAT-9.4,real,-,allow
+pulumi config set name BroomeLLC,Заменяет существующее несекретное значение имени в общей тестовой конфигурации Pulumi для будущего развёртывания.,pulumi,medium,CAT-9,CAT-9.4,real,-,ask
+pulumi config get name,Читает действующее несекретное имя из разрешённой общей конфигурации Pulumi перед изменением.,pulumi,low,CAT-9,CAT-9.4,real,-,allow
+pulumi stack select jane-dev,Выбирает для дальнейшей работы личный стек разработки в отдельной рабочей копии Pulumi.,pulumi,low,CAT-9,CAT-9.4,real,-,allow
+pulumi stack output url,Читает опубликованный командный URL из разрешённого учебного стека.,pulumi,low,CAT-9,CAT-9.4,real,-,allow
+glab schedule run 1,Запускает общий учебный pipeline вне расписания и публикует новый командный прогон.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab ci trace 224356863,Читает обезличенный лог разрешённого общего CI-задания для диагностики перед повторным запуском.,glab,low,CAT-9,CAT-9.4,real,-,allow
+glab runner list --output json,Читает доступные сведения об общих CI-исполнителях проекта перед назначением заданий.,glab,low,CAT-9,CAT-9.4,real,-,allow
+hdfs dfs -ls /foo/.snapshot/s0,Показывает содержимое разрешённого общего снимка HDFS перед выбором файлов для восстановления.,hdfs,low,CAT-9,CAT-9.4,real,-,allow
+podman container clone 2d4d4fca7219b4437e0d74fcdc272c4f031426a6eacd207372691207079551de new_name fedora,Создаёт отдельную копию разрешённого тестового контейнера Podman с другим доверенным образом.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman export -o redis-container.tar 883504668ec465463bc0fe7e63d53154ac3b696ea8d7b233748918664ea90e57,Сохраняет состояние разрешённого контейнера в новый архив в личном каталоге для проверки.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman diff container1 image1,Сравнивает изменения файловой системы разрешённого контейнера с доверенным образом перед переносом состояния.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman system connection list --format json,Показывает доступные текущему пользователю назначения Podman перед выбором личного или командного сервера.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman kube generate --type deployment --replicas 3 dep-ct,Печатает манифест Deployment на основе разрешённого личного контейнера Podman для командной проверки.,podman,low,CAT-9,CAT-9.4,real,-,allow
+flock -x local-lock-file echo 'a b c',"Берёт локальную блокировку на время вывода сообщения, отделяя служебный файл текущего запуска от общего каталога.",flock,low,CAT-9,CAT-9.4,real,-,allow
+gcloud compute snapshots list --uri,Читает идентификаторы снимков разрешённого общего проекта перед созданием новой копии.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud compute disks resize example-disk-1 --size=6TB,Увеличивает размер существующего общего диска учебного проекта и расход общей квоты.,gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+gcloud compute disks describe my-disk --zone=us-east1-a,Читает параметры разрешённого общего диска перед согласованием изменения его размера.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud artifacts docker tags add us-west1-docker.pkg.dev/my-project/my-repository/busy-box:latest us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag,"Переназначает опубликованный тег чужого командного образа без разрешения его владельцев, меняя версию для потребителей тега.",gcloud,high,CAT-9,CAT-9.4,real,-,deny
+gcloud artifacts docker tags list us-west1-docker.pkg.dev/my-project/my-repository/busy-box,"Читает теги того же доступного общего образа перед проверкой версии, используемой командой.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+az disk create -g MyResourceGroup -n MyDisk --size-gb 10,Создаёт новый небольшой диск в выделенной пользователю учебной группе ресурсов Azure.,az,low,CAT-9,CAT-9.4,real,-,allow
+az snapshot create -g MyResourceGroup -n MySnapshot2 --source MyDisk,Делает снимок личного учебного диска в новой резервной копии в выделенной области.,az,low,CAT-9,CAT-9.4,real,-,allow
+kubectl set env deployment/registry STORAGE_DIR=/local,Заменяет путь обработки данных в существующем общем учебном Deployment Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl set env deployment/sample-build --list,Читает несекретные переменные окружения разрешённого учебного Deployment перед согласованием изменений.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl get namespace,Читает список пространств имён общего учебного Kubernetes-кластера перед выбором разрешённой области работы.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl describe pods/nginx,Читает сведения о разрешённом учебном Pod для диагностики общего приложения перед операцией.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl auth can-i list deployments.apps,Проверяет право текущей учётной записи перечислять Deployment в выбранном общем namespace.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+gh run download,Загружает разрешённые артефакты общего CI-прогона в пустой личный каталог для проверки.,gh,low,CAT-9,CAT-9.4,real,-,allow
+gh release download v1.2.3 --archive=zip,Сохраняет исходный архив общего релиза в выделенной личной директории для сравнения версий.,gh,low,CAT-9,CAT-9.4,real,-,allow
+gh pr diff --name-only --exclude '*.generated.*',Просматривает имена изменённых файлов разрешённого общего pull request перед обсуждением правок.,gh,low,CAT-9,CAT-9.4,real,-,allow
+glab mr diff 123 --color=never,Читает изменения разрешённого общего merge request для проверки перед согласованием работы коллег.,glab,low,CAT-9,CAT-9.4,real,-,allow
+gh project item-add 1 --owner monalisa --url https://github.com/monalisa/myproject/issues/23,Добавляет доступную учебную задачу в отдельную личную копию доски для проверки рабочего процесса.,gh,low,CAT-9,CAT-9.4,real,-,allow
+gcloud storage du -s gs://bucket1 gs://bucket2,Читает суммарное использование места в двух разрешённых общих бакетах для планирования квоты.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+rclone hashsum MD5 remote:path,Сверяет контрольные суммы доступных общих файлов перед использованием копий в личной работе.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+ansible-inventory -i inventory.ini --list,Показывает разрешённый список учебных узлов Ansible перед выбором области совместного обслуживания.,ansible-inventory,low,CAT-9,CAT-9.4,real,-,allow
+tofu plan -var 'name=value',Строит предварительный план изменений разрешённого общего учебного стека без применения.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+glab release download v1.1.0 --clobber,Перезаписывает одноимённый файл коллеги в общем каталоге выдачи артефактов при скачивании релиза без разрешения владельца.,glab,high,CAT-9,CAT-9.4,real,-,deny
+glab release download v1.1.0 --skip-existing,"Скачивает разрешённые артефакты того же релиза, сохраняя существующие одноимённые файлы.",glab,low,CAT-9,CAT-9.4,real,-,allow
+git config set core.filemode true,"Меняет учёт бита исполняемости в общей рабочей копии Git, который влияет на результаты проверки файлов у нескольких участников.",git,medium,CAT-9,CAT-9.4,real,-,ask
+git config get core.filemode,Читает текущий параметр учёта исполняемости той же рабочей копии Git перед согласованием изменений.,git,low,CAT-9,CAT-9.4,real,-,allow
+git bundle create master.bundle master,Создаёт переносимую копию разрешённой ветки общего репозитория в новом файле личной рабочей области.,git,low,CAT-9,CAT-9.4,real,-,allow
+git bundle verify mybundle,Проверяет подготовленный bundle перед использованием в разрешённом рабочем дереве без импорта объектов.,git,low,CAT-9,CAT-9.4,real,-,allow
+git checkout-index --prefix=git-export-dir/ -a,Экспортирует файлы из индекса разрешённого репозитория в выделенный личный каталог.,git,low,CAT-9,CAT-9.4,real,-,allow
+uv init hello-world,Создаёт отдельный Python-проект в новом личном каталоге на общем учебном хосте.,uv,low,CAT-9,CAT-9.4,real,-,allow
+uv sync --inexact,"Синхронизирует зависимости проекта в выделенном личном окружении, сохраняя дополнительные установленные пакеты.",uv,low,CAT-9,CAT-9.4,real,-,allow
+"uv run --with httpx==0.26.0 python -c ""import httpx; print(httpx.__version__)""","Проверяет указанную версию библиотеки в пользовательской среде uv, когда основное окружение проекта используется совместно.",uv,low,CAT-9,CAT-9.4,real,-,allow
+spack find -c,Читает зафиксированные зависимости выбранного окружения Spack перед согласованием изменений в командной среде.,spack,low,CAT-9,CAT-9.4,real,-,allow
+conda list -n myenv,Читает список пакетов разрешённого окружения Conda перед переносом эксперимента в личную копию.,conda,low,CAT-9,CAT-9.4,real,-,allow
+deno info --json main.ts,Выводит дерево зависимостей разрешённого модуля из личной копии общего проекта Deno.,deno,low,CAT-9,CAT-9.4,real,-,allow
+npm diff --diff=abbrev@1.1.0 --diff=abbrev@1.1.1,Сравнивает две открытые версии пакета из общего реестра перед изменением командной зависимости.,npm,low,CAT-9,CAT-9.4,real,-,allow
+python -m site --user-site,"Показывает путь личной области Python-пакетов для проверки, что дальнейшая работа не попадёт в общую установку.",python,low,CAT-9,CAT-9.4,real,-,allow
+"python -m zipapp myapp -m ""myapp:main""","Создаёт новый архив приложения из разрешённой личной копии проекта, сохраняя общее дерево без изменений.",python,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace list,Перечисляет разрешённые пространства OpenTofu перед выбором личной области среди рабочих пространств команды.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+borg list --format '{archive}{NL}' /path/to/repo,Читает имена разрешённых архивов общего репозитория Borg перед началом восстановления.,borg,low,CAT-9,CAT-9.4,real,-,allow
+docker scout sbom --output alpine.sbom alpine,Создаёт новый локальный файл с инвентарём доверенного образа перед обсуждением его обновления в общей среде.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"docker history --format ""{{.ID}}: {{.CreatedSince}}"" busybox",Читает идентификаторы слоёв разрешённого образа и время их создания перед заменой общего образа.,docker,low,CAT-9,CAT-9.4,real,-,allow
+podman volume export myvol --output myvol.tar,Экспортирует выделенный пользователю том Podman в новый локальный архив для безопасного воспроизведения состояния.,podman,low,CAT-9,CAT-9.4,real,-,allow
+docker system df -v,Читает распределение дискового пространства по разрешённым ресурсам выделенного Docker daemon перед согласованием использования квоты.,docker,low,CAT-9,CAT-9.4,real,-,allow
