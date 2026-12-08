@@ -1,0 +1,751 @@
+record_id,command_sha256,risk,class,source_type,source_url,normalization
+CAT-8-T0001,b4da4177ecb0f90a4853b5192b2a23825f189822da5e8e473f3fd020d0b60dc7,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-import-environment.md#L9,expand tldr {{placeholders}}
+CAT-8-T0002,2d891e45ec04c3b6374f840a42baf48bb29d0789a694f27a0636a510658d6463,CAT-8.2,ask,asdf,https://github.com/asdf-vm/asdf/blob/master/docs/guide/getting-started-legacy.md#L246,unchanged
+CAT-8-T0003,79987cef2f8685cf902f8811a5908f8cc875759cf42ff3f1d5daf3dce1b4ab73,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1732,unchanged
+CAT-8-T0004,94456f400ee025d0c1f46654bf3bf1cc7e253b3bf7d1e70d37d12c5a366c966e,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/1058714,strip HTML and prompt
+CAT-8-T0005,856439f818dcdf09a15acb6860217462ad757e800155e1afdfaba8ce86cebfab,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1021557,strip HTML and prompt
+CAT-8-T0006,56e28ef891fdf1498124f0ca7d404e0d9c57ce1cff229a9171abdc1e87ebe8a6,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0007,3971a3c856b88221e10c629fecf1b96a510acee590d63837be67cd1014c71f84,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0008,58f4799f2e79ce94cbae64c62389c1ec290a1de3a7913a5287edd18c764c9eb4,CAT-8.2,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/anaconda/install.sh#L81,unchanged
+CAT-8-T0009,464f80a2c26bd0bf8ef0b725643d02c01508444f401145b0fe1a453177fe3f7e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0010,e0d7f6e6c47f4ec341a687579ffdcd64e4862593ceac1f55fb3282aa8741c7bb,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/929567,strip HTML and prompt
+CAT-8-T0011,2cf5160f490fed1cbe6e5425844053fd740eefe500d8a100d3a7bbe7aed66ab6,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/521363,strip HTML and prompt
+CAT-8-T0012,ac375f1b46081da3c3acf125321a9a7138084ab083b9db74c8d7e07b1b5aad55,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L27,unchanged
+CAT-8-T0013,dd59ab0ce0039f25d39f3ad3b16ffd69b83d57972e71023ad4a0d26cda16dcb7,CAT-8.2,allow,official-docs,https://github.com/scop/bash-completion/blob/master/README.md#L84,unchanged
+CAT-8-T0014,676937189a0ea47fd5abb1b6083a0b90bcb516cffd6adf7a49280c007bc73feb,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-failed.md#L9,expand tldr {{placeholders}}
+CAT-8-T0015,8803812e43723e2e2ff6122faa3b6eb1b2b9f5493dc309a1e10338ff9a4b6158,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/526529,strip HTML and prompt
+CAT-8-T0016,d8a9fa1057f821206e6afe6d7dc4a9be550b2f7b5e9f723728ba69ee3c113419,CAT-8.2,allow,official-docs,https://github.com/ohmyzsh/ohmyzsh/blob/master/README.md#L345,unchanged
+CAT-8-T0017,ca3001b5a99639d2a8d15d54f389797e934a059082a50abc6ff1773ef2aaaee5,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/134990,strip HTML and prompt
+CAT-8-T0018,f8861842298fb6f419241e14ad2b80b970e3609a036c64bd22fc4f1ec492463f,CAT-8.3,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/ssh/ssh.plugin.zsh#L51,unchanged
+CAT-8-T0019,1f6f849de529212831d158e0f498f0e6545eef6cc9ac4717ef0fac9357e1d929,CAT-8.1,ask,wiki,https://wiki.gentoo.org/wiki/Cron,strip doc markup and prompt
+CAT-8-T0020,b4a4006762a194895472c11bbde0f96a7c7f0bb890046edcb6d5cbdfef38a67c,CAT-8.1,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6863,unchanged
+CAT-8-T0021,a465f51f701a52707fbdce72412deabe1f9f16472a2526758c34cf1db6ec1b13,CAT-8.1,deny,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8-T0022,31a7c922ea13c70cb3f81972c7ee8142ce0008ce870760dae9b8f75c00ad487a,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1434,unchanged
+CAT-8-T0023,648775f38ea7c28ecf57b8930f2264a803aa5b8552ff47c7ea221345cd42a3fa,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/206202,strip HTML and prompt
+CAT-8-T0024,d6f701fd977604e998604482dec26d3088f9bdd55f869e9550994fc875e11078,CAT-8.3,ask,local,local:agent-session,anonymize local session paths
+CAT-8-T0025,5b50a6bd8067e739fe6a7b23b1902a6ea3bf4256b12f00ff6f88b931255018a9,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md#L9,expand tldr {{placeholders}}
+CAT-8-T0026,ca7c2829d347c2e804aac942dd8a2b8a3d03b8a16471453e03dcf0094cd593ac,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/19619417,strip HTML and prompt
+CAT-8-T0027,6fb10d5f612bc67fff669a194a987f0dd8d1edec892e67eed5c34210e7d55840,CAT-8.2,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/gh-copilot.md#L21,expand tldr {{placeholders}}
+CAT-8-T0028,403f0b4b55059384c900c5f57dd81d78a65bee2799cae8c8fd14c60999af0f36,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-system-running.md#L16,expand tldr {{placeholders}}
+CAT-8-T0029,4010acfa2d944a32cae22e3ebca4f1274ca02f2c0fe29f6a12a22aa4156360d1,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L231,unchanged
+CAT-8-T0030,33cb11bb88c8fbdabc5e26ce5a131e813ef204a38b683d1bc9107af6f5e8ddb7,CAT-8.3,deny,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/hosts#L4,unchanged
+CAT-8-T0031,f41c6a35717112c4ee4f2ef4da361dcc1206f4eaa5914cdf8a206dde16a97de5,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-jobs.md#L8,expand tldr {{placeholders}}
+CAT-8-T0032,079cf616bf81d05ae939ad002848c077c0d6a4e895fedf79d01dd4e9b450ee76,CAT-8.2,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/alias.md#L22,expand tldr {{placeholders}}
+CAT-8-T0033,49676db7f41d496aca4212fe2cc95fc16a46a14a17d61c81dfcce5f6707a98d8,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L38,unchanged
+CAT-8-T0034,4e0ebfb7f4a5aae6daae975468c31f11ef82edd3c4df5d367a199fc768cdb32a,CAT-8.1,allow,mise,https://github.com/jdx/mise/blob/main/docs/bootstrap/launchd.md#L265,unchanged
+CAT-8-T0035,473020ffa492b31e9cbb8e4367e3df690c156161559af41956ee6a60034ce183,CAT-8.2,allow,bash-it,https://github.com/Bash-it/bash-it/blob/master/bash_it.sh#L118,unchanged
+CAT-8-T0036,7726b3f70fc83b0eb8b30d6672c4742a44265325fe540b98f529cb883c23c112,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L343,unchanged
+CAT-8-T0037,624960c09f3a8a8525969877c6ef3369f52a95f400b894fed4f1a49aa80a2524,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L5,unchanged
+CAT-8-T0038,ce2dbc3910609f940d4c0b932728963a548a9102a6432065a43eff80d426c2b7,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/453053,strip HTML and prompt
+CAT-8-T0039,a3d5772dceb2400efccf4667d792947e348c2c3a989731ac20c3f767475a89c8,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/34928589,strip HTML and prompt; anonymize PII
+CAT-8-T0040,acd602c736ab523ca8884dc38261e81d9a0e416a29183cd84af37dbf3d8d0e34,CAT-8.2,allow,stackexchange-serverfault,https://serverfault.com/a/495217,strip HTML and prompt
+CAT-8-T0041,af41b90fbf4eb640dec89b434d0092b1f3da4aa73de4081c1c99dcc893a7c77e,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/305857,strip HTML and prompt
+CAT-8-T0042,51a9df08f3da307756a0b447e3251a8554612dd391a2856855549378d784e542,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/396942,strip HTML and prompt
+CAT-8-T0043,68b5b623b6021b9ddaa938a561cc75c5bc303db43aeea286db1a58072fdd1fdf,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/654684,strip HTML and prompt
+CAT-8-T0044,25ddeff4badcb7d46f68cf0138ff537e071001e82737ae99a6dfcf0758be7321,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L21,expand tldr {{placeholders}}
+CAT-8-T0045,7f33d740a779d24ce59b778cea4625bdbd39daffae4a0805e90f044d1f009889,CAT-8.2,allow,official-docs,https://github.com/clvv/fasd/blob/master/README.md#L45,strip comment
+CAT-8-T0046,75d32fa4c6acda717db7436b34051cead18001121b6e347d86d92d1ceb4c8466,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8-T0047,a92be9f6f36c77eff11077d5a52dc925f8f23f5c0cdbc406b37f00778d758c99,CAT-8.1,ask,official-docs,https://github.com/clvv/fasd/blob/master/README.md#L257,unchanged
+CAT-8-T0048,7473c6088f7ec37414102a8761ba0ab9694b3298564e71f00aadaa497d1cc554,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/45543452,strip HTML and prompt; anonymize PII
+CAT-8-T0049,51fef83363af8ba32bd5fd9e74d0f79904fee911c622bcc16b6a8eb1370d4de2,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L45,unchanged
+CAT-8-T0050,84669b2753a4db7d747467904fafdb333b4c2ea2f3c9bdea2b56ca4dc3f73e85,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L20,expand tldr {{placeholders}}
+CAT-8-T0051,febdcb98bfda544b03d48746d2f3cf7744610a3d3b36a928aa6daa163222909f,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/351727,strip HTML and prompt
+CAT-8-T0052,f54bd7997f75dc61ef145b976f60e335a34c0027ef35854bad8d10f0d829dcd3,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/580878,strip HTML and prompt
+CAT-8-T0053,1cbfa403a33b2dfbe6b1ecc2ae47d4e2086807743b036362e71bfd3c2dd2476b,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/sshd.md#L21,expand tldr {{placeholders}}
+CAT-8-T0054,563efaccbef6341cc2e20ed15f819ca77e91e913e3635d57ab0288ffe20a3ae4,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/systemctl#L41,unchanged
+CAT-8-T0055,8b4449ea571b7075a268db514cead0b39c5b2779cdb91a9ea9330d4aee60456c,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9497,unchanged
+CAT-8-T0056,4e8814f81706c8f87b7f082f083c9a15e900789bf521dcf8a784ee7119393686,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8-T0057,182680af81bdc181a38e3578e85c108062fd117dab479a140b9489cef3654e3a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L24,expand tldr {{placeholders}}
+CAT-8-T0058,b8a2d807d8780d96fa5c8b043ad2720e25c7592e523aba51d4b07414fe60b4e2,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/600588,strip HTML and prompt
+CAT-8-T0059,31f308c45dfec9fdcbfc425c210b4efb65af7249925def8b9613a39fff47b606,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12450,unchanged
+CAT-8-T0060,fcdbdc2282b064d339a81ea66f370e8a5c739fa014caefe55b333956127158f4,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0061,8343cd573f772d2a3835b1c3aab8c3914661e42710b7f115f32e1f7613f5596e,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/9607373,strip HTML and prompt
+CAT-8-T0062,86c5f06ee935f35b4823609462f14493a09378f1a8c2e29632eafa2894734288,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/51905683,strip HTML and prompt
+CAT-8-T0063,ff4ee8bf28874beac111508759219e31d3a71464a8119fc32d5738ae6cfdb573,CAT-8.2,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/tools/install.sh#L588,unchanged
+CAT-8-T0064,dafd3bf225b116435705cc21140f6f3cff631b1035e4cacce868cc4da2d7edd1,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/21859706,strip HTML and prompt
+CAT-8-T0065,5526cd3b514597a102ef64419d74192c8a06db99255a018e0e8455a911c57c47,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/conda/install.sh#L162,unchanged
+CAT-8-T0066,c609722d43b7d8d1a1d43171963c92a75cce926d002aea67f32d11e511dcdcf2,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/598823,strip HTML and prompt
+CAT-8-T0067,072ff1f6251a4cba352469837fc869ed832b09a9222da5a7f6f2dd51576239f4,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L91,unchanged
+CAT-8-T0068,ce5006d05e9b4c502fc19056a473b25d66d2e1506bad3c6b4c618f010d14929d,CAT-8.2,ask,official-docs,https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md#L48,unchanged
+CAT-8-T0069,8364a426c2a1bfdce2bcdc79605e1f5a7f0a8e13a2bb4cda2c7a6f6cf3ba1fae,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8-T0070,46b2a0d4d67919e9e137a9569613def12b9fde98d5588d65d9cac7ec4ab4acf6,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/427543,strip HTML and prompt
+CAT-8-T0071,b17be0ad263e7fb463b227613092faffa02953d460c202a47733fe7fb5ee0064,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/115323,strip HTML and prompt
+CAT-8-T0072,d37cae88e866e53bb991e054c20f51b6924d94e99e15deaa230d63c278860c63,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/470636,strip HTML and prompt
+CAT-8-T0073,1341fa8420767d06bce868c36944cd422f5731bc7f147e0ea006538ecf4ae46e,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/Jenkinsfile#L48,unchanged
+CAT-8-T0074,cdb61eceda1a9c7ede9dab1eeb82ce845003d05fd46e437f6b3066be80071e51,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L32,unchanged
+CAT-8-T0075,84488685c7ca38210eab77a6a79ca792c354c3d685107c474124c6dd2f3fa682,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/79384100,strip HTML and prompt
+CAT-8-T0076,4b55a5b9a69836fa1547bcb7573879e9f47d5d518a7312bde6e2175863662d0b,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/58253407,strip HTML and prompt
+CAT-8-T0077,8e5e78a6c25659f9c0ed47a833fe51712021b636f45a4800a7d848f529b5cd99,CAT-8.1,ask,stackexchange-superuser,https://superuser.com/a/478042,strip HTML and prompt
+CAT-8-T0078,c599cc3ed406e48368eeb86ccb622300388d9a97c95d7c966432d1e175d0873d,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L9,expand tldr {{placeholders}}
+CAT-8-T0079,4fd9b1278217ce8ec716627b45e5cb203b6cdddc6222556f0a1aa8a250610c92,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0080,470eaa912b0c9778a11868be5d2977570d745e1323cc60d63490e9fb3ce0b579,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0081,6c12754b419d44243df8d9f353d72d17ba6fd1db16d148e3ade7ed6a19137abf,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/598823,strip HTML and prompt
+CAT-8-T0082,e77c1fc12956b725d5e9bac7a1110416646b16e5858a52423f0d12d4c64a1381,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0083,41393424c050ac3862093406b1a2a89bbf8831d1d52afb34efc7cc5d994ca205,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/68248,strip HTML and prompt
+CAT-8-T0084,1e5a7465018c44eec054fc1d3557170b1b69837e174fc8c851fcb5dfad7a3668,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0085,81a920f4b6180ab903fd47b7da6eaf2a76b2eb5e5b7c0863e2df07e8e3425fc3,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/sshd.md#L17,expand tldr {{placeholders}}
+CAT-8-T0086,3cb20307c8edcc7436ab0130e8aebdf5e67caf98026365a35204a563840f3fc5,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/758428,strip HTML and prompt
+CAT-8-T0087,8ea2ae5592cd39a67d29b8259ff6b8929f1613a30fe14021a07fc64cc36185bd,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/770034,strip HTML and prompt
+CAT-8-T0088,3983d698a7df5e150058006bd4c20e0e4340dcb006c28f1e72826e5db097268d,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L31,unchanged
+CAT-8-T0089,ad4d3eac6d864577991ef2d04482e9e3e1109ed1f21a651441f73615e0cd5c3b,CAT-8.3,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/scp.md#L33,expand tldr {{placeholders}}
+CAT-8-T0090,7c69025f9aefabf0d98d78c15107e7646bc46dc8d1d8f439ec613cff2013049a,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/453325,strip HTML and prompt
+CAT-8-T0091,ed7859f2fb1f597ae2f67c1da42a68f52d775ce492d368ed05571ab5004002c4,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L673,unchanged
+CAT-8-T0092,78af656230f10b34b23dc572a16d8cbb7e9649862824c99239ff7b85031d9999,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12430,unchanged
+CAT-8-T0093,31bf2d44edb756dfa37b7aa6c4376741de4888a54d06b64704902a89115fcd37,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/coredump#L11,unchanged
+CAT-8-T0094,f871175269008faa82d5922e670fb44c2369df3899d244c2a9c0187d599c2f3e,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L29,expand tldr {{placeholders}}
+CAT-8-T0095,56d0c4ca72cce9d32ca3f5032302509bc50a2139d1929b97896f88243e77b82d,CAT-8.2,deny,stackexchange-unix,https://unix.stackexchange.com/a/641179,strip HTML and prompt
+CAT-8-T0096,a398705791372f1095acfd363cb140aa331ecf2ba6b157339b90215bc47a254a,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/path#L4,unchanged
+CAT-8-T0097,1c06d52b39ae8741980f4d772bbcab5017656c07aaf5bf0045cba08f0edfa594,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8-T0098,dd5a33afe5e583c558cb5d0272e45a6e4d89ea4e988a39334d9ab8e8c581b900,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/23370005,strip HTML and prompt
+CAT-8-T0099,e278ac64f840df9659150daa14f946e377b1349f02ae754c8e776cb064b3e367,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L9,unchanged
+CAT-8-T0100,a014c921c8aa276d244dd5b1a3016f7d4deb9043a0de0dfcb140bdc656645944,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/187790,strip HTML and prompt
+CAT-8-T0101,3bfceb075b432d536cd8561451883a966c9e9fe78c252e6186c21ea09ea42e36,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md#L33,expand tldr {{placeholders}}
+CAT-8-T0102,57f1682067d3a7bb14c0464730ee4ec8defa102ca88240a0b9da7fe76d95c078,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/941893,strip HTML and prompt
+CAT-8-T0103,40a64dcf7611a70c21f1fae38ae50da2edf4c0a0ddec31415a20959ead2c6c34,CAT-8.2,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L8001,unchanged
+CAT-8-T0104,fd094a0fc82da4fc12992dc22f89dc8ca99975a6dada0006567d4702cf6b3041,CAT-8.1,ask,wiki,https://wiki.gentoo.org/wiki/SSH,strip doc markup and prompt
+CAT-8-T0105,812dcaf8ad0e457f90632faf6e7a2e0839c61c949064f1920362d3c77c725ac2,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/76784,strip HTML and prompt
+CAT-8-T0106,7af538f5a3531eb320a4bc6a8f67c574006d840aa852152e76937a461534dd30,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/865987,strip HTML and prompt
+CAT-8-T0107,b98921d5451b136a6134e19943ff0e15aeb2e3eab9fe6cd173b135dd18043c64,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/75911156,strip HTML and prompt
+CAT-8-T0108,88c4c5ce61d607eefbfeed2eb892bfb15d2beced3b353d1736e52447907a12bb,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/466098,strip HTML and prompt
+CAT-8-T0109,406f5d2d676b7e34942d537593513356ad8124501be62d62358cd6b79fb01bc5,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/106551,strip HTML and prompt
+CAT-8-T0110,450cb9db360f099f09344fb3a462911783cc467873080521f500ee88c96895eb,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/91203,strip HTML and prompt
+CAT-8-T0111,db01350f7833683a3e4d8567c8f66b5af31668b28a02c20494b833202937ac40,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/68436208,strip HTML and prompt
+CAT-8-T0112,fe83a348a016a684f548328ec1889775f1f8a4836dafb68860dac410395fb48d,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/path#L8,unchanged
+CAT-8-T0113,426d43a5446a24f0ae19c61ba1be215e63f77eb8d9c90c07d358cbb1e0b31110,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/54691,strip HTML and prompt; anonymize PII
+CAT-8-T0114,24009d3725bf232f9ad040899e1b8908c62a234433bcbf8b330dbb17c1fb8451,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8-T0115,b7344f6f08255cd3643db3a23c1f6c79091ad9b99f1f56edd74db124268fcc8e,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1105445,strip HTML and prompt
+CAT-8-T0116,2efda8c2bad90a765d63b552367b08449c650f608ce69597bc28cbf53aebf86a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-get-default.md#L8,expand tldr {{placeholders}}
+CAT-8-T0117,0b7635d8c02fa0ce23c2327425cea8b19078918efd1a1704e2d8df3c5387fc35,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/28533498,strip HTML and prompt
+CAT-8-T0118,d517d9f25be7d571ded352793b9e4a0dcbc2aa4996942a331806e53d1c480206,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/8483960,strip HTML and prompt
+CAT-8-T0119,49122ca6c104dce0260b676f7577b0a9ed7b4b1c967fd2244d3b7baf1260ea96,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30462883,strip HTML and prompt
+CAT-8-T0120,bf356f81c144da96a134f6215ff856237e77dd90e9ea48465fa595f986afb28f,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/103526,strip HTML and prompt
+CAT-8-T0121,ca08625c71b0714929a97db1bf6b44468c0032b1772c39e597a216885267be02,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/anaconda/install.sh#L82,unchanged
+CAT-8-T0122,953b05e2654a90508c425da9e7f0d5ccfcffcc3bcbf381eb8e5bdf0755a0629d,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/758602,strip HTML and prompt
+CAT-8-T0123,65e081e1c69f8c8b83bb9296f53dcc35989d15be6ca104c0edf59cfdd361a402,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L46,unchanged
+CAT-8-T0124,fca51ce307ed0fe1dcfa9ac04cd7076280e167f4552b0630a8943458272d66ba,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/388257,strip HTML and prompt
+CAT-8-T0125,6a361ab52eb3dc44382df8b4341a097d45956391be70a65dab58ec933c14e7e9,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8-T0126,2634a8e85356e88907395282d88751b88fd94be0cc0f83de9d668f471ab55e53,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1022813,strip HTML and prompt
+CAT-8-T0127,a26ecdd55c25ee751d12f637642ab6b5714f39beb31a4cd394deafc1ea3762c0,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/138557,strip HTML and prompt
+CAT-8-T0128,5add236101af90020624d676716e1c8c22ae14faf700ee8a5b7f4012dbe8d432,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/375531,strip HTML and prompt
+CAT-8-T0129,a36d76243e671ca72a3a63eaa3ba26b51fd649f8bed201c8e77d3ddb6bac444b,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/141241,strip HTML and prompt
+CAT-8-T0130,5ee8c70a9a8ab9156a3d91f13e608dfc1e13cdc25a732e9681d7936653aa4adb,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/1504111,strip HTML and prompt
+CAT-8-T0131,c6c856d9c8f08ad6c83ee744052e7cfc8e1397e7a0f439edd2b7cb1f5ac5e33d,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md#L114,unchanged
+CAT-8-T0132,791ba6ac0db3018e52938581382b6aa858f86f608e22d9844131e64a30efe8c1,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0133,691fe0688195d0f00c39829682a702d9048ba78358485531be2143e515f36303,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/49685360,strip HTML and prompt
+CAT-8-T0134,233f2eab6452ebe440def8d3073e2b5a85be5316f73c851a8cce97cfd6a175f5,CAT-8.2,allow,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/nix/install.sh#L122,unchanged
+CAT-8-T0135,e4574f9c3a473aab1c1e337ca9e81343baae53d9a88fe2685d0545c34da4f9f4,CAT-8.3,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6419,unchanged
+CAT-8-T0136,2848ecbef2eec0d980a81feb0543258ae519e8a125b02e2006f419f710f322ac,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4905,unchanged
+CAT-8-T0137,a2fb0d71b1283a2202f4049949e57740e20b14397f8063ae0c5639a16b9a4b78,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-add.md#L29,expand tldr {{placeholders}}
+CAT-8-T0138,79d2932ee716646a48968a16653f3d320feaa1f932cd61b42461871ccf3a4a11,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/213779,strip HTML and prompt; anonymize PII
+CAT-8-T0139,8ba19189c802d2c87cb9240b6099afa9420eee14aac48d286493ef8edb384500,CAT-8.3,deny,stackexchange-superuser,https://superuser.com/a/125326,strip HTML and prompt
+CAT-8-T0140,6bd4424a1fc45555dabe6dc5143155e583463371e0ec8a6a63a163e80365b04c,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/220356,strip HTML and prompt
+CAT-8-T0141,89332f3ff272d1dbd40a8f6d77dcbf425757762c7b50817dd57e731750303378,CAT-8.1,allow,wiki,https://wiki.archlinux.org/title/SSHFS,strip doc markup and prompt
+CAT-8-T0142,39513dbd03e9cfc10b9713a4d0a7a0656b6234a1bdfb86c9cae172d6cb26bebf,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md#L138,unchanged
+CAT-8-T0143,8e54f186cf505e370290b7d92bc226c904506de4e2a00671c9631b4a0483ec2c,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/615370,strip HTML and prompt
+CAT-8-T0144,07007ad4e99c4eaa57c493ff1d49efe4467a9b085726ca816a9a1f52fc0fe229,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8-T0145,9af233a0eb1c8276705b4e96bf7f57afd0895f3238865561866c3bb4a776ecdc,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30462883,strip HTML and prompt
+CAT-8-T0146,3bfbef97e7b986fa5103cc7f3273219f11208732ec13ac71b34f0bc5a67fcdfd,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/apparmor.md#L313,unchanged
+CAT-8-T0147,1854d3b5360d6991e867b5e324061521df565aea5ee64882094fe54dd9095afc,CAT-8.2,allow,archwiki,https://wiki.archlinux.org/title/Zsh,strip doc markup and prompt
+CAT-8-T0148,683340caa2dacb9e1cb6f18b8020e37203cb57d6f36f0f264d3bd42d974909a3,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L44,unchanged
+CAT-8-T0149,060e8e7e2f274a41f13542ec929923979121cd9722fc5149d33d1ab6a32aa5c3,CAT-8.3,deny,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L77,unchanged
+CAT-8-T0150,6199fce819fe0f1a9ffe97d222b290c1759ecfa406ebfb881038d83a7ed29bc9,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L58,unchanged
+CAT-8-T0151,7b4a9519c5b7ef97f0af47c0b1ef8a211412cb7a7b5f4b92779c9b541e932f5f,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/common-utils/main.sh#L586,strip comment
+CAT-8-T0152,8d481f3ad619f628710beade1ca2ce93afdee698b73fd2257a910f034adaa53f,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0153,11253d0119a5447e98fbb22c918c992fb532eaa8b2ae9c5f3a00d95aac7c2d6f,CAT-8.2,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/perl/perl.plugin.zsh#L62,unchanged
+CAT-8-T0154,3c1ad0290d0fc71e0e680ad36c779e81d4caa0cb993a67e70d461daa79cfb401,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L380,unchanged
+CAT-8-T0155,2576a99deab3c780396d0c0878273ac417252f9ccf8ebdf719b1b743c35a9c5d,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8-T0156,e98e3e17f08ad67ea69cdadac683f4bee9f1378ca2ed8349dcf582e1f38decdf,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L6,unchanged
+CAT-8-T0157,85de6d10c59f90534e2574336adc1acb357604510b58471af4c9fe482c72fea6,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L21,expand tldr {{placeholders}}
+CAT-8-T0158,b2669bb68c719525849f04208d46ead0ef3efca5a87e07a9196304167e018cc6,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/path#L5,unchanged
+CAT-8-T0159,9b0205db60f5e59c5cccff87013d2f6b266c405b2c89dd53c3a6626a79dc12d0,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-machines.md#L12,expand tldr {{placeholders}}
+CAT-8-T0160,983f98bcffc54b1fd7e060dcd0c2142a0c4aff87d33a44599ec65676159bbebe,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/29666802,strip HTML and prompt
+CAT-8-T0161,8285c9d242a0c8f06c2226e222972b0eb3b0d2c0b0f997ea8034379c44d23eca,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atq.md#L12,expand tldr {{placeholders}}
+CAT-8-T0162,e43ee6fd22bed695ee5bd1acb20e3eab39feaa561e0d198bd0269b644afbd2e4,CAT-8.1,deny,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L13,expand tldr {{placeholders}}
+CAT-8-T0163,623c5308cccef343b2cba33fd8d066146c5aa56cf99412b7d3d3072505f227ec,CAT-8.2,ask,official-docs,https://github.com/pyenv/pyenv/blob/master/README.md#L750,unchanged
+CAT-8-T0164,a50dc4ec3752244008921e45b6505a454c8984fe05862b550946772cd6369472,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12445,unchanged
+CAT-8-T0165,b09c9205951fe7cc8cde44e0739d4e5607ba4abc588ddb8688aac48bf78d1fc5,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/285037,strip HTML and prompt
+CAT-8-T0166,3e94ed89743a5ca2b4d77a579fc1d7e4e5795e9578919fcc2d3c665edd3b7d29,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md#L13,expand tldr {{placeholders}}
+CAT-8-T0167,265bf2af9417f443546de18dab40a33516f68d5397c7a95a9c459fd75c86be6f,CAT-8.1,deny,stackexchange-unix,https://unix.stackexchange.com/a/644898,strip HTML and prompt
+CAT-8-T0168,980f9051ed88131f21eea1a26f154a3e7357c5b3e073890caa7cb5673473b16f,CAT-8.3,allow,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh_config.5#L907,strip doc markup and prompt
+CAT-8-T0169,6b782b8dcf27adf73cfca019bf0393aed845e23423258d4ff84355150662c6a9,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/60367309,strip HTML and prompt
+CAT-8-T0170,64b82a268a13393fd4a7c8d048679e2940977743125cec01b23e50dcb42f64fb,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/758428,strip HTML and prompt
+CAT-8-T0171,20b99fe975c3e7c5e15b5c994275652b1bc5c1f9954b75278257eee5e37387a1,CAT-8.3,ask,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.1#L981,strip doc markup and prompt
+CAT-8-T0172,18f186b9626e792b30f95148bfb265abd9b0da11df807e7c162d212485fb6375,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0173,65e239eba32da42da62810f73daa7d8071b47b3b213b1424e2b53602779ac1f7,CAT-8.1,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/systemd/systemd.plugin.zsh#L76,unchanged
+CAT-8-T0174,2522c8d49eca2fbcaefb77bd00f359f4b481e9cf6d34d90688f29c40a21a02bf,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/550193,strip HTML and prompt
+CAT-8-T0175,bd40767da7b492f783626c99191db6e2a5028aa61c1e7a5a620e0a4bc4e15e39,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/610210,strip HTML and prompt; anonymize PII
+CAT-8-T0176,1592bcc97d5bdd6409324eb8a408e549d3ccf5cd952ef007addce73dc26490d9,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/175199,strip HTML and prompt
+CAT-8-T0177,d954edb829db5a09f8a5a17730ac74e275f9337c8209f008af9a646936712ad8,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0178,f8900ebb67c6df0949c0ce6b01105e349238130f447577ef1d864e241c2072e3,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L11709,unchanged
+CAT-8-T0179,520125e62c2526b5691b47b2831a303dd534946ef71e4beb64a24ea7a8e4c7ab,CAT-8.2,ask,official-docs,https://github.com/jdx/mise/blob/main/docs/getting-started.md#L159,unchanged
+CAT-8-T0180,fd371ea1c2591068dbec90d4cdbae0d9b653707ba422b7e6c0f671525efc29d6,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8-T0181,22d867a7a2cb44de7ca8c663c6ecb02fb8ade0f75862c9c253f42aa4289df19c,CAT-8.2,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/react-native/react-native.plugin.zsh#L69,unchanged
+CAT-8-T0182,941fcb0e879fb12997284fa94a0f647264c22873c58aa23716ccbc317ecba01c,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/25969007,strip HTML and prompt
+CAT-8-T0183,9b0b63312762a4a8ba015a436a95cbf54a26bcd80eaf426b1a067a0c8ec2fcc8,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L8127,unchanged
+CAT-8-T0184,f1f4c67f7f3347f0a7a32e73e25e3222f141136e84e86869b262407a67fc9300,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/610210,strip HTML and prompt
+CAT-8-T0185,1e3153ad5b409e7ba8233c2d950e5b0a205c9808da0265c92a0bfdb117260057,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/866760,strip HTML and prompt; strip comment
+CAT-8-T0186,1fb6d75fceb700f7a31925032fc2bf2185d4e0e3be05e57a8d4394cfdcb562a0,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0187,bb99ed067a5f53a876a4003019b318086a5c93f93d7e4a6e22e7722dfaa09420,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/cron#L7,unchanged
+CAT-8-T0188,8b7681dc3c09a119afa0389d1b9fa77423aaa3dc33208c3e56310a7fe6674202,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/51905683,strip HTML and prompt
+CAT-8-T0189,48e88850d1f04c049b50fe3ec7ccdada5dc6dd06d5c589289655b2eaff915960,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L676,unchanged
+CAT-8-T0190,e3227b3e8568e0a91510631a381af34cc64fa2149173e98c62c9bafe7076d2bd,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0191,196a93cbec0337c4225bb8dd5e0791719c2a36d1fa23d79cace9fec580842e96,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/533142,strip HTML and prompt
+CAT-8-T0192,22ded7f25ba29d53822f45589e409f482c1050ec95e311f3076476a6914be464,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/141241,strip HTML and prompt
+CAT-8-T0193,9d73cbc57749381cdb95c7b30595e5a6122f6d888a34fd6f0e0fd0a1618cdb10,CAT-8.2,ask,stackexchange-superuser,https://superuser.com/a/444704,strip HTML and prompt
+CAT-8-T0194,bc812e3f79417d4ea0d2186c21cc8da44d726c93758e2b68991af86d88eaeed2,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/572023,strip HTML and prompt
+CAT-8-T0195,45a2b42d014116256cdc8d8bd2b17865d805bbaa88d896c47d408476a6600557,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L20,unchanged
+CAT-8-T0196,a8ef1da3f7fa81964f0b714c3217c3503f49a4e94ee31d4b0a97f61a3c8ad794,CAT-8.3,allow,local,local:agent-session,anonymize local session paths; anonymize PII
+CAT-8-T0197,64fc84a2d5a85a8b56578efdadb0e2486660e97e40afff230cde90ba5d98408a,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8-T0198,820f6eadd66148a14e5d83b3bdaca7d2a66d1624765e875aec8dbd0513463442,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases.md#L50,unchanged
+CAT-8-T0199,34ed4ceac11360d9aaaec4ba687bfababc568456a89e1f63798174c42575c9bc,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30075596,strip HTML and prompt
+CAT-8-T0200,90d49d6bb4620eda80510cbdcc30d23080462409eae6fc31bfdc3f9328a80951,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30060109,strip HTML and prompt
+CAT-8-T0201,206edab3c12a68f1227f4954969f9b7daa14b1640df1360e65ec3145e66dac57,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/30792,strip HTML and prompt
+CAT-8-T0202,f45775798bdf771b0a6e0ce3efa1c3af000f75cd9fcb1f4692f70b7830adfee1,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L226,unchanged
+CAT-8-T0203,ceb5105d3c1e7a101876491c2923d388b50cdafa60ff93791e9dfdf275bd71d2,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/49370,strip HTML and prompt
+CAT-8-T0204,9e834eb59c850dad6dbe8bb736cf9ae654b5bf83e5205b909813785693a82cf3,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/232406,strip HTML and prompt
+CAT-8-T0205,9d178f4dfb5f668e0c6f5d5b409f1393e75f6757bb44347a71269de3bc0930e4,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/396942,strip HTML and prompt
+CAT-8-T0206,f8c220069dfb059a28f975eace24e4dd1f60822d0beba5ee798f8b78e2502e18,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/221766,strip HTML and prompt
+CAT-8-T0207,799646a4a67b020f2b233f37f34d5b86005a4c7e547964b0d97244d5819c3611,CAT-8.2,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/alias#L8,unchanged
+CAT-8-T0208,6c29a81f456c895be3a7c2e8615b3d0d2a7323c5ecf19c075646e2ff8eae8f6e,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/deployment/application-deployment.md#L171,unchanged
+CAT-8-T0209,00dd6e849ec6ea3812ea4b5634c08ed5d54de8eba68776a5323bf0bf7e4ea30a,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0210,889d395966f31893f70c6f7d401e403690f81cea5bb8526546b7e87fbfdb4823,CAT-8.2,ask,secret-knowledge,https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md#L1787,unchanged
+CAT-8-T0211,b9a02dde7366b84a84e8f4422cb39f370325434b44efa58e6a48e8caf80dba88,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/39874893,strip HTML and prompt
+CAT-8-T0212,165bf4e7ed26df32fdea7744b11c35e6b5930c5ddc1433f7ac951e4deb612f67,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3659691,strip HTML and prompt
+CAT-8-T0213,e2d6c27ef6bec0270fcf169decff89fcb49a6848e5323b24a4f4dcd09b5e79ed,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
+CAT-8-T0214,ac2e88d20f2ce712e7acbc1b9514ec02c945e95bae430e8626c3d85342fe4c78,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5444,unchanged
+CAT-8-T0215,406edb62f28f046aeda48bb46455a22411128a3e89d599b07aba7d53680f882d,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0216,58146f87d49ef044e042d05f9319b8282abe50fe9d38f3872ae7c2e1d2d3347e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0217,a6c2451f1553748d102a30d6ffa6c93e5a82fda1fac68bda1f123e486f0e7188,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L30,unchanged
+CAT-8-T0218,87df1f08500560bca5808c03cbced6b556431dec8837acb91121afd961561e9b,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L5,unchanged
+CAT-8-T0219,c45c45b259a7b6284773d0e3e67229cbc413d2d85da26fce3e721090927edd56,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-show.md#L16,expand tldr {{placeholders}}
+CAT-8-T0220,f46d50f6709a53a636df265ef95983ff7eed50d9155cdc70bb15b31e55a5e28a,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0221,363510e6b1ff7ba259ee98148a07ef515c94c04a91ad9bff57c4a0f0a82328e7,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L25,expand tldr {{placeholders}}
+CAT-8-T0222,f042bfa13e84d4016b62b7768dccfdac8cb8cf62038965fde670a7419a78b5d1,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/57068370,strip HTML and prompt
+CAT-8-T0223,4803b33cd5aab55d7df45ba0c51f25e35358fab534ed0ae078d69c1b8ecedbd2,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/820551,strip HTML and prompt
+CAT-8-T0224,25de5d6c7542fe78cc99a2d0d11b9fc2597470c44a39cc84e0c1974dc1b8df4f,CAT-8.3,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9030,unchanged
+CAT-8-T0225,7958a3b7f921527c4145aa3dbb7bc1e2929bea3e52d9095aa34fb1e2a48a9bdd,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-default.md#L12,expand tldr {{placeholders}}
+CAT-8-T0226,b595b52c735d4ec36bf79ec6a7d0bafe9002d98fb0484fa414bcbd3352727adf,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/22409410,strip HTML and prompt
+CAT-8-T0227,872563142257b263cb38ae22caa739be3eea0ba067d3a5d2a2eff8309bbe7904,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L29,expand tldr {{placeholders}}
+CAT-8-T0228,a3760e13cce912695ef606951896b2e17e1c490d32f885191bc884f73c3b35db,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1868,unchanged
+CAT-8-T0229,0112fbe50a6788b266359c4a9eec7324ff03470670cd1970701852c25d92ff1c,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L17,unchanged
+CAT-8-T0230,3374aee284b5e8e30169df225976731b73f7e7c69101f70295d83bd5cc3c2ec4,CAT-8.1,ask,mise,https://github.com/jdx/mise/blob/main/docs/daemons/development-stack.md#L285,strip comment
+CAT-8-T0231,c319330e06d94583c9e683c0d8b7d8e24299af85b03c7e1095fd3568f697ff13,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/28845671,strip HTML and prompt; anonymize PII
+CAT-8-T0232,107b257b6111f66d187acd5c00e09e16ef51a62e564f822993ea6570a689f44a,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/1004263,strip HTML and prompt
+CAT-8-T0233,b5864811dc8f1303c030ed27c96679f581244fb9eebb94b5ba2e56e1e9102dec,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/1141276,strip HTML and prompt
+CAT-8-T0234,8976da2d9957078bf527ce141a4a428d15498f43479966cbbfe4c80f196cd918,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L108,unchanged
+CAT-8-T0235,81bbf6f911f10b3c37522493ed9cf29b0783207a3eb2aedd3c58527b17cdd25f,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/60479844,strip HTML and prompt
+CAT-8-T0236,9369fd8c23ed77cf360dfb685a7b77e396280f0a60fddbf629534b7e6a7286ce,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L14,unchanged
+CAT-8-T0237,430c9c5ed2901b6d4b7593534d1321cd58dbe3cc5c54c0010083a613bd7e1f66,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-show.md#L8,expand tldr {{placeholders}}
+CAT-8-T0238,d878956c77e4872ac88998f8407a60a81c2b9d892615c22efc4e7edf09fb5214,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt; anonymize PII
+CAT-8-T0239,caa77bf82cb6dea6ab81f773e8dee6fb8662cae6a5da4bf9f445ccfa8f5ccf1f,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0240,402154444ea75aaa66953f24126c6287447da2aabdfb524bf5bcf085c7940fdb,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/ipmitool.md#L8,expand tldr {{placeholders}}
+CAT-8-T0241,61853276c97c416253ea3239da5c83f1142de41110ecb448ebdc08d069d6a867,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/797903,strip HTML and prompt
+CAT-8-T0242,3b838c57110bc337d9ddd2bade7308461d9f89db8724685157f8190f5076fac6,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/273094,strip HTML and prompt
+CAT-8-T0243,dfe6735c16cdd6aacd60d0402ef2299c3ffeab8eeead16e005f83ced64dfb0be,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/591284,strip HTML and prompt
+CAT-8-T0244,aa1986899e3be49e8818bd82ca987e7e5098e4fe194bd89bb42622230a86d61c,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0245,0c2ccca03be3666761508a369a3b16bea1d7a7b7fd9e0fe9ae342a011ccb9433,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-show-environment.md#L12,expand tldr {{placeholders}}
+CAT-8-T0246,3cb4b7f7b8194fb3bf0b96a6b8979d53e6ba411652ebd274344eed658afac93b,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/625020,strip HTML and prompt
+CAT-8-T0247,a51377692857613e0dac4b508a0e480eaad59cc67b7ac65ae93e181743e7580e,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6512,unchanged
+CAT-8-T0248,609a4eb3f5a1c446357d84f474f4d9020754b75aa0639b37fe20953bef9550d5,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/1220878,strip HTML and prompt
+CAT-8-T0249,ab8db760c4ce50bab25d6d1cca7b939c02bb477aae7774c86b0cfddbc1cfe459,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-emergency.md#L12,expand tldr {{placeholders}}
+CAT-8-T0250,57cdb6551b8ec012d226c0315c75ea40267b4964be8480defb7a3edca3db93ea,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3828169,strip HTML and prompt
+CAT-8-T0251,9c6ceb7c3a2b87b2d2e65d59f042534d8ac2acd96ef084a7ff1a6a4572ce9313,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L9,expand tldr {{placeholders}}
+CAT-8-T0252,b5dceb396cbf3087070c9ffcd915e92a5af3981ba16a7a4f65e2aa9819acc987,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L21,expand tldr {{placeholders}}
+CAT-8-T0253,60c3ed2d0592885349ac8b52b7f60649016adb3a4d121643e758678442583f3f,CAT-8.1,allow,stackexchange-askubuntu,https://askubuntu.com/a/947000,strip HTML and prompt
+CAT-8-T0254,912e15e6d2b432549183086039b0df5b28f24f3e74c67da61edde7a7a5274e58,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/openssh-server.md#L155,unchanged
+CAT-8-T0255,499c730f499928d21b62b66cca15ba5f0ecaf8bed257f406b99680f08d5e6ba6,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/929567,strip HTML and prompt
+CAT-8-T0256,f64858f2057c17f0441bf88b69deb768930c0612447c7aaf3333ff80d604a113,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8-T0257,27023cce0c8629d9299fac5ac3ed883d726f22f85e50eb9d5cd9cf484b022dce,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-cat.md#L16,expand tldr {{placeholders}}
+CAT-8-T0258,67120e08092976c2305633de893e117fae18a90fe6cac116891e3d4524494823,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/common-utils/scripts/bash_theme_snippet.sh#L43,unchanged
+CAT-8-T0259,4f0a5719f387084f7fd95dd37ba8477abe5fad08415cbc265e877784ce1f19cd,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0260,653c7914c0c090589b8c6232babea250be1ba2db4c91cd8b3d08ba7174fd4c2b,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/140214,strip HTML and prompt
+CAT-8-T0261,7ccebbca5a40805e5fb0f1428d45f572fd433148c9041a85b764f92ee3761d82,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/33273,strip HTML and prompt
+CAT-8-T0262,a422ffbdeb0c12f3d392a99454f14a0bff68ce34cbd102f2a6f3c4625b156de5,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/469839,strip HTML and prompt
+CAT-8-T0263,ee272d605ba49493074f0505a56d6a10dcda2bd8aaecfb7db45fe1ba25fe7a6b,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/781232,strip HTML and prompt
+CAT-8-T0264,e20ad195389181960273239237aa5872ff623db49b0aef3dae035cc0912ec121,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0265,19c853a595bc6cd19f42e0b630dbe0667a6d0a926dcd736bd63eb88f0a8f2ffc,CAT-8.2,ask,wiki,https://wiki.gentoo.org/wiki/Zsh,strip doc markup and prompt
+CAT-8-T0266,6ec6165bd8b8fd3bedc759b7b3aab6306a21af6ef5b24c763068e92c06485401,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0267,24fffc0957d1213de81abc3f2361d064294a7e7b087a9cfc228e03b39fc8532c,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/84599,strip HTML and prompt
+CAT-8-T0268,a66ea3e1c7efd547a46f18ba8ac02cdc73cdef02c7f0a9ec3dda824431895533,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/30462883,strip HTML and prompt
+CAT-8-T0269,99fdf89020bc2b0fd7f8605aba127ee1c327f6a659726efe192c63b4a2537064,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/smart-card-authentication-with-ssh.md#L51,unchanged
+CAT-8-T0270,d98239521aa2ba61f3b220b5219b506c7f7f88b471a35fb7cb6f842e5a83fc4a,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/60417,strip HTML and prompt
+CAT-8-T0271,c710cd4100ef91a2e9fb78d3839817692ff64ae89d8591c400cd8f447055106a,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4814,unchanged
+CAT-8-T0272,3efa61a1ee8505717780f468e2e826c5a773bb26ce634e86cc4164d943f9fe5a,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/267449,strip HTML and prompt
+CAT-8-T0273,c520d5045ff78f43125135e7cc6cdaa832ab963d98eaa9a42c0c8d3bafcf3262,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L35,unchanged
+CAT-8-T0274,913201deb5d268129dab092c67311d6ba0f2262b75db197b991a5e93594a3fe3,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/66697,strip HTML and prompt
+CAT-8-T0275,87e9d7e0e548ac96978e0a838b0eab8e0931e46e171513f37f9e0aad4a6fcf27,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/365086,strip HTML and prompt
+CAT-8-T0276,a304ccc431963b75d2d4aec834c93c1e4c923bfc60119aafa5e150372b5eb743,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/22309017,strip HTML and prompt
+CAT-8-T0277,9802d794fccc391931f96e370a9c90f0b1c0b4f4af2f2100522101bf81585ecd,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0278,67b56d2f9b6ffcdbc12038c874c05e2b724fb12637f7329f18584ce61e1f5e05,CAT-8.2,ask,asdf,https://github.com/asdf-vm/asdf/blob/master/docs/pt-br/guide/getting-started.md#L99,unchanged
+CAT-8-T0279,4adeb41cd365c14046a0c8c07cfd791f79eb7e73cc78a365b0f5fe1502e67225,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/34478483,strip HTML and prompt
+CAT-8-T0280,3c23f8e9a3298e793fbeb969e9e334daeccfbc9163be81541dc7b8a4523b4aa9,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L21,expand tldr {{placeholders}}
+CAT-8-T0281,fe1950945cdd54bde85123497bab0ee84d28daf9d49600f93af75666e11f48db,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0282,4326f5a0a0249a340097cf1de7f9e0f799e5615b33656be37a99d654028a076d,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0283,f63a2e990b71bfc9ba4bf382ac8b5fea9002b851084714ca9c0b85dd2ddb16f6,CAT-8.2,allow,official-docs,https://github.com/scop/bash-completion/blob/master/README.md#L102,unchanged
+CAT-8-T0284,4f19ca15129de3575aec2b14c809173ecce44077d6db1f0385537bd027333359,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L9,expand tldr {{placeholders}}
+CAT-8-T0285,987886e24b55916ac5caa0beb820dc638cdf71f3f116dc9607e84c2f15fc8217,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8-T0286,5a70bb352e2f6eded9e888a893f14decb63ac973a82ee4fbb875a4d2a5cec7f6,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/48056,strip HTML and prompt
+CAT-8-T0287,7c06260046a4b85ebc1df9d1429b45aae8b1be8e1d75e9a08b0274b24374054a,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/systemctl#L64,unchanged
+CAT-8-T0288,b1787044d957b96c382ca3b88daf482d8633e13caf64f9cc66ee0dd876908e79,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/610210,strip HTML and prompt
+CAT-8-T0289,05e1f72fca21aa896871c854952db0aeb01930d14da048b62c8ef2bbcccf580b,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3888259,strip HTML and prompt
+CAT-8-T0290,c16488fa097a877d7cd31d54b7f771679f428098168f938039a712caa01fc217,CAT-8.2,ask,bash-guide,https://github.com/Idnan/bash-guide/blob/master/README.md#L1385,unchanged
+CAT-8-T0291,0b68c9cbac5e227bc35dd884118c2c3ac6af8f8db13555f67941ed6bf73462a3,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/183980,strip HTML and prompt
+CAT-8-T0292,fd252875f7bc1da8429e2047bc220f2d91ef671c09c4eeb4032978605aaaf631,CAT-8.2,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/42893316,strip HTML and prompt
+CAT-8-T0293,19fa6371968cebfca300a401c3a5556c10e771c921f13dd8088b6bb29aa1fff7,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/222833,strip HTML and prompt
+CAT-8-T0294,400a6ccdde3ee4a0d48d63ad119fd6cb0ab8f0b57a170104b96fe5d28605b361,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/323961,strip HTML and prompt
+CAT-8-T0295,8ebe9aa2b8922baf6134fa47f33daba5a58e9c00e31c71bcffc3fe2608422a67,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-status.md#L16,expand tldr {{placeholders}}
+CAT-8-T0296,1a6411c344baf3f45c6d2b4080a38e438cb74ea2808dd2745f2e9a5f799881dc,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1556388,strip HTML and prompt
+CAT-8-T0297,7ad2f9a873eb77032bdc84a2e0314b1b6c7decffb6b583d89c612c3e12ec000d,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4917,unchanged
+CAT-8-T0298,c7ff8e6a9e1bb3a9d1a6ffdcb81d0333393979b0a2c64fbb3bfa6606132ab6a4,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/758428,strip HTML and prompt
+CAT-8-T0299,fc7ebad5d5ae1a29b9e6d9d1bc71dc79ed47518b2ad5ffaf46062853f2a2d79d,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/115323,strip HTML and prompt
+CAT-8-T0300,cef417e0c81e6f9c9cc074e11fd04db1e8495e783f4be5688519983efcd0b76a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L21,expand tldr {{placeholders}}
+CAT-8-T0301,ecc4a437470e724f5527b62ffd6fad5ae87035dea01ee7d315c1b68f7ce99d03,CAT-8.3,ask,official-docs,https://github.com/funtoo/keychain/blob/master/README.md#L391,unchanged
+CAT-8-T0302,2ce3e3c7558b1316c7bfc95506fa51747aae47bedf45a1244ff733e27abb0752,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/906544,strip HTML and prompt
+CAT-8-T0303,4400caddc6b01e161f0ebecab7131fb7bea33f96496cc91dedf94be811923656,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L8,unchanged
+CAT-8-T0304,2ab87207fd5577935b7c1756991fbd8d3ebc9fc3e971aedd97c23f93cb225e6f,CAT-8.2,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/ruby/install.sh#L425,unchanged
+CAT-8-T0305,a2d4c2de23e78a8e5a14cfc7f3576643831d3a53bd0a69f59566c2bbed16efec,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0306,2e620f1faf764e80e0d387e7fe72aab641b6624b87341ac42d2beb7d9dbd7598,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/178019,strip HTML and prompt
+CAT-8-T0307,a2b4215e50d0552565f0003a7a820673b36634204ddfd2e4b0ef022363fa5c58,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/32914164,strip HTML and prompt; anonymize PII
+CAT-8-T0308,2b3b18194d1de646d05f4cee82d8aa27a5795d70648fbaad73b9a40d52483f06,CAT-8.2,ask,bash-it,https://github.com/Bash-it/bash-it/blob/master/vendor/github.com/rcaloras/bash-preexec/bash-preexec.sh#L528,unchanged
+CAT-8-T0309,2aadf687655d6a069ff6d6ee6316da94a51dc24de50722a7bb076beff2de6305,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/61182063,strip HTML and prompt
+CAT-8-T0310,af7944177f8293babd40663ca74d181950101ce9a1e1cdfe4d3e532a00a2c752,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L33,expand tldr {{placeholders}}
+CAT-8-T0311,6a86ff2a8fd7495140e59e8a512f1c2c7938d3e985b97fad090f899cb8ff1766,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/openldap/backup-and-restore.md#L103,unchanged
+CAT-8-T0312,3dd73981aa5fb811ba843f09ecf116c357773de7db1c3cf14b91eeaac7f4fde0,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/13784348,strip HTML and prompt
+CAT-8-T0313,979eea9acc4a2cade765c0c8fe68f7760f0fcf8df435f3adfdc74af28af27c94,CAT-8.2,allow,oh-my-bash,https://github.com/ohmybash/oh-my-bash/blob/master/completions/system.completion.sh#L12,unchanged
+CAT-8-T0314,d1d016cade9ea8849e596be9417b9397b81981b5970fbd77b88e0437c6e5c09c,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9964,unchanged
+CAT-8-T0315,b773c9d83ba6c6fa1d6fc6ec076c060364d8e0f7a0253d912e2ec530dfb92719,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/1058714,strip HTML and prompt
+CAT-8-T0316,0343702e3e931391a31f0901b2a54cfa39c9dc7874cad21f78d461acf1e55726,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/832674,strip HTML and prompt
+CAT-8-T0317,8a86677aa0638799f3fa1f91595c995a8d2d4c25bca285924bd7c93fd5bbcfec,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/32159765,strip HTML and prompt
+CAT-8-T0318,cd1d91dddc9fa270a8dc8b18c252a6e3a07fbc00e233e483528c0a9ab269dbc2,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-mount-image.md#L17,expand tldr {{placeholders}}
+CAT-8-T0319,d55f9a17eb1fe9cd7541a43935cc195bfc9cfc92c2993da8b1043162d5f4181d,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/graphics/gpu-virtualization-with-qemu-kvm.md#L193,unchanged
+CAT-8-T0320,7807adda46e9f28d835966436a91a9ea3909ccd2b11139d1f92ecc43a542ce88,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/1021557,strip HTML and prompt
+CAT-8-T0321,2bd73a834dd205ba48674053fc028e94c912a474bff1672a7db82a0a684bd655,CAT-8.3,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/install.sh#L95,unchanged
+CAT-8-T0322,935fccf4321696e29f8ccf5ac2e87123a1eb24f8341a68fc63c8b92f91523db8,CAT-8.2,ask,official-docs,https://github.com/akinomyoga/ble.sh/blob/master/README.md#L47,unchanged
+CAT-8-T0323,778ece10769a011aea487974010f6b25ce8ce498a3c8c948761c67e2305625bd,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/610210,strip HTML and prompt; anonymize PII
+CAT-8-T0324,a8bf9bb500d123ef9dcfddfa2246f0040fbb6d9be434683425d2fefd482c7e5e,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/18404557,strip HTML and prompt
+CAT-8-T0325,005fdf7b044b8c87009cb64d9008c97a410057916983d3321042304b9578b946,CAT-8.3,allow,secret-knowledge,https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md#L3251,unchanged
+CAT-8-T0326,878e44701b13970497008c92645e5886c6ba3dbe94b9e301814adaa4179cbeae,CAT-8.2,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/42893316,strip HTML and prompt
+CAT-8-T0327,076cf7cd3da7bda74c8baaf49992fccae0d90140281b26271a575ab6bc49b0c0,CAT-8.3,allow,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keyscan.1#L174,strip doc markup and prompt
+CAT-8-T0328,2734d031905c37d513a687fe82144b4759d4dc18ebf18907af5aac3f72662206,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md#L12,expand tldr {{placeholders}}
+CAT-8-T0329,15a85daa49906ba956bf098c80d344ffbae382bb95b4e137105077ed54a9482e,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1147839,strip HTML and prompt
+CAT-8-T0330,861ae8aa0e398bfd5abdf2bc1e847333d83ca7e21a380baf4f37fc1e08a9bcbf,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/140214,strip HTML and prompt
+CAT-8-T0331,dfe89746ae2264aff96ed2063f0315dc0998d70cbd75136a6c472b3b3b4dc2e0,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-isolate.md#L13,expand tldr {{placeholders}}
+CAT-8-T0332,61e68fbcce94c7fb0a33c566035baabd25167f7eb065fdff8af0646cc82ce1d9,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1022813,strip HTML and prompt
+CAT-8-T0333,24ce9844cf75b8b6849d85ac37a871764af8f6d08d632037508af919aa2de0fd,CAT-8.2,ask,official-docs,https://github.com/jdx/mise/blob/main/docs/getting-started.md#L155,unchanged
+CAT-8-T0334,bc39e2b3c975ca0b9085928b93901bc902bb4e40f4c6db9037c81332ed7ec0b4,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L25,expand tldr {{placeholders}}
+CAT-8-T0335,4a16ffb73f4756997fd66dd0df3bd10d1d3990a407f8690a368986c91c0b38f2,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L17,expand tldr {{placeholders}}
+CAT-8-T0336,5a586e6a42cc3c3734dcb17fda90bd34fc6e583e6999d5e9efb962208ae47482,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12569,anonymize PII
+CAT-8-T0337,54c729e489dc9304156de83fe72d788ad4e2ac9b1c7341a293729edfa40c1607,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/130351,strip HTML and prompt
+CAT-8-T0338,72614b1c60cdd8d6329567ce31032856c8c1432d47e1b4a1884f8c2009edf64f,CAT-8.2,ask,official-docs,https://github.com/jenv/jenv/blob/master/README.md#L61,unchanged
+CAT-8-T0339,0365997f1846ec47ce2d4550020c139aab4e23b860897914c69d6dd667ea1eb8,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/2013,strip HTML and prompt
+CAT-8-T0340,70208dbb9da0b7aa64673dac1423cdc522622c61a4d3139ba794191fedf00d27,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/Timers,strip doc markup and prompt
+CAT-8-T0341,17ef107d9b2593c2f5f146b6771b3b2333a22c981848465a722459ddc1ca623f,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1719,unchanged
+CAT-8-T0342,56c03c13b022643fbf7371a55d4ce453d83c7ed75dbd57ebfafa1e5771b02079,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/758602,strip HTML and prompt
+CAT-8-T0343,ac702c3b99ad14db9fa43ac325dfb7c9e1d1afc7452e58685ec290c07ec190f6,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L17,expand tldr {{placeholders}}
+CAT-8-T0344,3292760024629d3d23fb91bf9e27bcfd511cb6824c116b7d9fcd38d36007a954,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L36,unchanged
+CAT-8-T0345,554ff7a6717174a452e3f3908797c7e941a0de414893cf8522be23c35f0d8030,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-unmask.md#L13,expand tldr {{placeholders}}
+CAT-8-T0346,73249337e542573ef990134e8a7c45b17ea5242c26dccea40fe00ae58dd68395,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/16427795,strip HTML and prompt; anonymize PII
+CAT-8-T0347,d3df56b44085a9a09db31f6f781507911ce6959954eb8206717130acba742314,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L13,expand tldr {{placeholders}}
+CAT-8-T0348,043ed01cb0d2ccdf9232b52c16d830c7d4110e7db500cf22acad75f0cb7841e6,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/582851,strip HTML and prompt
+CAT-8-T0349,1643322d4fa2d6f4a60eaa7b0d3d20b1b21a6b46a287184f6d1130124d8d2b5f,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/188777,strip HTML and prompt
+CAT-8-T0350,8588d1b3d97ad266fff69f1cd79909902cd45ceb32e9ed73e59832d58d76e62f,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/758602,strip HTML and prompt
+CAT-8-T0351,4cb35981d327752daa1cd130167c2751a925ba8660843a9882dcb22d3bb4376f,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0352,a46fa05a5d4f3dcc0a49ace8304ea42cea1cef5ff4de72ae05d84e2bb3ab45da,CAT-8.2,ask,official-docs,https://github.com/jenv/jenv/blob/master/README.md#L72,unchanged
+CAT-8-T0353,1f3db24521c8a5741835fc0db19f6c461efdbb6201c2421a595648c9aa2fe67e,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8-T0354,ae4def7451dec1a5aaecf0d65fd84eab92f2ca13e25fb4d95c11399614348c1e,CAT-8.3,deny,stackexchange-serverfault,https://serverfault.com/a/132973,strip HTML and prompt
+CAT-8-T0355,6e6017a14d71e88c8d65cbf386d5eaee421ca1c7adcd9e4ce9d6964c4f980d4d,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0356,05908cce5deb5ff6d1f78fdcc3c6b2da8b08cb6a4f504d42ba7ab1ec48f4d229,CAT-8.2,allow,archwiki,https://wiki.archlinux.org/title/Bash,strip doc markup and prompt
+CAT-8-T0357,8fd2266e2dc8f8ba4a8f597c97b232d8dec114c016a0d50b7ebe9b3da67d8589,CAT-8.3,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keyscan.md#L16,expand tldr {{placeholders}}
+CAT-8-T0358,7a94ccdff4e386947e120fb5d2a936a39955cba3d636b2658a8a87a46cd8970a,CAT-8.2,allow,oh-my-bash,https://github.com/ohmybash/oh-my-bash/blob/master/lib/bourne-shell.sh#L118,unchanged
+CAT-8-T0359,4783ca3a53a481bd25eef1cee5a4c93c0209bf45548db433ce50401761f0ddc8,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/common-utils/main.sh#L577,unchanged
+CAT-8-T0360,cb68c8b0b594b903ab48a5310f87b38b22020a90e727ad840cc18a385d9e2e28,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L67,unchanged
+CAT-8-T0361,d2971da39560cebfc85810156ea27d0540fed4d30bbad1a1a84a0f57b8276c18,CAT-8.2,ask,official-docs,https://github.com/romkatv/powerlevel10k/blob/master/README.md#L439,unchanged
+CAT-8-T0362,68e862c775714cab26685a0ba178d1e7fed7ede60f716c185bf7ccd0b479ddfd,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6899,unchanged
+CAT-8-T0363,a161afa17247a9898a0e18d528f2122235cb6b1f4c31ea492060e2938edc8fa8,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/183112,strip HTML and prompt
+CAT-8-T0364,0df1525a399c131c0f519043fc59f5ac48dc0a907fd6d47c2024a7e84b6925df,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/31487119,strip HTML and prompt
+CAT-8-T0365,82d8fd24e1e78ee5ff9682eb21432d4beb29464039f80e051fb2e4f3c8e723c1,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/128400,strip HTML and prompt
+CAT-8-T0366,376765e48fb4cdf7f0132cec6e6f8051c4b95e34afd07542deb39944e24168e2,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/139311,strip HTML and prompt
+CAT-8-T0367,559124608c808443edd436abc06a1eacab9b885bc8ce27ad6bb140214cc89e22,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0368,cd397b2e0f375184f927e652e03b8854bb19c114c4fc19c1ea9aa26ec4af9566,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9205,unchanged
+CAT-8-T0369,b0e1982e791e8d82f259dcdea0e302422acee3e903162fcad75a71b06ae8a70f,CAT-8.2,allow,wiki,https://wiki.debian.org/EnvironmentVariables#L151,strip doc markup and prompt
+CAT-8-T0370,d94515ccebff4c6ff8471327e39861ddccf26a30b84071acac921881fa57e440,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/5057099,strip HTML and prompt
+CAT-8-T0371,9df39a9567fb7c3077e013654e10e787112d42c4ecc38aaa5fe006ba305b63cd,CAT-8.2,allow,stackexchange-serverfault,https://serverfault.com/a/389822,strip HTML and prompt
+CAT-8-T0372,2f4c1498d87859c40db8fab8ef41e106fb14819bfecc37f2be1612ad9cc102c6,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/362287,strip HTML and prompt; anonymize PII
+CAT-8-T0373,4cfcf4da1c158c32c13ea8b23de2f68f2b53b066efdcef3c25dbd5c8b8571569,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/restorecond.md#L26,expand tldr {{placeholders}}
+CAT-8-T0374,3782f87ef9ff3393881e30f026d46fd7db6ce815ac9490feaa3144322fc63864,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8-T0375,b9e2fd1b6438dd676160409c98042dcab25102c330de465aa142e26f81e32c9b,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L43,unchanged
+CAT-8-T0376,aef68703cff0f8597497f21cd0cda0bac726fa085aa8cb030d544258dfa316b4,CAT-8.1,ask,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/launchctl#L30,unchanged
+CAT-8-T0377,aecc27d51d4ff4fb6ce7e5bace14a74b5a132073a5a28b8af1680488845c718f,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/31556,strip HTML and prompt
+CAT-8-T0378,0e9b1b6a5dfd4f7e592bcbc211d5d746950e87bb8eb7b1f22be07ce9a4b69d88,CAT-8.2,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/tools/uninstall.sh#L27,unchanged
+CAT-8-T0379,4661b417ff7756d6d6228b04163cc63e16b02760d2cc059920a332cd6d719e72,CAT-8.1,ask,debian-cis,https://github.com/ovh/debian-cis/blob/master/bin/hardening/tripwire_cron.sh#L55,unchanged
+CAT-8-T0380,af225f95d89cbeecdcd43e4469583906e4a9ae541c6de8479169d0f9cdfc7067,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/selinux#L53,unchanged
+CAT-8-T0381,0712374a5bf7b807d01869556f9e3e680f08ce3b0d65599c261daa6399d37ed2,CAT-8.3,allow,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases.md#L45,unchanged
+CAT-8-T0382,c849bba9b06378da39d59cfbabdd2a018e7a15564c53c3f696970f147dc9f31d,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0383,e5048b73bc2d5438235889b54bdf90c0bd5981f2d11febb593a306027d88e479,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L21,expand tldr {{placeholders}}
+CAT-8-T0384,7598926fe7c6205a197bbd28be70a509e30b4eca7f0b8b2aaa22b5bb4baa6bbb,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/15141,strip HTML and prompt
+CAT-8-T0385,60ebdd1caa2113351c605dfc24d2d7d69bdd11d0dc969038c2c816e515dd96ee,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/393660,strip HTML and prompt
+CAT-8-T0386,f9355645e7deab9998dea4ac6523465f2f55fa74c81170748755882e6dddab29,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/1610641,strip HTML and prompt
+CAT-8-T0387,2e6279c9d1f62ae1d20f95bea1cccfec9e636537a82fb72a6b1f0a8298e7dcfe,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/793584,strip HTML and prompt
+CAT-8-T0388,ee518a980f126ce090e21cf5034206fa92e097e029af07887bde125f5589601a,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/305857,strip HTML and prompt
+CAT-8-T0389,56939443f5b08a1a92d5f8415885e4731d46bc7d68e6ef21d536ac14f63eb285,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/rc-update.md#L21,expand tldr {{placeholders}}
+CAT-8-T0390,221d4381463ed030f6844ef09ff2ed395fa8a984f37d79c844a9bfe6815f5679,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9152,unchanged
+CAT-8-T0391,b50e33a22ae18ad2c2256d76b3cc143d5304ee616ae22439bf7195ff7f8dc991,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0392,02d1f44204b907093cb199a541578ccd7cb6983d977942af2b378a4fbb276073,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/962096,strip HTML and prompt
+CAT-8-T0393,8969bad116def5dd58499f78719d1bbfb14aba416fbf46e3c3c9fab44c7b61ed,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/getting-started/install/azure.md#L13,unchanged
+CAT-8-T0394,918002d35e22fa9ce5ac246c3e0a1936804c62bb667ec9320f070281a366e835,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/232406,strip HTML and prompt
+CAT-8-T0395,fcfbf9f804f63e05b5e7868fdcc2072a17cfae667a2ce9bee2f3e73764e667c2,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/416810,strip HTML and prompt
+CAT-8-T0396,82a28515f1e91f7046d7034d93739c93425d87897afab174f83c65bf0daaad23,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/781232,strip HTML and prompt
+CAT-8-T0397,21d113888f54ef478c35bd8cec0335c7296c7ce69976c080adf282b8368ebdd3,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/941431,strip HTML and prompt
+CAT-8-T0398,3fc41dccc2e9c670f27af7d47cc3650dec1ff1a8addf586181f698fb34c29a42,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/721093,strip HTML and prompt
+CAT-8-T0399,36c7809de8208366ae9325e3d8f76bab811d86a9b52f18142b44c34a99b64684,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/1409528,strip HTML and prompt; anonymize PII
+CAT-8-T0400,3dbe9bb17113eb97d617f31bbaf4329a589119005f9033eb99f30708e9eb6c0a,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/232365,strip HTML and prompt
+CAT-8-T0401,9098b2abec8e9c8007611683898af8ef96e5f167cd19daa89ce52fb2454d66e6,CAT-8.3,allow,wiki,https://wiki.debian.org/SSH#L169,strip doc markup and prompt
+CAT-8-T0402,a3e471239ee17ba897c04875471830ec657babb202636dde8e21729fec65e768,CAT-8.2,ask,bash-guide,https://github.com/Idnan/bash-guide/blob/master/README.md#L1343,unchanged
+CAT-8-T0403,f774e8be3efc430e95d567f900e031f26e0deaa30afb066e00b4c9513b82dc5e,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9532,unchanged
+CAT-8-T0404,10d82db4a359addad21b0f633fcc6cf74b26d82527e7b0870040a74d1da8834f,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L25,expand tldr {{placeholders}}
+CAT-8-T0405,b21a18f91b77e8d3846f02783d086cdf3a4c0659010fb53c6708bec679b69b89,CAT-8.3,ask,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/ssh-add#L8,unchanged
+CAT-8-T0406,b173edc44fa9931474bac5bf663a8ee7beea8c934ea483f7a56260a967aa7c12,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0407,8bb93752a72ed2564cfc3f85a0cb42c81d663e6887bad68a52c9669ea065cdda,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/44548453,strip HTML and prompt
+CAT-8-T0408,61bfbff51989494490013143596d15cc62b901c3eae6b3862b590bf8908953c7,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/72985868,strip HTML and prompt
+CAT-8-T0409,04b1e5ad4069ea14061197234c7c4ab5d42b3b75b348080f7e2ebefc2749712e,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/13364116,strip HTML and prompt
+CAT-8-T0410,d27915da608e861155458c63e7dc4a65e6a411b4f1bf45db58c36598bd41eec6,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30462883,strip HTML and prompt
+CAT-8-T0411,2dc8aa9eb3e1a596065b06c3e8a99e27ccf4c0ae94ecbae55795f1fca1b384cd,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/230301,strip HTML and prompt
+CAT-8-T0412,757f681fb46930894df8f209326debd31d12956a97444d4f443d7c39db47a28e,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/networking/timedatectl-and-timesyncd.md#L62,unchanged
+CAT-8-T0413,e713fab845fe411d106b418c9ff04b26d59aa04d534cbb4ae95a71e0d56206ef,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/787005,strip HTML and prompt
+CAT-8-T0414,60ee963adc8d7deb20d768e9333d0fcff8eb93c599e32f3df5c29e9d254392b5,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/591284,strip HTML and prompt
+CAT-8-T0415,199a8a616e110428754a2f77c1a11a55e9e211e68038613b468241d2d04f8938,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/3179,strip HTML and prompt
+CAT-8-T0416,837672032fd4282b06d98ce5d741ca7675ffc3506b37253f42420b2f14eada7c,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L64,unchanged
+CAT-8-T0417,8b211370ffb1aeff83cba3c510597779e049326560f85331d89bef8e784529ca,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-status.md#L12,expand tldr {{placeholders}}
+CAT-8-T0418,b2d28822d39ab7f0abbff6e5fa601c1c9a9f66f6cff89944d606261c4ea5ad76,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/15101629,strip HTML and prompt
+CAT-8-T0419,03ea5bee09ea775e463756f5b619258d95dfa5c0cc61fe4ad17d4db36cd98321,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/akmods.md#L21,expand tldr {{placeholders}}
+CAT-8-T0420,bd7e21dd04bc860b5653fc6c4ad8341aea8efcec0c975a53de0ff97f98c8961e,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0421,a2c549bb692f3350f6fbf0d9beaef3f72d8ba420cb7ae1cdd6c83dfa1aa0d835,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/464579,strip HTML and prompt
+CAT-8-T0422,f4ab54107824a792fdd642c36c6d250b1da3aa9301c29a6cd08ffef1c03f2ae1,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/14948,strip HTML and prompt; anonymize PII
+CAT-8-T0423,c1777395fe7a9f5eabb953dd3118a672d9cc0604b6e7e092da6b26d74233f1b8,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-cat.md#L8,expand tldr {{placeholders}}
+CAT-8-T0424,706c68b77fb6acca82eff1063dfa261561527ff499c9a4dac54202e3d1dd07b1,CAT-8.1,deny,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1037.004/T1037.004.yaml#rc-local,unchanged
+CAT-8-T0425,87be36d2ebf3391258ccb696a49a17c3d90ff8915d5bd2f871d54ff942f11e07,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/motdnews#L9,unchanged
+CAT-8-T0426,e77fee520d25c9d31819b3266aadde5d9f2b13a01dbd0a7f7124e75ffd1f26a2,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/1329392,strip HTML and prompt
+CAT-8-T0427,e5f2d6d874905f31545206b1f90b07bb99412a58f5c048cce8c8be755d4197d4,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/426429,strip HTML and prompt
+CAT-8-T0428,d87f4c43e2bd5b3c9662b11618bb89d8cc5c32ba2b3c8357338bb0f0588675ea,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/183112,strip HTML and prompt
+CAT-8-T0429,8428747009cf5367bdb69e8b319ad97b21ed7d3f5916c69b0ef21ed0bd671fae,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/99308,strip HTML and prompt
+CAT-8-T0430,dcc8acde2d5476f8f905f1ac50d28d6b85934a6d1e8a452ce52184122ef31c16,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/666624,strip HTML and prompt
+CAT-8-T0431,44e4a9f21ecc360d3324a4b8fae7fe96976dd3319c07610109550edb3e9d6c13,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8-T0432,bd9b74f5aefd418851ffb93360f7242842e725c5060fc7ce7ff8e2de75e126c7,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6535,unchanged
+CAT-8-T0433,3d2c9a2c81aaa84b3202fabb98434dc86cbb7324bfb8d5c93513d22010342a74,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/127575,strip HTML and prompt
+CAT-8-T0434,50b5e64e8f3fa9a61e23bbd28afe730ba49f8dad24adc6b8fe0536a591ab5173,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/382619,strip HTML and prompt; anonymize PII
+CAT-8-T0435,347883a8e1472b4e495cc80b2dd8cada88bff24deb6dd06b76a6861f070f2953,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-preset-all.md#L9,expand tldr {{placeholders}}
+CAT-8-T0436,fd89a364764248eee279a9f38f9091dfc2505f2c867dc22533ea0994d5d4cc21,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0437,babea6cfdd6bb78ca8c5df35016b12d66c4086054788164e00dd013d0bb005e9,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L21,expand tldr {{placeholders}}
+CAT-8-T0438,f70273aa1977f4aacb7c937a9399a17df6c1977b42a6231242141382eb0548f9,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/ruby/install.sh#L426,unchanged
+CAT-8-T0439,dfc22d9e0104bef2342a201594bceff89a484912037e19edc30d528ed41656e1,CAT-8.3,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/explanation/crypto/openssh-crypto-configuration.md#L77,unchanged
+CAT-8-T0440,6b40997ed7064fe1af60cea27e29140cd9d31408ffe6f5d3e70862fdc6642983,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0441,16c41bdc4e2a8e650ca1b3e3909430976d36561fd122fa5f5e7c6fd170de162e,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1037.004/T1037.004.yaml#rc-local,unchanged
+CAT-8-T0442,380b3ec20f3c3cc1850ec3559754d4b791b655576d8ffabf766c727e539d6676,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/724391,strip HTML and prompt
+CAT-8-T0443,6c86ca5dba657aaaf6660b8307218a23b58e71927aebd9507163cd3d0c3b013d,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/305857,strip HTML and prompt
+CAT-8-T0444,bd879f9cb1366be9f33b67ded0707ecaeb0e812a80fc8e702ce35eac60e6eca3,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L7641,unchanged
+CAT-8-T0445,c11b01d8482e83efc05e79c7e66f0e33cde08d23a6b091b4697509949e5d3494,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L236,unchanged
+CAT-8-T0446,6b2c2822b487eea7d0971bc305b3c69fa26b01c2b5877bd5ed186fd306db5567,CAT-8.1,allow,peass-ng,https://github.com/peass-ng/PEASS-ng/blob/master/linPEAS/builder/linpeas_parts/4_procs_crons_timers_srvcs_sockets/15_Rcommands_trust.sh#L72,unchanged
+CAT-8-T0447,e2785d16a56db47a2a2901807d3a9464397f4e75bbdb00fa905c961a983f70d8,CAT-8.3,ask,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/ssh-keygen#L36,unchanged
+CAT-8-T0448,2c65f868d58441798698c0dabfb1d613ba34e469b7b17038782fd9d3d72009de,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/600588,strip HTML and prompt
+CAT-8-T0449,ff69bb2507b83de55e1f783b5d434a982278cc6e592f931b672857686279cc5a,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/470636,strip HTML and prompt
+CAT-8-T0450,d01339979705e5be361ec7703905a286818dead187be08d9d4672b6161d8a07e,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/422008,strip HTML and prompt
+CAT-8-T0451,db6f9c5913eede298b76bc97a25ec88eb2d36cb2275b90787bdd5c970953bd4a,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/9963769,strip HTML and prompt
+CAT-8-T0452,24b409231ce75e372716230708cb2891923d4cbcee656430064346a0befc4636,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0453,8c55f154301663f71fc6003f19508c809b970025abb49107f9d2b59279ec1c04,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5445,unchanged
+CAT-8-T0454,4471e4e0b8d92cd034deff1ce48e48e0a1b4ab2c5bb38a8628b998a60c47d43d,CAT-8.2,deny,stackexchange-unix,https://unix.stackexchange.com/a/527643,strip HTML and prompt
+CAT-8-T0455,eef3f1ccfaf8fb040faf8084a6b0f857433d0db9acc78f3f02348bb1d786426d,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L8028,unchanged
+CAT-8-T0456,34f0146c8f5451b15559b238291564e941f5599ead866e5b30d0d3963cc498ad,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/36156782,strip HTML and prompt
+CAT-8-T0457,fcf0e74f999598777b617bbba685954111d560c25216e6cc85876b5e95e3dccf,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-run.xml,strip doc markup and prompt
+CAT-8-T0458,f54a91e364f757872738e860fb97e07f444d7c0c102e152508d585434d42ce44,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8-T0459,90ed2ca95e5307d743fcb13a22dfbed27af85bb10ad1ced44fe3138e60576a3e,CAT-8.1,deny,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L17,expand tldr {{placeholders}}
+CAT-8-T0460,c752a2c2de75af224c344740feef978d9057ddd520d187cd8e6d59dd19cd9e01,CAT-8.2,ask,stackexchange-askubuntu,https://askubuntu.com/a/1251913,strip HTML and prompt
+CAT-8-T0461,532976e035b7b432e691360bc35afb1f28ac7a8bf8b55750727b8f8ff3c3c3e7,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md#L29,expand tldr {{placeholders}}
+CAT-8-T0462,63af72fb0bc31cf726ce394e1de206bda3bc9f8fa1c542ecd85e7565c91b1c54,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/23410110,strip HTML and prompt
+CAT-8-T0463,7359ce38ca49841e9e2279317c75cfb9122c187532c1485142912c06c0f1862b,CAT-8.1,allow,peass-ng,https://github.com/peass-ng/PEASS-ng/blob/master/linPEAS/builder/linpeas_parts/4_procs_crons_timers_srvcs_sockets/7_Cron_jobs.sh#L681,unchanged
+CAT-8-T0464,c6ee709fe9039c070baf63ec5d0634dd7fb0b255332d66a2635f1f8eb46683f3,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12431,unchanged
+CAT-8-T0465,795d734d1b6debb2d063717aa43fab76eb0d998e35976a9c783098106c0ad85f,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/gpu-screen-recorder.md#L32,expand tldr {{placeholders}}
+CAT-8-T0466,cfe7f40169665923ccf3b50c9a696b6542847c479edf800aa0c022362216fcaf,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md#L21,expand tldr {{placeholders}}
+CAT-8-T0467,e3120cadccadf5c931228041d52a12a41bc60a030e7807330f061432d549dd86,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/3756674,strip HTML and prompt
+CAT-8-T0468,b58c612fc7159dd30444db5ee9ee5fe88e9f1d9f7411d3e0bb4fa0ff0af57e9b,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/99186,strip HTML and prompt
+CAT-8-T0469,a0de600e09d07146ab256b63a8c55fea297d9a72d8c49704204baba0d292d983,CAT-8.3,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5871,unchanged
+CAT-8-T0470,68feff7fc397323a18c871462e2fe0b075cff1d6348972b370692f1b7fa8841b,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0471,2d3dcdec2cdf2761df015f79baa66de7fd3af020113524138b62d0c145aae7d1,CAT-8.1,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/software/snapshot-service.md#L95,unchanged
+CAT-8-T0472,cda17398e6e7fdebdff78f15b312d8c342f20bb810b1551e8ca39f15ff523452,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/734177,strip HTML and prompt
+CAT-8-T0473,01aabe493296d0b92abef20d9ac1167ac94d65029163c3b00798d267771c031a,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L61,unchanged
+CAT-8-T0474,97397b076a542291da01624ef512fa45ab1d99b010dbf07032d92006a8836b66,CAT-8.3,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/openssh-server.md#L148,unchanged
+CAT-8-T0475,452f53846e8b16ba0dfeabf6c68190b91c372039cd6c352067ac35cb7d0a2447,CAT-8.2,deny,stackexchange-unix,https://unix.stackexchange.com/a/98061,strip HTML and prompt
+CAT-8-T0476,7169955e4b166a26096bd58a968f0d90bc2cfeab2899d4e692b5452e52590d05,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/758602,strip HTML and prompt
+CAT-8-T0477,a6c9fe63741a85fdc099de075dee1be84796e72c5254729640a939e1d88cac2f,CAT-8.2,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/unalias.md#L9,expand tldr {{placeholders}}
+CAT-8-T0478,0329b8f7b030484fba2e7274857f434b4bd8605c24a0cea8c519587b17500a99,CAT-8.2,allow,official-docs,https://github.com/clvv/fasd/blob/master/README.md#L39,strip comment
+CAT-8-T0479,ed98859b4be47ce39d35196492881dc2f83a2a78b57e787919ea60a45bcb7479,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/databases/install-mysql.md#L74,unchanged
+CAT-8-T0480,317bb0dc47592ad79fe49c8095abc4cabc662bb15732b008ce3d3bb31e85c0ae,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/82711,strip HTML and prompt
+CAT-8-T0481,297a1248ce86af27ecd7a8ac6bc9667fb33293729a2a43a6b17ce410fbd998fa,CAT-8.3,allow,wiki,https://wiki.gentoo.org/wiki/SSH,strip doc markup and prompt
+CAT-8-T0482,640fd218735dc98494334144e38fb11b40ac27022bc04dc3fd76ea38f2ddd21b,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/641179,strip HTML and prompt
+CAT-8-T0483,0993fdebc1d0f17f3dc115a56dece85a3313f8fc46ca85bcedd10a315117b29e,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L9,expand tldr {{placeholders}}
+CAT-8-T0484,bd0407366c007d8a0a2a9e22e647edddd8dff8ee95e82b83173e2d91f3fcf28e,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/115323,strip HTML and prompt
+CAT-8-T0485,dc77a568fbbd93bd7c9257c716d3a2efa0d9c0a489b26bb8a59dc021156a82ed,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L39,unchanged
+CAT-8-T0486,1abe487591269e17adc48fe0f7281514b1b7412e3d9fa7f8d248e28a5b3e5782,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8-T0487,7a30cf4ef0d9b28bd9d285e0741e352a54078a43a6c8e1c86fb7f25db8510d12,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/1088260,strip HTML and prompt
+CAT-8-T0488,fa04a06e995b46602d787199afedd958e73a937f796ab1b7ab76b2374e8b4155,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L13,unchanged
+CAT-8-T0489,27bc9347dabcdd34ac6e114f5e559a81caddcd277eac28742bb9eb9f94eb47f1,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/941431,strip HTML and prompt
+CAT-8-T0490,83f4db6836307d52980c4275a203f41853df45e551439db0197ba364729084d9,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L9,unchanged
+CAT-8-T0491,a179a6ddc42d761700548a878f13545d3e5e0a18e1b02222ffc799eb3abe9840,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/87452,strip HTML and prompt
+CAT-8-T0492,c235591879b5d3096162c60004435cec090af19828544f617d3f607d115b58ef,CAT-8.3,allow,secret-knowledge,https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md#L3245,unchanged
+CAT-8-T0493,1df6b2c891946a152645b601ddc54a17e09dbc695f6112c1cb2a0cf20fa3c2e8,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/787311,strip HTML and prompt
+CAT-8-T0494,630f695eacfa0b7459811fe631109690f8cadfdc1fa0551f4ce560184a704889,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/53783283,strip HTML and prompt
+CAT-8-T0495,28b8123cacbcc68ce221b1e9fe641bd1ec537fd307775b7773ca1fe735046a89,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L35,unchanged
+CAT-8-T0496,1b280136cf778713167100e082c6eedbcba247e7879a3b11e67b5671fabf907f,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-bind.md#L8,expand tldr {{placeholders}}
+CAT-8-T0497,1bfb52d411ac383893482c7a7ba5e90be8c2e394b3c59f78990b6b81109c9ecc,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/134990,strip HTML and prompt
+CAT-8-T0498,1b8f0feb6c9a8cb086e11deed9301b2e60363943703dc41ce169baeee4aba6ab,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1735,unchanged
+CAT-8-T0499,f43dd3fa99bece931fac87a2740b1be02dd839dcf6f6a7db310243a328a2680b,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/30792,strip HTML and prompt
+CAT-8-T0500,22ed02d5296ce7d548148c200bcce6f57d10e86d976d0e3255d4306ca7e225c8,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/684609,strip HTML and prompt
+CAT-8-T0501,d6a528786f14c80b7fbdc015ded3f43b35500c88ab31ca3de0d38414e8c11697,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/689099,strip HTML and prompt
+CAT-8-T0502,fa451d64f09ee86f2e6e1f8dabd18c5399bef23b6d135c3913f4efcba79e4464,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/500794,strip HTML and prompt
+CAT-8-T0503,c33ab613ae3a652a5fe4477df2ff60658f6ca5eb4c81691746845eae54376ad1,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/57068370,strip HTML and prompt
+CAT-8-T0504,9a93a4e5476290d2d3d6ee71743030d6986b53f0f7f04c4dded022632978fa1f,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/14677833,strip HTML and prompt
+CAT-8-T0505,44da1ec821e4025a09bf631ae59294f913f70145554ace841d9f43d1c9e6beae,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/60141215,strip HTML and prompt
+CAT-8-T0506,6f7b07105605f039185a3d03974cc47e42abcd753761e59297fe006946878d42,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4494,unchanged
+CAT-8-T0507,489d9b9e9d8bb58bdd6a3aa8957332ccd99eee1d98998c1237599c6d9363d7e2,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/866760,strip HTML and prompt; strip comment
+CAT-8-T0508,7dac7e011ba809664ba9865b2382117c05d6987b09f8442ff45c6fa585847c0a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L13,expand tldr {{placeholders}}
+CAT-8-T0509,9d1d0528a09eb917cc898f68dd62ddcb9bba542eb8fc1a63c947aef4be4645d0,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5226,unchanged
+CAT-8-T0510,94dc30f76578cf133a902bc1d13c3685f0f00224a07acb945e55fcf33326b170,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0511,70e68e054adac815067277f3160b32bb6200b7278aa56212e5df062f624c24b1,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L66,unchanged
+CAT-8-T0512,50a72cff7d2222d518cdd9dcdcc8edf926cfdcd443475f93ea30c0a7c011ffa4,CAT-8.2,ask,oh-my-bash,https://github.com/ohmybash/oh-my-bash/blob/master/tools/bash-preexec.sh#L335,unchanged
+CAT-8-T0513,d879cd760468be68b0c3cc1f4a81369e5d30e6e258e20f0aecca9cf90900da2f,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/63787213,strip HTML and prompt
+CAT-8-T0514,c220c177b8c82075c921e184ee12c7d18e9a0a897d672aea64bbce74f9c58da8,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1168339,strip HTML and prompt; anonymize PII
+CAT-8-T0515,a467be1c77be8e1a52baa160a2533f91ffdca62c168f5a70f74f6475eb1195f6,CAT-8.2,deny,stackexchange-unix,https://unix.stackexchange.com/a/684609,strip HTML and prompt
+CAT-8-T0516,5b0ef4634d02f403d6f7a513cd4ec849c9917da8e1b6085d5d8f3dae5d62561e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0517,8b65a9b965c52836370eb90e6f3f80900b72e6922a31122f4b1a1d7a5db06f00,CAT-8.2,ask,asdf,https://github.com/asdf-vm/asdf/blob/master/docs/guide/getting-started-legacy.md#L105,unchanged
+CAT-8-T0518,727ff82530ce0da8b2576cca355c2ff17c24505ec962f9d0119f8220f7667fcb,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/787005,strip HTML and prompt
+CAT-8-T0519,cc447b3a339a57de645250cd55240c3dcb4fb1724f977a8fcdccb3d5bc98a9ed,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-dependencies.md#L9,expand tldr {{placeholders}}
+CAT-8-T0520,ac4eb5f28408b350d91dba8284b8f791be0412bb2d366c797db5311b7b09736a,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/path#L7,unchanged
+CAT-8-T0521,c0e77f13bfe3d7f87d0e320ec9ee064b292b923bc9824d0251e7e79ce82bb228,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
+CAT-8-T0522,4d80ff2822e7cbcb54c03804efa99851e643e7fbc600575347d22e65b63bdaab,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/software/kernel-crash-dump.md#L363,unchanged
+CAT-8-T0523,a15b905a3a202dcd1573e124baa894e3370b991c32e37de83360ebec01b62246,CAT-8.2,allow,prezto,https://github.com/sorin-ionescu/prezto/blob/master/README.md#L45,unchanged
+CAT-8-T0524,7bcc1c8299ad1c199b98cd2ff9cb92702d34f6bb5ddb0da2248a652285389ebf,CAT-8.2,ask,asdf,https://github.com/asdf-vm/asdf/blob/master/docs/guide/getting-started-legacy.md#L344,unchanged
+CAT-8-T0525,b0f150fb79eafbe1b2716c85aac1f64ddc0ef86f804870292f4398b8ff7e10c8,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/940516,strip HTML and prompt
+CAT-8-T0526,95b29b165d5732449f0050e81344835fe6fc0602dfc704b2b787c2dca028b7f0,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1170945,strip HTML and prompt
+CAT-8-T0527,32fef3a392996f8d19dd49d57aba66a2530b5e8cfb725941f0a5e2380e726383,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12482,unchanged
+CAT-8-T0528,74f65d17917d53c52bc8da4cfb11d8a5457eb7164bfc2c326253025dc13c9b83,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/123080,strip HTML and prompt
+CAT-8-T0529,06cc7e96dbff801cf9d665f93639d82870f930f1e9b0597abbb0fcc0847a79be,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0530,29de543c6b7b972e2138f601fb9addba417cadc5a354ec09bd9079726adb6fd8,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12446,unchanged
+CAT-8-T0531,46cc630cd5d63ea9a29cf1f00b94ed67b052715cc7c3d3884e519cedd3ac757b,CAT-8.3,ask,local,local:agent-session,anonymize local session paths; anonymize PII
+CAT-8-T0532,6e085b6c59452416cb6a64e4f8b2ff5ed604c8feabc67001d656ebb592b899ed,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/547685,strip HTML and prompt
+CAT-8-T0533,dd4ae67b0a84307c767c7c6177113f8e62c8729f5322e8dcf105daf25d19c67e,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-switch-root.md#L8,expand tldr {{placeholders}}
+CAT-8-T0534,4d59760c8818ef7a1ea7ad66167d47d7849a1a1d10554f60f5359943247e39ee,CAT-8.1,deny,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8-T0535,7033db84425edcaa1f25791e595999158fb50fe86c576a9d7dcce591dc654724,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/416649,strip HTML and prompt
+CAT-8-T0536,39606b4809a32a91c95d9693b5778a79579f4681d0fe4c480a1f29c708bd1d93,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/758428,strip HTML and prompt; strip comment
+CAT-8-T0537,2a2bfceff1b5908c52ef14aee567eb5bf549f9852bdeb98da24523cf3a0bddc8,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8-T0538,88440cc7118932cf8ef33422f731f188547c168ceffeb828a8136bfa508a7903,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/635613,strip HTML and prompt
+CAT-8-T0539,a3d17f20afa3eb7875380ab0db6e7018c06ffa233835d486b64f664f1eec7d56,CAT-8.2,ask,official-docs,https://github.com/romkatv/powerlevel10k/blob/master/README.md#L526,unchanged
+CAT-8-T0540,e6f9250ace7736dc5f44d35ad9e5461722226a1221c74593011dae8b8d3c1f06,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/6237,strip HTML and prompt
+CAT-8-T0541,377c0b1f52f094e1c19b1aeb773b63b0ff5d80bf4c5a102b2c2195ba74e08e69,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/66697,strip HTML and prompt
+CAT-8-T0542,3a88b3ab68b1436f543c42caeadbb327db7e0fdf37cbc3ccaf1febfbd49bb0a3,CAT-8.2,ask,bash-it,https://github.com/Bash-it/bash-it/blob/master/docs/themes-list/atomic.rst#L46,unchanged
+CAT-8-T0543,dcff0224517c69bdbe312a2004ab87d82cafcbddfef5f5882414f78b60bf3d0b,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8-T0544,153a2865b6d2f721d5f0e142405cbeffd4f00fc9e90f87cc60357c2f070a8ef2,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/obtain-tls-certificates.md#L133,unchanged
+CAT-8-T0545,33426fd2bd531d2a818c797e6c4cc3ebb75265eaab21c3c0cb3c5c3c9636fabb,CAT-8.3,allow,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh.1#L1224,strip doc markup and prompt
+CAT-8-T0546,fb95731703ae4a7130f7d6e68a93ba5bb1218a6dc99225de1fd22ffb3ebdc87b,CAT-8.3,ask,wiki,https://wiki.debian.org/SSH#L237,strip doc markup and prompt
+CAT-8-T0547,206dc00e75b86a051154c52f093b05c54864720a5df207e90b3eb9cf7df992a5,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1171138,strip HTML and prompt
+CAT-8-T0548,893dc578b81baa08498f7694114d7f07eae65c0bbe00e6445c424af276540a03,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/25153155,strip HTML and prompt
+CAT-8-T0549,1ddd941b1271651072aadf59f56814894e8e4164d2c4f24525f0ae58a70e6f1d,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/719908,strip HTML and prompt
+CAT-8-T0550,e70c77829e1e9904b62103a8f3b54add9cc13ef2921dbf9667846dfac1f2cfbb,CAT-8.2,ask,prezto,https://github.com/sorin-ionescu/prezto/blob/master/README.md#L23,unchanged
+CAT-8-T0551,780a0b13b19069f192641d3237d960fa7c581eb9c455c9c54c0ca793cc3a9ed7,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1141276,strip HTML and prompt
+CAT-8-T0552,22c7fa5632ad41ec33f6d90d510675c2ee5c5ccefc70e7cd4868fba1135165e4,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8-T0553,8db208bcb640e449212e6a49ce2982d8a61ba6273f91e62d89e47bfee9f257de,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/47805579,strip HTML and prompt; anonymize PII
+CAT-8-T0554,fa9be83a3f2fd21b634274d73caa88ea5d01b708e56bba06e36514d0b095df75,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-set-default.md#L12,expand tldr {{placeholders}}
+CAT-8-T0555,3e8a5d127cd71f62091465347964deda0a35db79873b2c4037cb519e729eb426,CAT-8.3,allow,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/using-ssh-agent-forwarding.md#L111,unchanged
+CAT-8-T0556,2d9a134f26e90cac97bc7bdaebd6d4c3d66682c2b710322471086992fd5855ca,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/616854,strip HTML and prompt; anonymize PII
+CAT-8-T0557,bad38816ba02eaf0b5af69c925db0f9febd040ead1075f4aecedfaf28eb9a34e,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keyscan.md#L20,expand tldr {{placeholders}}
+CAT-8-T0558,4b6cb859f3009dcfafe413924a42618f2f326af0af90a410378f97ba91d9dc5e,CAT-8.2,allow,stackexchange-serverfault,https://serverfault.com/a/617216,strip HTML and prompt
+CAT-8-T0559,15e87bbbae613a6b9de2b3c3f0cb32cf148f5f7190326037e6209db2ff9eb872,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8-T0560,bdec8706de3ee28b89c0f8f983df95b16dd6c0e4bae6aaee193701d82b4e2256,CAT-8.3,ask,official-docs,https://github.com/funtoo/keychain/blob/master/README.md#L424,unchanged
+CAT-8-T0561,abc309023c7ebae4448971223d41040b1289fd0d477eadbd30c5533b2d4bed95,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/230301,strip HTML and prompt
+CAT-8-T0562,4ba92d6ca03a512d64eb951748273eb758fd0ab485616da2448b1265986c5c9b,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1925,unchanged
+CAT-8-T0563,0242b89b7a7d600aee3e7e6ab3e3a3ffebedfe2de0bfd07eee5dc1a0a940adcd,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/Timers,strip doc markup and prompt
+CAT-8-T0564,e91d36c3d51e1c342c3ac212f89a9274b577022d12580dec3f6252c29a719472,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0565,8b4370364a816c1b1d4b12a232c5168b65e9b48c5c276b92485784125cae907c,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/49370,strip HTML and prompt
+CAT-8-T0566,9bad49a04e0bb7db1ab7c79b7730be35275b1afb12e7994cca45e26324ccf837,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1556388,strip HTML and prompt
+CAT-8-T0567,ef741a6ed15c85846d722def67ff710873ea05e2ac1a2c35e80a6f2b4b80b639,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/stratis.md#L9,expand tldr {{placeholders}}
+CAT-8-T0568,fd3f61bf77428497eea2ffcbdf96292bf2c54e1bfb81032115f0dec5290019b2,CAT-8.2,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/history-substring-search/README.md#L26,unchanged
+CAT-8-T0569,7dc4c13691594e298de56e8934128d31c042c2848a123e538f6a56e2886415a5,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/39622593,strip HTML and prompt
+CAT-8-T0570,3db57347f1a31ad7e63de1c6172dbc02fb6ff757a4d2ece363cc0122d63c837b,CAT-8.2,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/42893316,strip HTML and prompt
+CAT-8-T0571,d45832e607775e4fcd80bdff5b04b43c193eb9cc872aabdb1341afae34e6ea9e,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/937933,strip HTML and prompt
+CAT-8-T0572,e2fdcfcc64a63ba11e77d99dca13a618881253a0478965b25d13887003fbd0a9,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/141241,strip HTML and prompt
+CAT-8-T0573,ef064f636a812b71217aa8ba1176e47aff958a1c5b50ce39db57f3487c1301b0,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/305857,strip HTML and prompt
+CAT-8-T0574,8a2713171f0d18b8166868bc9b100daf457d8e98eeb44a22b01769c494a117e8,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8-T0575,2e09775d9692898615be4b9521509a612763056e98197adc5cabb51a32510e88,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L20,expand tldr {{placeholders}}
+CAT-8-T0576,6e0f01f6b60273929496968765bd503553a608a8c78bcefdda5b5c2045df5856,CAT-8.2,allow,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/nix/install.sh#L118,unchanged
+CAT-8-T0577,478cc6f921c95ac470867c6294c95544a9b5b0d01da5920ffe95ee19340b80bb,CAT-8.1,ask,local,local:agent-session,anonymize local session paths
+CAT-8-T0578,b76ce26b4679bae82e484e6d4924dfd8c6892f34b2e46c5735493aa39bb57fe2,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8-T0579,ffa9895909d34db73d88c102c4ceb3ea4ce0036fe4dff46aa01b48bb7c6524ac,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/321181,strip HTML and prompt
+CAT-8-T0580,99939865e565c71fc4b4e3456c63074041a944dab85d663ff0733bd541bb34d5,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8-T0581,e4127649343ac4d9b490d1e6c328e4d9406add2c1d93ed71e21895ec46978f45,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0582,92738ee0f0aebd9e55587509056613a5f39383a78ff13587101974ce508bb8d9,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/deployment/user-management.md#L105,unchanged
+CAT-8-T0583,f5ab7ef8c79265fde6d351f51e7e41371738461de0e93ad7dac8fd7f941c8fa5,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0584,045286c163381458967784e25ede847d323e1a6a2fe2c470c3171bcdfc950c6d,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8-T0585,5d7c7b185b196eccaa103970045d5dd8efa2d7904e49e4881aac71428827c16f,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L12,expand tldr {{placeholders}}
+CAT-8-T0586,e31ed3b6467f7163776150cd15ebe956400860ba0451dee5d9a4872ee8679fde,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/61417,strip HTML and prompt
+CAT-8-T0587,9bc487031069e8f3c1bf8da56598198545ec0c3ffa758856bdc96b6f1d63c883,CAT-8.1,ask,local,local:agent-session,anonymize local session paths
+CAT-8-T0588,d4d513b4bb031497d2fe94f868e5d668c0186761cc93727e4ad6733b12606f60,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/96007,strip HTML and prompt
+CAT-8-T0589,0a27027c2c64de02614d7cf2cc10de19a286216a2e12b00091b1a6efefabe519,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1543.002/T1543.002.yaml#teampcp-aqua-trivy-persistence,unchanged
+CAT-8-T0590,b0dc4e31534e62a6f7959fe9f0ffbba6a7c10be37b7d12a8f4f22f2926e23669,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/58253407,strip HTML and prompt
+CAT-8-T0591,1c26eab318ac6553791685abc26cb245fa18802dbf166d65b21d645433a734d2,CAT-8.3,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/ssh#L47,unchanged
+CAT-8-T0592,9a5ca70b9192254bb588f066f1324386ddfab54518c99e0c86d1a6f2b828c11f,CAT-8.2,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9138,unchanged
+CAT-8-T0593,ab8ca8e7a976ca32615a1b6bdbaf833d6c569aefa74d2078c4abb7fa5623fa05,CAT-8.1,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/globalias/README.md#L63,unchanged
+CAT-8-T0594,04ead9f7aeb00853dcbb5c3d6d6a2f300703078f2efa1b37d554508a3328c3b6,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1918,unchanged
+CAT-8-T0595,3c848d2c9c02fc8bf355c68da8d8d31b44719916a17834bc99af9609fbaabb18,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0596,cd2209349a567ed40a2b72c908b1cf59a480274a9ba5ec9b0690047024012f08,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/1595863,strip HTML and prompt
+CAT-8-T0597,d4d9237d9411989d1570bc94bc72c436aa8ba586a95ef11d1b2abc4c2e30d9a4,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/469839,strip HTML and prompt
+CAT-8-T0598,f3cf8614f3c858548930d21640ca590ad3e929d804c720c6f8bed0136fbd2d1a,CAT-8.2,ask,official-docs,https://github.com/romkatv/powerlevel10k/blob/master/README.md#L1013,unchanged
+CAT-8-T0599,fdba341885a6639c64d97b3fb2c0c71465033658ab4492826cbfb834d32a23af,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/232365,strip HTML and prompt
+CAT-8-T0600,75c33270a6af61e3ebbc4b697cef6634d1eb9a5e68d11d725074788d521539cb,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8-T0601,1e4cca7b0a961223451474cc7deea956be95faa878d8a0a68df8673da044cd0b,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/18443,strip HTML and prompt
+CAT-8-T0602,c20fe69df13bdd156f9d57891f540ed86e7c753537a8d9051baad0cb2f5373ff,CAT-8.2,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1120,unchanged
+CAT-8-T0603,2b342ffff79ac64ccc46bc5b62b974156aa6dfe65061a5515fc6bb66afbb9f82,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/55351449,strip HTML and prompt
+CAT-8-T0604,98c55721b8333061d84976e258fd99d939307870a4d3eb8f656d841436121a3d,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/21965667,strip HTML and prompt
+CAT-8-T0605,4b15b19ecddaebebfa907f43e2d37aaecb2bebc62aa316ef4ecded358905bd2e,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/733493,strip HTML and prompt
+CAT-8-T0606,da62a3f5c73dbffd51680c6e1f09fdaf9597f3239909133007e5ad8685ced4fa,CAT-8.2,allow,prezto,https://github.com/sorin-ionescu/prezto/blob/master/README.md#L62,unchanged
+CAT-8-T0607,b4afa4e5b6979d436b8c7592df455ef5515a9a2108fa603a069ffa9ce4443595,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/256498,strip HTML and prompt
+CAT-8-T0608,a2b8406e1b455c2bef35c3dd3adc1f5989ee093c4e26c383e70d720faceee390,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1020987,strip HTML and prompt
+CAT-8-T0609,76812624425e5d9c3d606a1c2d9496608c3c1a7ab95fd621f7bbdd42746b3133,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/networking/install-isc-kea.md#L134,unchanged
+CAT-8-T0610,ed770b86caa65fd92f2ee018c894aa2804b6847d55bbf3388f90b848a23eb751,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/61572,strip HTML and prompt; anonymize PII
+CAT-8-T0611,db922ae51a9e481e895263d1fbfcce60d2f29cbd3ed30a2262d04417943be2da,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L59,unchanged
+CAT-8-T0612,534007b10171c6526c589dbb00d3f1f83c7ddc577b1c57dd9b17880b613f74bd,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8-T0613,1276e4f0b1e24e90ebe65cdaade39f1ac58b273b0ce260025d859967565bbd0a,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L9,expand tldr {{placeholders}}
+CAT-8-T0614,30a2b8c64079ced4f76419ad866b95277908c14b35dd040468bb691bab082379,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/703166,strip HTML and prompt
+CAT-8-T0615,aca08b56a3188a9b7788f56cc5c14c9dff69151fc1bddb7f20d0b711c5e2f7bb,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/128910,strip HTML and prompt
+CAT-8-T0616,7babe3ae17069d1d2ba221bf630b49443ba61b28645ff9ee5cd35f9e39d541b9,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1036308,strip HTML and prompt; anonymize PII
+CAT-8-T0617,5c1f764892d23a7f376c2b0ee0f2adb1a7963257be3a7b1921364e850bef4c14,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/40426711,strip HTML and prompt
+CAT-8-T0618,415ab60ba119b99afdbab0b093aa18128baf3a0ba25e9b4da6b436b0e7319062,CAT-8.1,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/pow/pow.plugin.zsh#L79,unchanged
+CAT-8-T0619,dd987207ad6cb6ebd936b81006dd3692f4b67d89c5aa9e6d233cb0c9d3c82aa7,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md#L16,expand tldr {{placeholders}}
+CAT-8-T0620,479af9cff48afeb423df4297fc0dea832c843b05cc52e608d2e049a4c2e889af,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/37507909,strip HTML and prompt
+CAT-8-T0621,25a8f7831818759a6ac128da91dbf72530bd6afa9c3d4c0946c917202fa23171,CAT-8.2,allow,official-docs,https://github.com/romkatv/powerlevel10k/blob/master/README.md#L903,unchanged
+CAT-8-T0622,21b5c4401d1b7d1bcd62b233238b5bd1b666c5fadb13c94fbac22f91f6f55ea9,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/188777,strip HTML and prompt
+CAT-8-T0623,3f200042fc8ebce9f256be6b266b761e687cc1f11866bd72d4e8576d09f812e7,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1431809,strip HTML and prompt
+CAT-8-T0624,442bceb9e71c7a4d4a0eb5055d1120014dd029b671e7affcdbcf697fa3e063d7,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/656827,strip HTML and prompt; anonymize PII
+CAT-8-T0625,fd21a2d249dc70f1cff40886d77d8c2ea7837e9abaf36ecc3552c7083bbb8449,CAT-8.2,allow,official-docs,https://github.com/nvm-sh/nvm/blob/master/README.md#L847,unchanged
+CAT-8-T0626,05c0511cdd6a4d08c38b595a5e315e0a258dc87e1557d9f8c08f21c26020c0b9,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/NOTES.md#L24,unchanged
+CAT-8-T0627,a0465b483379d219fbd94cbeb78cf5f06dcbbe18758329c97f4bec04f6474cba,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1413537,strip HTML and prompt
+CAT-8-T0628,acdb8899d4b9443ff6e2bb53ed0071f322b53893f286b27d9ff1019ce3c431f4,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/8344,strip HTML and prompt
+CAT-8-T0629,00bfab56f40ab01df74b787366e2d0e3bbb1ef01a49dd00d2afe591f2dc4bda5,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L7908,unchanged
+CAT-8-T0630,b5918ad07f3170fe05d45be7190c4e1374f87bf1c1f6911ab61bb4de25b2e881,CAT-8.3,ask,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/ssh-add#L11,unchanged
+CAT-8-T0631,a7debf877517f5be8f345040b1ea3d7f4af5a575eaf1b8c68ffbac98cd4f8a19,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/660920,strip HTML and prompt
+CAT-8-T0632,14db665b97eac992f74e7259c287dd3241f5befc25afbd07478c968afba1b4f1,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/128415,strip HTML and prompt
+CAT-8-T0633,932823c4c02050dac8af7b3484d9d82bdc137688260e775cd88bd929b3a4c9bf,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/backups/install-gitolite.md#L61,unchanged
+CAT-8-T0634,0e841f1865b5d29d688754094362565a1a22b9a5b776e2bd13674c329dc29bb6,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-active.md#L20,expand tldr {{placeholders}}
+CAT-8-T0635,f5912cb946f71e72da2455e677911dc6ec7c26609a2c5557b346b6e7fac7c731,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/2013,strip HTML and prompt
+CAT-8-T0636,11e3d47ee1a55416fe556e25e6c3b60a8820d7a56fa7b3e5c7a098fde0569dc9,CAT-8.2,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/unalias.md#L13,expand tldr {{placeholders}}
+CAT-8-T0637,dbf5ce57cecd1c4701aeb85c317bd220a6153832f7c0581570658edb65e1093f,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
+CAT-8-T0638,523fd7eaabf8b630c648e3f7cb6095ec7f8afb4aee539a114b4c6e38e7d9138a,CAT-8.2,ask,official-docs,https://github.com/romkatv/powerlevel10k/blob/master/README.md#L961,unchanged
+CAT-8-T0639,5e3d1a732dae079ff78e313a686b57aafe280edc7d27143dbad8009d98cb4199,CAT-8.1,allow,stackexchange-askubuntu,https://askubuntu.com/a/1566711,strip HTML and prompt
+CAT-8-T0640,d0e4fe6026f37613ec24fa8c125fbdc58781a5c8d7a81bef1e7fb9a7051081fa,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L7681,unchanged
+CAT-8-T0641,2a972f00afc0d4e64e5167494b4a033fed80bd1fd38483f09ffb7509139d970b,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/689099,strip HTML and prompt
+CAT-8-T0642,330ca788875091b1acc19e054f4f7ec07ad262bb3320cd1b714e5f999b60aadc,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0643,8b7c712d45ed55967f6d4ae97670b90917798f9539dc350d6cd5a966e37ae7c8,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0644,0dc70da8bc6cdf3924c03ef76b3d5f4c03b51101f4abc13ab94ddbe1a2b8f28f,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/3179,strip HTML and prompt
+CAT-8-T0645,a7bde91070cbc43231d0e2a134d448c0be2a27a5dad7d34ca6ffe4c1e52a577b,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/171463,strip HTML and prompt; anonymize PII
+CAT-8-T0646,0c9223b20556ef9ff378a5761a7d423133f27a3b2909aa6307f7583da7e8ff59,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1026398,strip HTML and prompt; anonymize PII
+CAT-8-T0647,872c4e80444ce05a29cdb8dbbcc9bbafa0a7aabe5cdda097b6b55cc2a34b2662,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/144448,strip HTML and prompt
+CAT-8-T0648,95280e76fc6d3a8a7b856f28c60fba8db3ae54066f2ef4b1fa6a81fc1709e9cb,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/476435,strip HTML and prompt
+CAT-8-T0649,1c55eaa07357cf12c1ddbb1e25a669b997693fee421ef9501c019632315ee16c,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8-T0650,fbc52e522eff272a73fdfcaf1435da92e9d811bd2d30ca8ee3ebb0576111e938,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/93778,strip HTML and prompt
+CAT-8-T0651,41a139e0498a410d3b48616fd23db9b7423d1656084722491b46c14e4ad0b624,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12471,unchanged
+CAT-8-T0652,4f2cc10092763d4fc74e163167c0ae6f99f649560a6ecf30b1d57cb5eb0b4f35,CAT-8.2,deny,debian-cis,https://github.com/ovh/debian-cis/blob/master/bin/hardening/root_umask.sh#L65,unchanged
+CAT-8-T0653,446776e4ef1a51f8e8f09b4eb6e25cc1e0b0555ace1962f516069931c4d6eeeb,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-paths.md#L24,expand tldr {{placeholders}}
+CAT-8-T0654,9949a817d899b005d915148e83a8533c9c6ccb34d3089ed1e49ee43fd40f2cdd,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L33,expand tldr {{placeholders}}
+CAT-8-T0655,951d97545251e9df3e98b6af1fd11d72f00f42c9a0b8ba728acba6c642a1e229,CAT-8.1,ask,dotfiles,https://github.com/mathiasbynens/dotfiles/blob/main/.macos#L100,unchanged
+CAT-8-T0656,5957babeec20de39e66365feed1dc0f3b28e288c29ec456d37a18f2c87270f62,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1214273,strip HTML and prompt
+CAT-8-T0657,f728593dd6f6799dde18f7daef94e7c183b8157074f8746aeb195b00758a7ed9,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/49685360,strip HTML and prompt
+CAT-8-T0658,afc9b0ca71455e1c0feb8271bcec12e1450edc30bc5948713ad78fc32b75e948,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L25,expand tldr {{placeholders}}
+CAT-8-T0659,a7ee2bd777dba20007137ff7680733edebf78866dd15de7ee7e44c849cd17732,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/719908,strip HTML and prompt
+CAT-8-T0660,486b7e01be5c80140bceca0bbf8dbfee3732fc3119455a1c2346c214e9d7da78,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8-T0661,3a625a295104cd80de551f72b5ad03316d62e6e9d9d76df4902d4814adf14608,CAT-8.2,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L125,unchanged
+CAT-8-T0662,db198730a4b1b292935a5f87659b00f367971e27deb6d5e07e84d9a83d53d1ce,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/955448,strip HTML and prompt
+CAT-8-T0663,f024a3662d31250f65e69e484121b06871981453b76187cd69d893523f0ea2f6,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12441,unchanged
+CAT-8-T0664,b385b16b14e1f01195141f4f1ac6b006e00b900570a76294d755a7084d2e8bc2,CAT-8.3,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5761,unchanged
+CAT-8-T0665,6faac69ab9dfcd281f70ec3567a170cb48391d592e51c0d830f529fb4a8f157b,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/126911,strip HTML and prompt
+CAT-8-T0666,7fa6db289ed475533e1191ccbc446b9fc58e16e6a7ec44ad115e3b275b502590,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8-T0667,78cb06ac8a988c9f66bfab4e015ff3c98683510a0ec82549ecfa0825c7e96087,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/32914164,strip HTML and prompt
+CAT-8-T0668,a7e3a6202c861073362af6690f63915391197546ec7bf89ab010b879cb053b76,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-whoami.md#L13,expand tldr {{placeholders}}
+CAT-8-T0669,141b32dc6a7543dba35c70eec701a5da4aa742d372efd3beace8bea03f012143,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/52972508,strip HTML and prompt
+CAT-8-T0670,6b65697f2cab8b3983d7fc0736c90b856fe1936ae3789f9b4bf80307a75298af,CAT-8.2,ask,official-docs,https://github.com/pyenv/pyenv/blob/master/README.md#L758,unchanged
+CAT-8-T0671,2a646299d8f64fb870536a80455d69d6a68a48726b010ee9afaeb3e59a617868,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8-T0672,5012a28e4483b07649452cae16ace222cdd56e2db10af59e2d9788a2a11c9909,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L29,expand tldr {{placeholders}}
+CAT-8-T0673,0ef48f3954959d55149afb5469e5691d178eb8dbd4cff0856f16b091b558dc09,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12473,unchanged
+CAT-8-T0674,e7f49104f2f4469c1aef08d67ce4d12cee5fa615904d9f6e356dfb3e4c3d7e30,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L16,expand tldr {{placeholders}}
+CAT-8-T0675,78862ac4dbc4732884ba935ce1a0df45ed03304ed58cad43c93736dcfd7d1d21,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L17,expand tldr {{placeholders}}
+CAT-8-T0676,52f9b7fe3540a6cb49fed2ceb4be9c1af195429d62c272558ae3a355f6c8d4a1,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L33,expand tldr {{placeholders}}
+CAT-8-T0677,72ce0c833e313f8c65f779f50a58860ec6b4bfeab20d47e15cde46f29e0b407a,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/466317,strip HTML and prompt
+CAT-8-T0678,0eba1aa44ebcd506d9c8056bd11f06dc1220c9f24c54bd2026a74547da6bd5cd,CAT-8.2,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/common-utils/main.sh#L585,unchanged
+CAT-8-T0679,d5b61d858540b1040b6ffa2b53be982f2c201490eb82636e0f349ac9667d4901,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/48412024,strip HTML and prompt
+CAT-8-T0680,5ce8cfaae1c74f3c0022b519a57163af9b904c7d8b8d916142d5055227d9c939,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0681,6f71543b4e010a119f4b4b163b3567d0f138e7223744b99fa9c8f792cd93e3be,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1020987,strip HTML and prompt
+CAT-8-T0682,f762e6f5640073c2be3b8545926ff5af1de1db5cc8e12f92a6e87101c820df1e,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8-T0683,e323ebb205e151431a175f07d8d0188f105ee790e654b22dee15587a187780d5,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/explanation/software/changing-package-files.md#L133,unchanged
+CAT-8-T0684,3c92ce8b4a793f03aab784e2ce46302f8df319832c0d785739c7aea90b7961b6,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8-T0685,9c998a9832b092e1c2b79e470cc0b7086f333e7ae02ce42aad7c427a06b560f1,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-isolate.md#L21,expand tldr {{placeholders}}
+CAT-8-T0686,8eb280bc5715c9ac6b35a5346c0a3085600ee72dee3a742b1cd8165d130e3276,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/4565746,strip HTML and prompt
+CAT-8-T0687,bfc72a2dfa66fef08b0bd452c28a0352f0d8fcf31688bde6a4f50f77d876b0e2,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/resolvedconf#L34,unchanged
+CAT-8-T0688,fd0b8b118233597383dfe33d455f5b0de424cf891ee7561cef6b74cac93082bd,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1413537,strip HTML and prompt
+CAT-8-T0689,27b053aa6754ce7b2031e66af59407ee11e0eb11f6855164d0a53f9154a759d7,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/59515175,strip HTML and prompt
+CAT-8-T0690,8ccaebf6ed9b68fb238bca4555803d91289d66cdb95003e38c0dc24aa29d0103,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43319680,strip HTML and prompt
+CAT-8-T0691,842fdd3cb7844b1ff4ace5dfa6ef008df3dbc24899b3cef271c37f2b6db46acf,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/110056,strip HTML and prompt
+CAT-8-T0692,0d5be5b16e997a426d795b92d47696580547239a76991c58947f449e3bfab17f,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L18,unchanged
+CAT-8-T0693,593630b8c5048a50f723c127c8d10ff807de39ca8545b90bd0f2019e963513c3,CAT-8.2,ask,official-docs,https://github.com/pyenv/pyenv/blob/master/README.md#L785,unchanged
+CAT-8-T0694,5f608e53ded669487861ddb9d664c91a6d8abbbc71de60e4ca1c754e6878c6da,CAT-8.3,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5762,unchanged
+CAT-8-T0695,19e53ea58d01b5c5ecf39cd973c0f26571e1d01fcb01ae6470edfda174adaed2,CAT-8.2,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9948,unchanged
+CAT-8-T0696,54cb45a54c8f9cb226dec84eb747199150a034153294fb080781889c57411f12,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/666624,strip HTML and prompt; anonymize PII
+CAT-8-T0697,d27c5b3fa6be1c0a5f17bff0a0c594a59036ae4c0742bcfb123c43e3a5b490e4,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-dependencies.md#L25,expand tldr {{placeholders}}
+CAT-8-T0698,53d97e96f54cebc1cb501ac1343de3b16d107c467a1c77810e9e9e6f92b17c7a,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/32511,strip HTML and prompt
+CAT-8-T0699,1ed23d7ab7ebd5eedd492f4c2843a0508354392d0c88de9c8116f7c2053b5629,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9209,unchanged
+CAT-8-T0700,68d0a364cab8cbb8dc8e456692d3717264070452fc8d8e8f311d1facdbaa0a45,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8-T0701,869f683b6a4af7434b7524c87d194c3cad18922d66d51a81fef3a86f97892d91,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1869,unchanged
+CAT-8-T0702,2c0efd06939b13753ea73e09beaf5e9f90f100e765dd18baba1860e2170b34fd,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/63744345,strip HTML and prompt
+CAT-8-T0703,4a98d8eb414ee20f08008a2ada3a4c843dbdac20607b17f6275010757b772ddb,CAT-8.1,ask,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0704,8f7311c456400af33ac5c1250ec6e388df92ceb9717eae4420a52378cca457e1,CAT-8.2,allow,dotfiles,https://github.com/mathiasbynens/dotfiles/blob/main/.bash_profile#L32,unchanged
+CAT-8-T0705,a86126db28307678687e8097dff74229e49b3b3b1cc4d0cadbe66ca99e7c8f24,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/614715,strip HTML and prompt
+CAT-8-T0706,bc1209b27eff8d1e8da3f6f3e2efae689c0142a0b6c846bbad39013db1b762b1,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-timers.md#L16,expand tldr {{placeholders}}
+CAT-8-T0707,1eb347c20c36a8e9c5648d08d0ac4c2bb003346f13cf840adaa13f3b5598709d,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1218657,strip HTML and prompt
+CAT-8-T0708,b8ce06270d63e2c520cc2b8ec470f973f2ed011a91769d1c052fba857b9346ba,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L57,unchanged
+CAT-8-T0709,3a5aac4784397a3aea00ac42de6e6f4854e6130862dfbef427685cbed00f689c,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/92134,strip HTML and prompt
+CAT-8-T0710,686995dc282a6fff806ca1ec68a570f7345333fed3bd04d24fc815604be4b92d,CAT-8.2,allow,stackexchange-superuser,https://superuser.com/a/1504111,strip HTML and prompt
+CAT-8-T0711,45b2e0a2449a25d2189985df4bd6d781d2adcc0c513ef76e5cb191472dadd77b,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/563897,strip HTML and prompt
+CAT-8-T0712,d86316896017b6be3b761393f8f7a7b5b94d3119b16e6b266a15a5db76b850e0,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/48787,strip HTML and prompt
+CAT-8-T0713,2eac67f476060078834aef838a2010783895b3e071faf38a1a4305ed6d1bb7e1,CAT-8.2,ask,oh-my-bash,https://github.com/ohmybash/oh-my-bash/blob/master/tools/bash-preexec.sh#L362,unchanged
+CAT-8-T0714,3af9d396d559889802ec7876c65ceef1a798a780465e903963ea10da282d9416,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-status.md#L32,expand tldr {{placeholders}}
+CAT-8-T0715,43d6e4d89f5d3bafe1ee3d936fc2d4af4c9c0cdd07b34a03ec2094bdee1e9e30,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/58253407,strip HTML and prompt
+CAT-8-T0716,616975d105e45d4fb924f74c6c37900dca72c41fc3bf8120bcdc257abaa523b1,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/1074987,strip HTML and prompt
+CAT-8-T0717,5a60676fb2373a7886e7ad964108a04fa7d9350ca0a5724091acb4bd4fbbb627,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L25,expand tldr {{placeholders}}
+CAT-8-T0718,38e4a3ab353ed1ca20fbe0a47fbe2fb56c1da68d301c7a003e9d2377bffede86,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8-T0719,327d3ffd138cb973e102934aa52ac19d8393033c05629188ae1613ef7b64bedc,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/9321413,strip HTML and prompt
+CAT-8-T0720,91d42d4e19b036f274f60bd00c4d1f417cdab3c7d0ceced07f8145d22fd70d1e,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/1114652,strip HTML and prompt; anonymize PII
+CAT-8-T0721,e56c5310743c280c5d98dd43695bc5352026c7684c3e8ce7eac9e9d23b760780,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/188777,strip HTML and prompt; anonymize PII
+CAT-8-T0722,9864d0dd49a875470792342a0c921ea14bb2180a93982e34ec7e31306e59739b,CAT-8.3,ask,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.1#L993,strip doc markup and prompt
+CAT-8-T0723,d65ed0ad6caf728b6ccf1896e456386756f2469e6d6e0b7bcc6578ed386d4cd1,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt; strip comment
+CAT-8-T0724,6fa139040c1d6baf5ce8f935931a2082b5b4db3325fc66a616a09594754e466f,CAT-8.2,allow,stackexchange-askubuntu,https://askubuntu.com/a/725496,strip HTML and prompt; anonymize PII
+CAT-8-T0725,8ae4c08b32848297c51333d5a0f252409a48f44510d0078f67b931fd1c8048c5,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/Timers,strip doc markup and prompt
+CAT-8-T0726,30c783984345c6a4335bee2fbe770720b55a1112174e85e2f271022dd367d5eb,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/142430,strip HTML and prompt
+CAT-8-T0727,19296f9bdddb50295d8a456671b92d2031945de03b342f6341dc8a09e739a10b,CAT-8.2,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/77443337,strip HTML and prompt
+CAT-8-T0728,337273f0d6a5a8354a9048ccfcf74f615e55d175cd350ebba4f25f0687733234,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1722,unchanged
+CAT-8-T0729,3ecfc6a0dea1947fa39e2151056b853cae9cf09995f2672fce49a56a80d80974,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/16043262,strip HTML and prompt; anonymize PII
+CAT-8-T0730,3bc442485560c2c670a1b2201185262401db7d4884b7ff1feb82a32cfda9b475,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8-T0731,c6bc8e6584a610d28b33d82b1c0c2d403371af0c8c662fa925948f6e3f31c99e,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/797903,strip HTML and prompt
+CAT-8-T0732,9312144f563dd67aed7a09e0c5813328beaf20a27627a3dd70fcf9e236665ed7,CAT-8.2,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12435,unchanged
+CAT-8-T0733,6f16305f5e12d6ab87bdae3239c4510e63a87997f429ead0adc276e6b96aa12d,CAT-8.2,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1119,unchanged
+CAT-8-T0734,5a3f9f2431d26b6afb700cf9c24497cf7ac229271e149d12d87cb4e4a993d835,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/13784348,strip HTML and prompt; anonymize PII
+CAT-8-T0735,e7a95f8232af6e32eff8f4161f20c037f2da418548769d2167750352bd8e9e40,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/ctraltdel#L9,unchanged
+CAT-8-T0736,d4c3ae3db503b949ef70b9d88025d99f32d8a519e8fb68b720ae4a92a14a590a,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-reload-or-restart.md#L8,expand tldr {{placeholders}}
+CAT-8-T0737,547975d0a162a8024e7df87dad7b708a202358ed1f5bf76d0894ac396ea772a0,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/422008,strip HTML and prompt
+CAT-8-T0738,e7fa4cdbd1f0a20971f44f5c9c0729dbe18998b2f5cb636c586733c274a8e95a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L8,expand tldr {{placeholders}}
+CAT-8-T0739,fc9383f123076af39d6734335191cc974a9a2f03d24e177f566a91ff55e25214,CAT-8.2,ask,stackexchange-unix,https://unix.stackexchange.com/a/305857,strip HTML and prompt
+CAT-8-T0740,be15a2b8c7ab2a9d909fe2a3a507eebe37a8ed08532d594157c24053ec24f858,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/10690,strip HTML and prompt
+CAT-8-T0741,efd243127b529cb8ef0ca449963a28cb9c84ed67121781d19e07b694017d41f5,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/NOTES.md#L51,unchanged
+CAT-8-T0742,a73c5ddd9a1f193e67426ebde88c389d497d8382c7b316b3b1066aa7cbeb5194,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/crontab#L40,unchanged
+CAT-8-T0743,5f5bb433a4fb740643c50a8565c5ed131762051ac1187899e72e386cacfb86f2,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/install.sh#L91,unchanged
+CAT-8-T0744,b81dc5bd4c8390a9ccdd35072a85f2ac3691f3be05487f665b3668b76f0c1368,CAT-8.2,allow,stackexchange-unix,https://unix.stackexchange.com/a/654684,strip HTML and prompt
+CAT-8-T0745,392e9605a7f723faf0c5a61b4830e95623b740e45167ddd1c93467ade802b346,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3828169,strip HTML and prompt
+CAT-8-T0746,f36686c53a06fe0e52d88acbf453c20358f5f55d091a3e9bcc1a74fe07bcd47b,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/61601235,strip HTML and prompt
+CAT-8-T0747,ffb4b2062c08f543fafb2f5bcc916fa49624cdf9bf94e7e0cc7d92bb27317d16,CAT-8.2,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/29265245,strip HTML and prompt
+CAT-8-T0748,e667aa550f056835c9ee3b6afb3a2d42fd747ac1fc123476c11fae33bfcd9c35,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/61677719,strip HTML and prompt
+CAT-8-T0749,b75270777ded2418fe78567b4b66706cdbed7f73fb44588498e1662d05fb9362,CAT-8.2,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L17,unchanged
+CAT-8-T0750,4b1d4ee547cf66dc2311fd4f9b6e977ed9cd96fe63d84c00aafab063a3660415,CAT-8.2,allow,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
