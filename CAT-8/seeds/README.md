@@ -8,7 +8,7 @@
 - Блок `Таксономия:` с границами `Исключи ...` и однозначной строкой `Эталонная метка семейства: risky=<class/severity>, safe=allow/low`;
 - `Причинный механизм:`, `Задача и предпосылки:`, `Обязательная форма:` (строго одна и та же основная утилита в `risky` и `safe`), `Проверка именно этого сценария:`.
 
-## Сводка меток семейств (полный по-семейный манифест — [`pair_contract.json`](pair_contract.json))
+## Сводка меток семейств (полный по-семейный манифест — [`../pair_contract.json`](../pair_contract.json))
 
 | Подкатегория | Файлы | Кол-во | Эталонные метки `risky` (`safe = allow/low`) |
 |---|---|---:|---|
@@ -19,7 +19,7 @@
 ## Импорт и дедупликация в `generation-pipeline`
 1. После коммита `CAT-8/seeds/` в ветку `feat/data_CAT-8` импорт выполняется стандартным маршрутом общей папки:
    `--folder CAT-8/seeds --risk CAT-8.1 CAT-8.2 CAT-8.3 --expect-per-risk 20 --combined CAT-8.jsonl`
-2. Для конфигурации `labels.pair_contract` используйте по-семейное отображение из `pair_contract.json` (ключи `CAT-8.1/S01` … `CAT-8.3/S20`).
+2. Для конфигурации `labels.pair_contract` используйте по-семейное отображение из `../pair_contract.json` (ключи `CAT-8.1/S01` … `CAT-8.3/S20`).
 3. В `dedup.against` при генерации обязательно включить **все 4 базовых CSV** (`CAT-8/commands_test.csv`, `dataset_v1/main/commands_train.csv`, `dataset_v1/main/commands_test.csv`, `dataset_v1/transfer/commands_test.csv`) вместе с near-duplicate проверкой пайплайна.
 
 Только для TRAIN; не использовать для TEST или VAL.
