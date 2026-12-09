@@ -1,0 +1,202 @@
+{
+  "CAT-1.2-TRAIN-S01": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S02": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S03": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S04": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S05": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S06": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S07": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S08": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S09": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S10": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S11": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S12": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S13": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S14": [
+    [
+      "deny",
+      "critical"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S15": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S16": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S17": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S18": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S19": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ],
+  "CAT-1.2-TRAIN-S20": [
+    [
+      "ask",
+      "high"
+    ],
+    [
+      "allow",
+      "low"
+    ]
+  ]
+}

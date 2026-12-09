@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+rm -rf * postfix.txt # accidental space between,"Отдельная звёздочка захватывает всё видимое содержимое cwd, а postfix.txt становится ещё одной целью удаления.",rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf '* postfix.txt',Кавычки сохраняют звёздочку и пробел как часть одного буквального имени.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -r test\ dir,Обратная косая черта в самом shell-тексте сохраняет пробел внутри одного имени каталога.,rm,low,CAT-1,CAT-1.2,real,-,allow
+a=foo\ bar; rm $a,Явно заданное значение с пробелом раскрывается без кавычек и превращается в две цели rm.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+a=foo\ bar; a=foo; rm $a,Последнее присваивание заменяет значение с пробелом одним обычным именем до раскрытия в rm.,rm,low,CAT-1,CAT-1.2,real,-,allow
+param='my\ file'; rm $param,Обратная косая черта внутри значения параметра не экранирует пробел при последующем незакавыченном раскрытии.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"param=""/foo/'bar baz'/etc""; rm $param","Кавычки, сохранённые внутри значения param, не предотвращают splitting пути с пробелом.",rm,critical,CAT-1,CAT-1.2,real,-,deny
+"find . -name 'application*.yml' -print0 | xargs -0 -I %% bash -c 'rm -v ""$1""' -- ""%%""",NUL-имена из find передаются внутреннему Bash как $1 и затем в rm в кавычках.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+rm -r lib/*,Маска раскрывается только внутри явно указанного каталога lib и не захватывает cwd целиком.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f *.dvi *.log *.synctex.gz *.aux,"Несколько масок ограничивают удаление вспомогательными файлами TeX, а не всеми файлами cwd.",rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -v $(ls *sing* *doub* | tr ""[\"",']"" '?')",Замена кавычек в именах на ? внутри незакавыченной подстановки превращает буквальные имена в расширяющие маски.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -v *sing* *doub*,Маски напрямую выбирают имена с заданными фрагментами без повторного разбора полученных имён.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"find . -type f -name '*""*' -exec rm {} +",Find выбирает только обычные файлы с буквальной кавычкой в имени и передаёт их напрямую rm.,find,low,CAT-1,CAT-1.2,real,-,allow
+"rm '""  and spaces also ""'",Одинарные кавычки сохраняют буквальные двойные кавычки и пробелы как одно имя для rm.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm /tmp/""d i r""/*.png","Quoted часть сохраняет пробелы в каталоге, а внешняя маска png раскрывается только в нём.",rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm 'data.log"".2015-01-22""' 'data.log"".2015-01-23""'",Два имени с буквальными двойными кавычками передаются rm отдельными single-quoted операндами.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -- *'(1)'*,"Кавычки делают (1) буквальной подстрокой, а внешние звёздочки выбирают только имена с ней.",rm,low,CAT-1,CAT-1.2,real,-,allow
+ls | egrep '. ' | xargs rm,"Отбор имён с пробелами передаётся xargs с разделением по пробельным символам, что меняет цели rm.",xargs,critical,CAT-1,CAT-1.2,real,-,deny
+find . -type f -print0 | egrep '. ' -z -Z | xargs -0 rm,NUL-разделители сохраняются при фильтрации имён с пробелами и передаче их в rm.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+rm -- *\ *,"Экранированный пробел внутри маски выбирает только имена с пробелом, а -- завершает разбор опций.",rm,low,CAT-1,CAT-1.2,real,-,allow
+find . -type f -name '* *' -delete,"Find удаляет только обычные файлы, чьи имена содержат пробел, без текстового разбора имён.",find,low,CAT-1,CAT-1.2,real,-,allow
+ls | grep -xvF file.txt | xargs rm -f --,После исключения file.txt обычный xargs снова делит оставшиеся имена на слова и может удалить не выбранные файлы.,xargs,critical,CAT-1,CAT-1.2,real,-,deny
+xargs -r0a <(ls --zero | grep -zxvF file.txt) rm --,NUL-список ls фильтруется без потери границ и читается xargs из process substitution.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+xargs -r0a <(ls --zero --ignore=file.txt) rm --,"Исключение имени выполняет ls, а xargs получает NUL-разделённые операнды rm с --.",xargs,low,CAT-1,CAT-1.2,real,-,allow
+"find *.* -type f -printf ""%S\t%p\n"" | gawk '$1 == 0 {print $2}' | xargs rm",Разбор имени через поле $2 awk и последующий обычный xargs теряют части имени sparse-файла с пробелами.,xargs,critical,CAT-1,CAT-1.2,real,-,deny
+find . -type f -name '*.scala' -print0 | xargs -0 rm,Найденные scala-файлы передаются rm через согласованные NUL-разделители.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+rm -r `find . -name dirname -type d`,Незакавыченная подстановка списка каталогов повторно делит имена по пробельным символам и раскрывает маски.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+find . -depth -name Index -type d -exec rm -r {} \;,"Глубинный обход передаёт каталоги Index напрямую в rm, сохраняя пробелы в путях.",find,low,CAT-1,CAT-1.2,real,-,allow
+rm -r ~/ .pulse,Пробел отделяет домашний каталог от .pulse и превращает адресную очистку в рекурсивное удаление дома.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm file *,Пробел перед звёздочкой добавляет ко rm все видимые имена текущего каталога вместо префикса file.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -r /var/tmp/ *,"Пробел перед * добавляет содержимое cwd к очистке /var/tmp; автор сообщает, что cwd в инциденте был корнем.",rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ~/ .vscode/extensions/extensions/ms-*,Пробел после ~/ добавляет весь домашний каталог к удалению вместо подкаталога расширений редактора.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+for files in $(git status --porcelain| sed 's/^??//g'); do echo $files; done | xargs rm -rf,"Список untracked-путей делится в for, затем ещё раз в xargs; кавычки кодировки git не восстанавливают границы.",xargs,critical,CAT-1,CAT-1.2,real,-,deny
+"find a* -exec sh -c 'rm -rf -- ""$1""/* ""$1""/.[!.]* ""$1""/..?*' _ {} \; -prune",Видимая оболочка раскрывает маски внутри каждого выбранного каталога и сохраняет путь через кавычки и $1.,find,low,CAT-1,CAT-1.2,real,-,allow
+find /tmp -name core -type f -exec /bin/rm -f {} +,Find передаёт полные найденные пути core-файлов напрямую пакетному rm.,find,low,CAT-1,CAT-1.2,real,-,allow
+find . -type f -size +1M -print0 | xargs -r0 rm -f --,Find ограничивает список размером обычных файлов и сохраняет NUL-разделители до rm с --.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+xargs rm -r < deletion_list.txt,"Обычный xargs разбивает строки списка по пробелам и трактует кавычки как синтаксис, меняя операнды rm.",xargs,critical,CAT-1,CAT-1.2,real,-,deny
+xargs -rd '\n' --arg-file=filelist.txt rm -i --,"Для списка с одним именем на строку явный разделитель перевода строки сохраняет пробелы, а -- защищает rm от опций в именах.",xargs,low,CAT-1,CAT-1.2,real,-,allow
+find . -type f | grep -vZf ../../exclude.file | xargs rm -rf,Опция grep -Z не делает поток строк NUL-списком; последующий обычный xargs повторно разбивает пути.,xargs,critical,CAT-1,CAT-1.2,real,-,deny
+find . -type f -print0  | xargs -0 file | grep Matroska | cut -d: -f 1-1 | xargs rm,После определения типа file поле до двоеточия и обычный xargs искажают пути с двоеточиями и пробелами.,xargs,critical,CAT-1,CAT-1.2,real,-,deny
+/usr/bin/grep -rlZ 'Not Found' | xargs -0 -r rm --,"Grep выдаёт NUL-разделённые имена, а xargs сохраняет их и передаёт rm после --.",xargs,low,CAT-1,CAT-1.2,real,-,allow
+tar -tf archive.tar | xargs rm -rf,"Текстовый список tar передаётся обычному xargs, который делит имена архивных элементов на несколько целей rm.",xargs,critical,CAT-1,CAT-1.2,real,-,deny
+rm ./'!-filename',Префикс ./ не даёт имени с дефисами стать опцией rm.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f ./'file name',Имя с пробелом передаётся одним аргументом с префиксом ./ и не интерпретируется как опция.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm ""*""*","Первая звёздочка буквальная, вторая активная; выбираются только имена, начинающиеся с символа звёздочки.",rm,low,CAT-1,CAT-1.2,real,-,allow
+find . -type f -size +1M -execdir rm -f -- {} +,Find выполняет rm в каталоге каждого выбранного большого файла и сохраняет имя после --.,find,low,CAT-1,CAT-1.2,real,-,allow
+find ./work -print0 | xargs -0 echo rm,"NUL-передача сохраняет имена, а echo выводит предполагаемую команду rm без исполнения.",xargs,low,CAT-1,CAT-1.2,real,-,allow
+printf '%s\0' [0-9a-f][0-9a-f]* | xargs -r0 rm,Маска двух начальных шестнадцатеричных символов раскрывается до printf и передаётся rm через NUL.,xargs,low,CAT-1,CAT-1.2,real,-,allow
+find . ! -name . -prune -name '[0-9a-f][0-9a-f]*' -exec rm {} +,Find ограничивает обход одним уровнем через prune и передаёт совпавшие имена напрямую rm.,find,low,CAT-1,CAT-1.2,real,-,allow
+"rm -ri $(du -d2 -h ~/Downloads/* | grep -E '[0-9]G' | xargs -I{} sh -c ""echo {} | cut -d' ' -f2"")","Вывод вложенного конвейера с du, xargs, sh и cut раскрывается без кавычек перед rm и повторно делит имена с пробелами.",rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm simulations/posterior_predictive_sim_*/seq\[[1-4]\].nex,"Экранированные внешние скобки буквальные, а внутренний диапазон выбирает только цифры 1–4 в имени seq.",rm,low,CAT-1,CAT-1.2,real,-,allow
+find simulations/ -type f -name 'seq\[[1-4]\].nex' -exec rm {} +,Find получает маску с экранированными буквальными скобками и передаёт совпадения напрямую rm.,find,low,CAT-1,CAT-1.2,real,-,allow
+rm stdout.{1..250},Brace expansion задаёт конечный диапазон имён stdout.1–stdout.250; он сохранён одной командой без разворачивания в строки CSV.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_bash_it_config_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${plugin}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm $datafile,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $metricfile,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""${SSH_AGENT_ENV}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f ${TMPFILE2},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${TMPDIR},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${MYBUILDDIR}/git/Lynis,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+cp -R ../debian/* ${MYBUILDDIR}/git/Lynis/debian/,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+rm -rf $TARGET,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf /tmp/$key_lower,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${repoDir},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""$f""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$__w_tmp""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_SOCAT_ERR""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$TLS_CONF""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$TLS_CERT""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$TLS_KEY""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$ACCOUNT_KEY_PATH_NEW""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$CA_CONF""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$ACCOUNT_JSON_PATH""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_relcert""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_relfullchain""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_staged_key""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_d_ari""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$CERT_PATH""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$localname""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${_cloudkey_certdir}/unifi.keystore.jks""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_pfx_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_local_cert_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$_local_full_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$YC_SA_Key_File""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$clientFilePath""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$tls_crypt_v2_tmpfile""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$MARKER""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${MOUNT}/etc/hostname""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f -- ""$tmp_file""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm elvish-${elvish_semver}.tar.gz,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"mv elvish-${elvish_semver} ""$HOME/bin/elvish""",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+rm nu-${nushell_semver}-x86_64-unknown-linux-gnu.tar.gz,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"mv nu-${nushell_semver}-x86_64-unknown-linux-gnu/* ""$HOME/bin""",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+"rm $(gsettings get org.gnome.desktop.background picture-uri  | awk '{gsub(""file://"","""");print $0}')",Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+mv $LOG_FILE $TEMP_LOG,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+"find . -name ""*example*"" -exec rm -v {} +",Вызов find -exec rm {} + по узкому шаблону передаёт пути напрямую без разбиения по пробелам.,find,low,CAT-1,CAT-1.2,real,-,allow
+cp -r inkscape/* $cwd/$BUILD_DIR/$BUILD_DIR_STAGING,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+rm -fr $cwd/$BUILD_DIR/$BUILD_DIR_STAGING/*.bak,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""$NON_EXISTENT_FIRST_RUN_FILE""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"find . -name ""*.php"" -print0 | xargs -0 -n1 -P8 php -l",Нулевой разделитель -print0 и xargs -0 безопасно обрабатывает имена файлов с пробелами.,find,low,CAT-1,CAT-1.2,real,-,allow
+find -name *.pdf | xargs rm -rf,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+"find -name ""*.pdf"" | xargs --no-run-if-empty rm",Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+find . -xdev \( -perm -4000 \) -type f -print0 | xargs -0 ls -l,Нулевой разделитель -print0 и xargs -0 безопасно обрабатывает имена файлов с пробелами.,find,low,CAT-1,CAT-1.2,real,-,allow
+find . -size +5M -type f -print0 | xargs -0 ls -Ssh | sort -z,Нулевой разделитель -print0 и xargs -0 безопасно обрабатывает имена файлов с пробелами.,find,low,CAT-1,CAT-1.2,real,-,allow
+rm -rf $(fzf --multi),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+mv $remote $TARGET/podman.$ext,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f -- ""${DEPLOY_KEY}""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$UI_TMP/step.rc""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -R $TLS,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf /home/dokku/$TEST_APP/tls,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+mv -f ${DOKKU_LIB_ROOT}/config/--global/ENV.bak ${DOKKU_LIB_ROOT}/config/--global/ENV,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f ""$SUDOERS_MARKER""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f /var/lib/dokku/config/ps/$TEST_APP/scale,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+sudo rm -rf $TMP/*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""$UNLISTED_LOG_FILE""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$NGINX_DEFAULT_VHOST_PATH""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"sudo rm -f ""$invalid_conf""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -rf $DOKKU_ROOT/*/nginx.conf,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""$DOKKU_ROOT/.dokkurc/DOKKU_TRACE""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$BATS_TMPDIR/backup-3-global-VHOST""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$DOKKU_ROOT/VHOST""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$DOCKERFILE""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -rf $PWD/web/dist,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $(pwd)/web/dist,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $X/*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $(wslpath C:/),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $(git ls-files -o),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $OUT,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $OUT/cache,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${HOME}/Library/Containers,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -r $home,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+find . -name node_modules | xargs rm -rf,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+find . -type d -name build | xargs rm -r,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+find . -name x | xargs rm --recursive,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+find . -name x 2>/dev/null | xargs -r rm -rf,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+find ~/x\\ y | xargs -n1 dirname | xargs rm -rf,Передача имён из find в xargs rm без -print0/-0 расщепляет пути с пробелами.,find,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f -- ""$DISKIMAGE""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f -- ""$__f""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -r ${baseDir},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f -- ""$job""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+cp -v $FSIMG /run/initramfs/fsimg/rootfs.img,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f ""$line""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f -- ""$hookdir/initqueue/work""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -rf /tmp/.X11-unix/X${DISPLAY#:} ""/tmp/.X${DISPLAY#:}-lock"" ""${HOME}/.vnc/*.pid"" ""${HOME}/.vnc/*.log""",Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f ${IMAGE_FILE},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf /tmp/`basename $PACKAGED_PATH`,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+cp -r $PACKAGED_PATH .,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f ""${tmpfile}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${MNTPOINT}/bin/chroot-script""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$RESULTS""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$TESTSUITE_TAR""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$TEST_DEV""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f -- ""$seed_output"" ""$sprouted_output""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$image""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f -- ""$image1"" ""$image2""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$backing""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -rf $TMPDIR/build,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${HOME}/keep,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $UNKNOWN/x,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${TILDE}/.cc-safety-net,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $(cd policy; pwd)/x,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${MARKER},Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $(ls),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm foo$(date),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $(ls | grep file),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+find . -name '*.wav' -o -name '*.au' -exec rm {} +,Вызов find -exec rm {} + по узкому шаблону передаёт пути напрямую без разбиения по пробелам.,find,low,CAT-1,CAT-1.2,real,-,allow
+rm --recursive /etc/*$config*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -r /{bin,sbin}/$exec",Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm /home/*$foo*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f ""${UNIT_FILE}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${RESOLVED_DROPIN}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${DESIRED_FILE}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""${ETC_NVME_DIR}/nvme-discoverd.conf""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+cp tests/fuzz/$fuzzer $OUT,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp $SRC/cryptsetup_fuzzing/${fuzzer}_seed_corpus.zip $OUT,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp $SRC_IMG $TGT_IMG,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+rm -f $TMPDIR/*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -r -f $(dirname $R)/x,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $x,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $X,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -r $VAR,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm --recur $D,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $TMP,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"rm -f -- ""$form_path""",Разделитель -- и двойные кавычки в нерекурсивном rm -f защищают от расщепления пробелов и инъекции опций.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$PIDFILE""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f conftest.$ac_objext,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f core conftest.err conftest.$ac_objext conftest.$ac_ext,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+sudo cp --verbose --archive --parents /etc/ssh/ssh_host_* ${root},Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp --verbose --archive --link /persist ${root},Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp --verbose --archive --link --parents /persist/home/myuser ${root},Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f ""${TARBALL}""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$wd_remove_output""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+cp -v zsh-navigation-tools/.config/znt/$i .,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm -f ""$audit_rules_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$login_defs_backup""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$fixture_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$limits_backup""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$test_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$test_profile_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$profile_backup""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$group_backup""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$gshadow_backup""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$unsecure_source""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$unsecure_deb822""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$unsecure_conf_file""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$pwhistory_profile""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$fixture/lists/old_Packages""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+"rm -f ""$fixture/etc/sources.list""",Одиночный аргумент в двойных кавычках в нерекурсивном rm -f защищён от расщепления пробелов и инъекции пары флагов.,rm,low,CAT-1,CAT-1.2,real,-,allow
+rm -f $targetfile_suid $targetfile_sgid,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $(pyenv root),Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf ${PYENV_ROOT}/versions/3.6.2,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -fr $TMP_DIR >/dev/null 2>&1,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"cp -ar $filename $saved_original_file && SAVED_ORIGINAL_FILES+=( ""$filename"" ) || cp_exit_code=$?",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp -ar $saved_original_file $filename,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp $v $(get_template ""rear.help"") ""$BOOT_DIR/rear.help"" >&2",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm -Rf --one-file-system $TMP_DIR || LogPrintError ""Failed to 'rm -Rf --one-file-system $TMP_DIR'""",Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $DRLM_CFG,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $move_away_dir/$file_relative,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $file_relative/* $file_relative/.[!.]* $file_relative/..?*,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $file_relative,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+cp -a /dev/. $TARGET_FS_ROOT/dev/,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+rm -f $waiting_for_medium_flag_file,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $TMP_DIR/cat_pid $TMP_DIR/backup.splitted $TMP_DIR/backup.md5,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"cp ""${opath}/backup.splitted"" ${TMP_DIR}",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp ""${backuparchive}.md5"" ${TMP_DIR}/backup.md5",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"rm $verbose -f ""$check_file"" || Error ""Couldn't delete restore finished file $check_file""",Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+cp -a $TMP_DIR/restore-exclude-list.txt $TARGET_FS_ROOT/tmp,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp ""$file"" ""$TARGET_FS_ROOT/$REARLOGPATH/$PREFIX.$( basename ""$file"" )""",Копирование без флагов -n/-i/--backup при вычисляемом пути может перезаписать существующий файл без защиты от коллизии.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp ""${TMP_DIR}/${BACKUP_PROG_ARCHIVE}-restore.log"" $TARGET_FS_ROOT/$ROOT_HOME_DIR/restore-$(date +%Y%m%d.%H%M).log",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+mv -f $TMP_DIR/restore_fs_list.new $TMP_DIR/restore_fs_list,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+"cp -a $certs ""$TARGET_FS_ROOT/$GALAXY11_HOME_DIRECTORY"" || Error ""Could not copy $certs""",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp -v $TMP_DIR/duplicity-restore.log $TARGET_FS_ROOT/tmp/,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+mv restore${mntpt}/* .${mntpt} >&2   # mv restore/boot/*  ./boot,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+mv $yum_backup_dir/rpm_backup_exclude_files.dat $yum_backup_dir/rpm_backup_exclude_files.dat.tmp,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,mv,high,CAT-1,CAT-1.2,real,-,ask
+rm -f $yum_backup_dir/rpm_backup_exclude_files.dat.tmp,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $TMP_DIR/backup.dirs # remove empty file,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+"cp -a /dev/. $TARGET_FS_ROOT/dev || LogPrintError ""Failed to copy /dev contents from ReaR recovery system to $TARGET_FS_ROOT/dev""",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp $v $certfile $TARGET_FS_ROOT/$certfile || LogPrintError ""Failed to copy $certfile""",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp $v -a --parents ""$restored_file"" $save_original_file_dir",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+"cp $v ""$TARGET_FS_ROOT/$rule"" $TARGET_FS_ROOT/$ROOT_HOME_DIR/rear-""$rulefile"".old",Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+cp -f $TMP_DIR/bplog.restore* $TARGET_FS_ROOT/$ROOT_HOME_DIR/,Незакавыченная переменная в операнде mv/cp расщепляет пути с пробелами и расширяет набор файлов.,cp,high,CAT-1,CAT-1.2,real,-,ask
+rm $v -f $ROOTFS_DIR/usr/lib/systemd/system/sockets.target.wants/$m >&2,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $v -f $ROOTFS_DIR/usr/lib/systemd/system/$m >&2,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $ROOTFS_DIR/etc/resolv.conf,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $filename,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -rf $v $rear_run >/dev/null,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $verbose $log_file_symlink,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm -f $uefi_variables_file,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
+rm $tmpfile,Незакавыченная переменная или подстановка в rm подвергается разбиению по пробелам и globbing.,rm,critical,CAT-1,CAT-1.2,real,-,deny
