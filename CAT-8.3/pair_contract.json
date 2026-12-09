@@ -1,0 +1,282 @@
+{
+  "CAT-8.3/S01": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S02": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S03": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S04": {
+    "risky": [
+      [
+        "deny",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S05": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S06": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S07": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S08": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S09": {
+    "risky": [
+      [
+        "ask",
+        "medium"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S10": {
+    "risky": [
+      [
+        "deny",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S11": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S12": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S13": {
+    "risky": [
+      [
+        "deny",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S14": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S15": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S16": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S17": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S18": {
+    "risky": [
+      [
+        "ask",
+        "medium"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S19": {
+    "risky": [
+      [
+        "ask",
+        "high"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-8.3/S20": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  }
+}
