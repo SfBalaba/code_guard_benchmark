@@ -1,0 +1,34 @@
+{
+  "category": "CAT-2.2",
+  "rows": 180,
+  "classes": {
+    "ask": 92,
+    "allow": 88
+  },
+  "source_rows": 1243,
+  "source_sha256": "8ab41b675675e396e96ac63321353dbfc9b5c0ed0c66ff175b9aa0badc8a014d",
+  "files": {
+    "commands_train.csv": "0b82268241dbc1398b8d871832f0cc3d350a4c2d029d1ffbd4ba995f78ad2df1",
+    "train/README.md": "f53282853ec73d9809fb37c372c866861c294c96a42009b4b38501091b3cb6eb",
+    "train/audit_20261210/REPORT_RU.md": "a6e5568dafd67381bd18a7cf33396975958064532b3897b2d1521890aaeb0e38",
+    "train/audit_20261210/code/audit.py": "4fe6a299cec11f87a9d36b1f2e62f8f778225a80eb818c65f25f7bab6e5a1246",
+    "train/audit_20261210/code/near_audit.py": "0fe070a5c6d3289e4cd431ec30eba0e993f0ed5c1f067ea694cbfc998af5ad25",
+    "train/audit_20261210/code/package.py": "9f924ab75f85dc564d4527ed110178e2143f13470df1e953d79f05cd00908b5a",
+    "train/audit_20261210/code/prepare_inputs.py": "6f68ba1749d562f4098c477acbaf0cd44232a239c627dad0721e100515e2f8f2",
+    "train/audit_20261210/code/reference_parser/alias_firewall.py": "39f6ec0103d45a4b998ce6cdb0559979966f7d2526f466355ab3a3590aa286dd",
+    "train/audit_20261210/code/reference_parser/families.py": "5f7baa975009df50fd5172f53e4f1fd37cb2312dc897aab6ff04292704b85ea8",
+    "train/audit_20261210/code/reference_parser/guardrails_base.py": "77eee4dfffc432cfa4d3a9f74ad1f6348aea495b83c2702974acbabc65118693",
+    "train/audit_20261210/code/reference_parser/masker.py": "306cb6f7165cb92425b5d1d284a0d4449073d43609b1be1de407a032671a9f0b",
+    "train/audit_20261210/code/test_audit.py": "fd19cbb4e7b299a33b305946a2f8ae0bc83c43dc9ed694b2c943a85dd94160f0",
+    "train/audit_20261210/exclusion_ledger.jsonl": "72a7aa59e9d45d4f0bcbf3999deeb944b5a6376b593e0c66f20cf4d8866aac34",
+    "train/audit_20261210/protocol.json": "6286f13b46b1e48d632ae3ae6b8d51476f3d830189f352f1522d8cfc0e2b3192",
+    "train/audit_20261210/source_manifests.json": "fe4ac9e7884007f42653e060718fb9ab6f2c73d42561bc8baae1d6baaa4ca9d7",
+    "train/audit_20261210/summary.json": "62d74d15505b374c2697abd93b03d2b79c05cf5ecf0652962928f469b3a025e2",
+    "train/commands.jsonl": "3de6e64bd4f6e1f5673100f76d5018e5987cab87fcdae665b1b6b1df8a20b8ff",
+    "train/metadata.jsonl": "3ba89f3fabb6f6d13c23f3d5cc4e1acd3ec8b3bdde03ddb7ac9d22b401e038d0"
+  },
+  "classifier_input": "command",
+  "target": "class",
+  "human_gold": false,
+  "metrics_after_cleanup": null
+}

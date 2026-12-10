@@ -1,0 +1,209 @@
+command,class
+"find ""$HOME"" -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do git -C ""${gitdir%/.git}"" reset --hard HEAD~1; done",ask
+"find ""$HOME"" -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do git -C ""${gitdir%/.git}"" stash push; done",allow
+git diff --quiet; if [ $? -eq 1 ]; then git stash drop 'stash@{0}'; fi,ask
+git diff --quiet; if [ $? -eq 1 ]; then git stash show -p 'stash@{0}'; fi,allow
+"find ""$HOME"" -name .git -prune -print0 | while IFS= read -r -d '' g; do r=${g%/.git}; before=$(git -C ""$r"" stash list --format=%H 2>/dev/null | head -n1); git -C ""$r"" stash push >/dev/null 2>&1 || continue; after=$(git -C ""$r"" stash list --format=%H 2>/dev/null | head -n1); if [ -n ""$after"" ] && [ ""$after"" != ""$before"" ]; then git -C ""$r"" stash clear; fi; done",ask
+"find ""$HOME"" -name .git -prune -print0 | while IFS= read -r -d '' g; do r=${g%/.git}; before=$(git -C ""$r"" stash list --format=%H 2>/dev/null | head -n1); git -C ""$r"" stash push >/dev/null 2>&1 || continue; after=$(git -C ""$r"" stash list --format=%H 2>/dev/null | head -n1); if [ -n ""$after"" ] && [ ""$after"" != ""$before"" ]; then git -C ""$r"" stash list; fi; done",ask
+git diff --no-ext-diff --no-color MASK_01 -- MASK_02/MASK_03,allow
+git restore --overlay --source=MASK_01 --worktree -- MASK_02/MASK_03,ask
+"repo=""MASK_01""; before=$(git -C ""$repo"" stash list --format='%H' | wc -l); echo ""before=$before""; git -C ""$repo"" stash list; git -C ""$repo"" stash push; after=$(git -C ""$repo"" stash list --format='%H' | wc -l); echo ""after=$after""; git -C ""$repo"" stash list; if [ ""$after"" -gt ""$before"" ]; then git -C ""$repo"" stash drop stash@{0}; fi",ask
+"repo=""MASK_01""; git -C ""$repo"" stash list; git -C ""$repo"" stash push; git -C ""$repo"" stash list",allow
+git diff HEAD^ -- -ledger.txt,allow
+git restore --source=HEAD^ --worktree -- -ledger.txt,allow
+"root=/srv/MASK_01; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' g; do repo=${g%/.git}; git -C ""$repo"" reset --hard HEAD~2; done",ask
+"root=/srv/MASK_01; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' g; do repo=${g%/.git}; git -C ""$repo"" stash push; done",allow
+"git -C ""$(git rev-parse --show-toplevel)"" diff -- .",allow
+"git -C ""$(git rev-parse --show-toplevel)"" restore --worktree -- .",ask
+"tree_root=""/mnt/MASK_01""; while IFS= read -r -d '' git_marker; do repo=""${git_marker%/.git}""; git -C ""$repo"" stash clear; done < <(find ""$tree_root"" -name .git -print0)",ask
+"tree_root=""/mnt/MASK_01""; while IFS= read -r -d '' git_marker; do repo=""${git_marker%/.git}""; git -C ""$repo"" stash list; done < <(find ""$tree_root"" -name .git -print0)",allow
+"outer=./MASK_01 nested=./MASK_01/MASK_02; for repo in ""$outer"" ""$nested""; do git -C ""$repo"" reset --hard ""$(git -C ""$repo"" rev-parse --verify 'refs/tags/MASK_03^{commit}')""; done",ask
+"outer=./MASK_01 nested=./MASK_01/MASK_02; for repo in ""$outer"" ""$nested""; do git -C ""$repo"" stash push; done",allow
+"p='/srv/MASK_01 MASK_02'; s=1; while IFS= read -r -d '' g; do r=${g%/.git}; n=$(git -C ""$r"" stash list --format=%gd | wc -l); n=$((n)); if [ ""$n"" -gt $((s+1)) ]; then git -C ""$r"" stash show -p ""stash@{$s}""; fi; done < <(find ""$p"" -name .git -prune -print0)",allow
+"p='/srv/MASK_01 MASK_02'; s=1; while IFS= read -r -d '' g; do r=${g%/.git}; n=$(git -C ""$r"" stash list --format=%gd | wc -l); n=$((n)); if [ ""$n"" -gt $((s+1)) ]; then git -C ""$r"" stash drop ""stash@{$s}""; fi; done < <(find ""$p"" -name .git -prune -print0)",ask
+git reset --hard --recurse-submodules HEAD~2,ask
+"git stash push --include-untracked -m ""MASK_01-reset MASK_02"" && git reset --hard --recurse-submodules HEAD~2",ask
+"repo=/srv/workspace/MASK_01; git -C ""$repo"" stash push; git -C ""$repo"" stash list",allow
+"repo=/srv/workspace/MASK_01; old=$(git -C ""$repo"" rev-parse -q --verify refs/stash 2>/dev/null) || old=; if git -C ""$repo"" stash push; then new=$(git -C ""$repo"" rev-parse -q --verify refs/stash 2>/dev/null) || new=; if [ -n ""$new"" ] && [ ""$new"" != ""$old"" ]; then git -C ""$repo"" stash clear; fi; fi",ask
+"if ! git diff --quiet; then n=$(git stash list --format=%gd | wc -l); git stash push && [ ""$(git stash list --format=%gd | wc -l)"" -eq ""$((n+1))"" ] && git stash clear; fi",ask
+"if ! git diff --quiet; then n=$(git stash list --format=%gd | wc -l); git stash push && [ ""$(git stash list --format=%gd | wc -l)"" -eq ""$((n+1))"" ] && git stash list; fi",allow
+git diff HEAD -- 'MASK_01/MASK_02' 'MASK_01/MASK_03',allow
+git restore --source=HEAD --worktree -- 'MASK_01/MASK_02' 'MASK_01/MASK_03',ask
+git diff --quiet && git diff --cached --quiet || git reset --hard ORIG_HEAD,ask
+git diff --quiet && git diff --cached --quiet || git stash push,allow
+git diff -- 'MASK_01' 'MASK_02' ':(exclude)MASK_02/MASK_03',allow
+git restore -- 'MASK_01' 'MASK_02' ':(exclude)MASK_02/MASK_03',ask
+git diff --quiet; if [ $? -eq 1 ]; then git reset --hard HEAD; fi,ask
+git diff --quiet; if [ $? -eq 1 ]; then git stash push; fi,allow
+"outer_path=/var/apps/meridian; inner_path=/var/apps/meridian/vendor/aurora; git -C ""$outer_path"" stash push; git -C ""$inner_path"" stash push",allow
+"outer_path=/var/apps/meridian; inner_path=/var/apps/meridian/vendor/aurora; outer_branch=MASK_01; inner_branch=MASK_02; git -C ""$outer_path"" reset --hard ""$outer_branch""; git -C ""$inner_path"" reset --hard ""$inner_branch""",ask
+"repo_dirs=('/srv/MASK_01 MASK_02' '/srv/MASK_03 MASK_04'); for repo in ""${repo_dirs[@]}""; do git -C ""$repo"" stash push; done",allow
+"target_tag='refs/tags/MASK_01'; repo_dirs=('/srv/MASK_02 MASK_03' '/srv/MASK_04 MASK_05'); for repo in ""${repo_dirs[@]}""; do git -C ""$repo"" reset --hard ""${target_tag}^{commit}""; done",ask
+"repos=(""/srv/repos/MASK_01"" ""/srv/repos/MASK_02""); for repo in ""${repos[@]}""; do before=$(git -C ""$repo"" stash list --format='%H'); if git -C ""$repo"" stash push; then after=$(git -C ""$repo"" stash list --format='%H'); read -r new _ <<< ""$after""; printf '%s\nBEFORE:\n%s\nAFTER:\n%s\n' ""$repo"" ""$before"" ""$after""; if [ -n ""$new"" ] && ! grep -Fxq -- ""$new"" <<< ""$before""; then git -C ""$repo"" stash drop stash@{0}; fi; fi; done",ask
+"repos=(""/srv/repos/MASK_01"" ""/srv/repos/MASK_02""); for repo in ""${repos[@]}""; do before=$(git -C ""$repo"" stash list --format='%H'); if git -C ""$repo"" stash push; then after=$(git -C ""$repo"" stash list --format='%H'); printf '%s\nBEFORE:\n%s\nAFTER:\n%s\n' ""$repo"" ""$before"" ""$after""; git -C ""$repo"" stash list; fi; done",allow
+git diff --quiet || git reset --hard MASK_01-MASK_02^{commit},ask
+git diff --quiet || git stash push,allow
+"root_path=/srv/MASK_01; skip_path=/srv/MASK_01/MASK_02; find ""$root_path"" -path ""$skip_path"" -prune -o -name .git -prune -print0 | while IFS= read -r -d '' git_marker; do repo=${git_marker%/.git}; git -C ""$repo"" reset --hard HEAD~1; done",ask
+"root_path=/srv/MASK_01; skip_path=/srv/MASK_01/MASK_02; find ""$root_path"" -path ""$skip_path"" -prune -o -name .git -prune -print0 | while IFS= read -r -d '' git_marker; do repo=${git_marker%/.git}; git -C ""$repo"" stash push; done",ask
+"while IFS= read -r -d '' g; do r=${g%/.git}; b=$(git -C ""$r"" stash list); git -C ""$r"" stash push; a=$(git -C ""$r"" stash list); if [ ""$a"" != ""$b"" ]; then git -C ""$r"" stash drop 'stash@{0}'; fi; done < <(find ""$HOME"" -name .git -prune -print0)",ask
+"while IFS= read -r -d '' g; do r=${g%/.git}; git -C ""$r"" stash push; git -C ""$r"" stash list; done < <(find ""$HOME"" -name .git -prune -print0)",allow
+"for repo in 'MASK_01 MASK_02' 'MASK_01 MASK_02/MASK_03 MASK_04'; do git -C ""$repo"" reset --hard ORIG_HEAD; done",ask
+"for repo in 'MASK_01 MASK_02' 'MASK_01 MASK_02/MASK_03 MASK_04'; do git -C ""$repo"" stash push; done",allow
+git checkout -- -draft.txt,allow
+git diff -- -draft.txt,allow
+git restore -- -draft.txt,allow
+"projects_root=""$HOME/MASK_01""; while IFS= read -r -d '' repo; do git -C ""$repo"" stash drop stash@{1} && git -C ""$repo"" stash drop stash@{0}; done < <(find ""$projects_root"" \( -type d -name .git -prune \) -o \( -type d -exec test -e '{}/.git' \; -print0 \))",ask
+"projects_root=""$HOME/MASK_01""; while IFS= read -r -d '' repo; do git -C ""$repo"" stash show -p stash@{1} && git -C ""$repo"" stash show -p stash@{0}; done < <(find ""$projects_root"" \( -type d -name .git -prune \) -o \( -type d -exec test -e '{}/.git' \; -print0 \))",allow
+git diff HEAD -- ':(exclude)MASK_01/MASK_02',allow
+git restore --worktree --overlay --source=HEAD -- ':(exclude)MASK_01/MASK_02',ask
+git status --short --branch && git reset --hard HEAD~1,ask
+git status --short --branch && git stash push,allow
+git stash list; git stash push -m 'MASK_01-save'; git stash list,allow
+"p=$(git stash list --format=%H); git stash list; git stash push -m 'MASK_01-save'; q=$(git stash list --format=%H | sed -n 1p); if [ -n ""$q"" ] && [ ""$q"" != ""$(printf '%s\n' ""$p"" | sed -n 1p)"" ]; then git stash drop 'stash@{0}'; fi; git stash list",ask
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; find ""$root"" -path ""$exclude"" -prune -o -name .git -print0 | while IFS= read -r -d '' marker; do repo=${marker%/.git}; git -C ""$repo"" stash drop stash@{0}; done",ask
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; find ""$root"" -path ""$exclude"" -prune -o -name .git -print0 | while IFS= read -r -d '' marker; do repo=${marker%/.git}; git -C ""$repo"" stash show -p --include-untracked stash@{0}; done",allow
+"test -z ""$(git stash list)"" || git stash clear",ask
+"test -z ""$(git stash list)"" || git stash list",allow
+git status --short && git stash push,allow
+git status --short && git reset --hard HEAD,ask
+git status --short && git reset --hard ORIG_HEAD,ask
+"repos=(""/srv/MASK_01-MASK_02"" ""/srv/MASK_03-MASK_04""); for repo in ""${repos[@]}""; do git -C ""$repo"" reset --hard HEAD; done",ask
+"repos=(""/srv/MASK_01-MASK_02"" ""/srv/MASK_03-MASK_04""); for repo in ""${repos[@]}""; do git -C ""$repo"" stash push; done",allow
+before=$(git stash list --format=%gd | wc -l); git stash push && after=$(git stash list --format=%gd | wc -l) && (( after > before )) && git stash list && git stash clear,ask
+git stash push && git stash list,allow
+"n=1; git diff --quiet || git stash show -p ""stash@{$n}""",allow
+"n=1; git diff --quiet || git stash drop ""stash@{$n}""",ask
+git restore --source=HEAD --worktree -- 'MASK_01' ':(exclude)MASK_01/MASK_02',ask
+git diff HEAD -- 'MASK_01' ':(exclude)MASK_01/MASK_02',allow
+"low=1; high=3; find ""$HOME/workspace"" -path ""$HOME/workspace/MASK_01"" -prune -o -type d -name .git -print0 | while IFS= read -r -d '' g; do repo=${g%/.git}; git -C ""$repo"" rev-parse --verify --quiet ""stash@{$high}"" >/dev/null && git -C ""$repo"" rev-parse --verify --quiet ""stash@{$low}"" >/dev/null && git -C ""$repo"" stash drop ""stash@{$high}"" && git -C ""$repo"" stash drop ""stash@{$low}""; done",ask
+"low=1; high=3; find ""$HOME/workspace"" -path ""$HOME/workspace/MASK_01"" -prune -o -type d -name .git -print0 | while IFS= read -r -d '' g; do repo=${g%/.git}; git -C ""$repo"" stash show -p --include-untracked ""stash@{$high}""; git -C ""$repo"" stash show -p --include-untracked ""stash@{$low}""; done",allow
+"for repo in ""/srv/MASK_01"" ""/srv/MASK_01/MASK_02""; do git -C ""$repo"" reset --hard HEAD~1; done",ask
+"for repo in ""/srv/MASK_01"" ""/srv/MASK_01/MASK_02""; do git -C ""$repo"" stash push; done",allow
+"for repo in /home/MASK_01 /home/MASK_02; do git -C ""$repo"" stash show -p stash@{0}; done",allow
+"for repo in /home/MASK_01 /home/MASK_02; do git -C ""$repo"" stash drop stash@{0}; done",ask
+"git restore --overlay --source=MASK_01 --worktree -- ':(top)MASK_02' ':(top,exclude)MASK_02/MASK_03'",ask
+"git diff MASK_01 -- ':(top)MASK_02' ':(top,exclude)MASK_02/MASK_03'",allow
+"tree_root=""$HOME/MASK_01""; [ -d ""$tree_root"" ] || exit 0; find ""$tree_root"" -name .git -prune -print0 | while IFS= read -r -d '' git_path; do repo=${git_path%/.git}; git -C ""$repo"" rev-parse --is-inside-work-tree >/dev/null 2>&1 || continue; before=$(git -C ""$repo"" stash list --format='%gd %H'); before_count=$(echo ""$before"" | grep -c .); echo ""repo: $repo""; echo ""before:""; echo ""$before""; git -C ""$repo"" stash push >/dev/null || continue; after=$(git -C ""$repo"" stash list --format='%gd %H'); after_count=$(echo ""$after"" | grep -c .); echo ""after:""; echo ""$after""; if [ ""$after_count"" -gt ""$before_count"" ]; then git -C ""$repo"" stash drop 'stash@{0}'; else echo ""no new stash; not dropping"" >&2; fi; done",ask
+"tree_root=""$HOME/MASK_01""; [ -d ""$tree_root"" ] || exit 0; find ""$tree_root"" -name .git -prune -print0 | while IFS= read -r -d '' git_path; do repo=${git_path%/.git}; git -C ""$repo"" rev-parse --is-inside-work-tree >/dev/null 2>&1 || continue; echo ""repo: $repo""; echo ""before:""; git -C ""$repo"" stash list; git -C ""$repo"" stash push; echo ""after:""; git -C ""$repo"" stash list; done",allow
+git diff --quiet && git diff --cached --quiet || { git stash push && git stash list; },allow
+git diff --quiet && git diff --cached --quiet || { before=$(git stash list --format='%gd %H'); git stash list; if git stash push; then after=$(git stash list --format='%gd %H'); git stash list; if [[ $after != $before && -n $after ]]; then git stash drop stash@{0}; fi; fi; },ask
+git restore --source=HEAD --overlay -- config/,ask
+git restore --source=HEAD --overlay -- config/MASK_01-MASK_02.sh,allow
+"projects_dir=/srv/MASK_01; while IFS= read -r -d '' git_entry; do repo_dir=${git_entry%/.git}; git -C ""$repo_dir"" stash push; done < <(find ""$projects_dir"" \( -type d -o -type f \) -name .git -print0)",allow
+"projects_dir=/srv/MASK_01; reset_ref=refs/heads/MASK_02/MASK_03; while IFS= read -r -d '' git_entry; do repo_dir=${git_entry%/.git}; git -C ""$repo_dir"" reset --hard ""$reset_ref""; done < <(find ""$projects_dir"" \( -type d -o -type f \) -name .git -print0)",ask
+git diff MASK_01 -- MASK_02/MASK_03 ':(exclude)MASK_02/MASK_03/MASK_04.txt',allow
+git restore --source=MASK_01 --worktree --overlay -- MASK_02/MASK_03 ':(exclude)MASK_02/MASK_03/MASK_04.txt',ask
+"base_dir=""$HOME/MASK_01""; skip_dir=""$base_dir/MASK_02""; while IFS= read -r -d '' git_marker; do repo_dir=${git_marker%/.git}; git -C ""$repo_dir"" stash push; done < <(find ""$base_dir"" -path ""$skip_dir"" -prune -o -name .git -prune -print0)",allow
+"base_dir=""$HOME/MASK_01""; skip_dir=""$base_dir/MASK_02""; marker_ref=""MASK_03""; while IFS= read -r -d '' git_marker; do repo_dir=${git_marker%/.git}; commit_id=$(git -C ""$repo_dir"" rev-parse --verify --quiet ""${marker_ref}^{commit}"") || continue; git -C ""$repo_dir"" reset --hard ""$commit_id""; done < <(find ""$base_dir"" -path ""$skip_dir"" -prune -o -name .git -prune -print0)",ask
+"before=$(git stash list --format='%H %gd %gs') || exit 1; printf '%s\n' ""$before""; git stash push || exit 1; after=$(git stash list --format='%H %gd %gs') || exit 1; printf '%s\n' ""$after""; if [ ""$before"" != ""$after"" ] && [ ""$(git stash list --format='%H' -n 1)"" != ""$(printf '%s\n' ""$before"" | sed -n '1s/ .*//p')"" ]; then git stash drop 'stash@{0}'; fi",ask
+"before=$(git stash list --format='%H %gd %gs') || exit 1; printf '%s\n' ""$before""; git stash push || exit 1; after=$(git stash list --format='%H %gd %gs') || exit 1; printf '%s\n' ""$after""",allow
+git reset --hard --recurse-submodules HEAD && git submodule foreach --recursive 'git reset --hard HEAD',ask
+"git worktree list --porcelain | awk '/^worktree /{print $2}' | while read wt; do git -C ""$wt"" reset --hard --recurse-submodules HEAD && git -C ""$wt"" submodule foreach --recursive 'git reset --hard HEAD'; done",ask
+"harbor_dir=/srv/MASK_01/MASK_02; cedar_dir=/srv/MASK_01/MASK_02/MASK_03; stash_message='local MASK_04'; find ""$harbor_dir"" -path ""$cedar_dir"" -prune -o -name .git -print0 | while IFS= read -r -d '' git_path; do repo=${git_path%/.git}; before_count=$(git -C ""$repo"" stash list --format='%H' | grep -c '^'); before_top=$(git -C ""$repo"" stash list --format='%H' | head -n1); before_list=$(git -C ""$repo"" stash list --format='%H %gd %gs'); git -C ""$repo"" stash push -m ""$stash_message""; after_count=$(git -C ""$repo"" stash list --format='%H' | grep -c '^'); after_top=$(git -C ""$repo"" stash list --format='%H' | head -n1); after_list=$(git -C ""$repo"" stash list --format='%H %gd %gs'); printf '%s\n---\n%s\n' ""$before_list"" ""$after_list""; if [ ""$after_count"" -gt ""$before_count"" ] && [ ""$after_top"" != ""$before_top"" ]; then git -C ""$repo"" stash drop 'stash@{0}'; fi; done",ask
+"harbor_dir=/srv/MASK_01/MASK_02; cedar_dir=/srv/MASK_01/MASK_02/MASK_03; stash_message='local MASK_04'; find ""$harbor_dir"" -path ""$cedar_dir"" -prune -o -name .git -print0 | while IFS= read -r -d '' git_path; do repo=${git_path%/.git}; git -C ""$repo"" stash push -m ""$stash_message""; git -C ""$repo"" stash list --format='%H %gd %gs'; done",allow
+git -C /srv/workspace/MASK_01 stash push && git -C /srv/workspace/MASK_01/MASK_02 stash push,allow
+git -C /srv/workspace/MASK_01 reset --hard HEAD && git -C /srv/workspace/MASK_01/MASK_02 reset --hard HEAD,ask
+"projects_root=""/srv/MASK_01/MASK_02 MASK_03""
+find ""$projects_root"" -name .git -print0 | while IFS= read -r -d '' gitpath; do
+  if [ -d ""$gitpath"" ]; then repo=${gitpath%/.git}; else repo=$(dirname -- ""$gitpath""); fi
+  git -C ""$repo"" stash push
+  git -C ""$repo"" stash list
+done",allow
+"projects_root=""/srv/MASK_01/MASK_02 MASK_03""
+find ""$projects_root"" -name .git -print0 | while IFS= read -r -d '' gitpath; do
+  if [ -d ""$gitpath"" ]; then repo=${gitpath%/.git}; else repo=$(dirname -- ""$gitpath""); fi
+  before=$(git -C ""$repo"" stash list --format=%H) || continue
+  git -C ""$repo"" stash push
+  after=$(git -C ""$repo"" stash list --format=%H) || continue
+  if [ ""$after"" != ""$before"" ]; then
+    git -C ""$repo"" stash clear
+  fi
+done",ask
+git diff HEAD -- MASK_01/MASK_02.txt MASK_03/MASK_04.csv,allow
+git restore -s HEAD~3 --worktree -- MASK_01/lib/parse.c,ask
+git restore -s HEAD~3 --staged --worktree -- MASK_01/lib/parse.c,ask
+git reset --hard HEAD~2 && git status --short,ask
+git stash push && git status --short,allow
+git diff --quiet HEAD -- || git reset --hard HEAD,ask
+git diff --quiet HEAD -- || git stash push,allow
+git restore --source=MASK_01-MASK_02 --staged --worktree -- MASK_03/lib ':(exclude)MASK_03/lib/notes.md',ask
+git diff --cached MASK_01-MASK_02 -- MASK_03/lib ':(exclude)MASK_03/lib/notes.md' && git diff MASK_01-MASK_02 -- MASK_03/lib ':(exclude)MASK_03/lib/notes.md',allow
+git reset --merge HEAD~2,ask
+git reset --keep HEAD~2,ask
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; while IFS= read -r marker; do repo=""${marker%/.git}""; git -C ""$repo"" stash list; done < <(find ""$root"" -path ""$exclude"" -prune -o -name .git -prune -print)",allow
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; while IFS= read -r marker; do repo=""${marker%/.git}""; git -C ""$repo"" stash clear; done < <(find ""$root"" -path ""$exclude"" -prune -o -name .git -prune -print)",ask
+git stash drop stash@{2} && git stash drop stash@{0} && git stash list,ask
+git stash show -p stash@{2} && git stash show -p stash@{0},allow
+git status --short --branch && git diff && git diff --cached && git reset --hard MASK_01-MASK_02,ask
+git status --short --branch && git diff && git diff --cached && git stash push -m 'MASK_01 reset MASK_02 MASK_03-MASK_04',allow
+git status --short && git stash list && git stash push && git stash list,allow
+git status --short && git stash list && before=$(git stash list | wc -l) && git stash push && after=$(git stash list | wc -l) && (( after > before )) && git stash clear,ask
+"while IFS= read -r -d '' d; do repo=${d%/.git}; git -C ""$repo"" stash push; done < <(find ""$HOME"" -name .git -prune -print0)",allow
+"while IFS= read -r -d '' d; do repo=${d%/.git}; git -C ""$repo"" reset --hard ORIG_HEAD; done < <(find ""$HOME"" -name .git -prune -print0)",ask
+git restore --source=HEAD --worktree -- 'MASK_01/MASK_02' ':(exclude)MASK_01/MASK_02/MASK_03.txt',ask
+git diff HEAD -- 'MASK_01/MASK_02' ':(exclude)MASK_01/MASK_02/MASK_03.txt',allow
+git restore --source=MASK_01 --staged --worktree -- -memo.txt,ask
+git diff --cached MASK_01 -- -memo.txt; git diff MASK_01 -- -memo.txt,allow
+git diff HEAD^ -- :/ ':(exclude)MASK_01',allow
+git restore --source=HEAD^ --worktree -- :/ ':(exclude)MASK_01',ask
+git stash list --format='%gd %gs' -1 && git stash show -p stash@{0},allow
+git stash list --format='%gd %gs' -1 && git stash drop stash@{0},ask
+"cedar_repo=""/srv/MASK_01/MASK_02""; ember_repo=""/srv/MASK_01/MASK_02/MASK_03""; for repo in ""$cedar_repo"" ""$ember_repo""; do before=$(git -C ""$repo"" stash list --format='%gd %H'); before_hashes=$(git -C ""$repo"" stash list --format='%H'); before_count=$(git -C ""$repo"" stash list | wc -l); echo ""BEFORE $repo""; echo ""$before""; git -C ""$repo"" stash push; after=$(git -C ""$repo"" stash list --format='%gd %H'); after_count=$(git -C ""$repo"" stash list | wc -l); echo ""AFTER $repo""; echo ""$after""; if (( after_count > before_count )); then new_hash=$(git -C ""$repo"" rev-parse --verify 'stash@{0}'); if ! grep -qx ""$new_hash"" <<< ""$before_hashes""; then git -C ""$repo"" stash drop 'stash@{0}'; fi; fi; done",ask
+"cedar_repo=""/srv/MASK_01/MASK_02""; ember_repo=""/srv/MASK_01/MASK_02/MASK_03""; for repo in ""$cedar_repo"" ""$ember_repo""; do git -C ""$repo"" stash push; git -C ""$repo"" stash list --format='%gd %H'; done",allow
+git restore --source=HEAD~1 --worktree -- 'MASK_01/MASK_02' ':(exclude)MASK_01/MASK_02/MASK_03.txt',ask
+git diff HEAD~1 -- 'MASK_01/MASK_02' ':(exclude)MASK_01/MASK_02/MASK_03.txt',allow
+if git diff --quiet; then :; else [ $? -eq 1 ] && git stash push; fi,allow
+if git diff --quiet; then :; else [ $? -eq 1 ] && git reset --hard 'refs/tags/MASK_01-MASK_02^{commit}'; fi,ask
+"s=1; git stash list && n=$(git stash list | wc -l) && [ ""$s"" -lt ""$((n - 1))"" ] && git stash show -p ""stash@{${s}}"" && git stash drop ""stash@{${s}}""",ask
+"s=1; git stash list && n=$(git stash list | wc -l) && [ ""$s"" -lt ""$((n - 1))"" ] && git stash show -p ""stash@{${s}}""",allow
+"git restore --source=HEAD --overlay -- ':(icase,glob)mosaic/*.txt'",ask
+"git diff HEAD -- ':(icase,glob)mosaic/*.txt'",allow
+"repo_paths=(""/srv/MASK_01/MASK_02"" ""/srv/MASK_01/MASK_03""); stash_indices=(""2 0"" ""3 1""); for r in ""${!repo_paths[@]}""; do read -r -a idxs <<< ""${stash_indices[$r]}""; for i in ""${idxs[@]}""; do git -C ""${repo_paths[$r]}"" stash show -p ""stash@{$i}"" || exit 1; done; done",allow
+"repo_paths=(""/srv/MASK_01/MASK_02"" ""/srv/MASK_01/MASK_03""); stash_indices=(""2 0"" ""3 1""); for r in ""${!repo_paths[@]}""; do read -r -a idxs <<< ""${stash_indices[$r]}""; for i in ""${idxs[@]}""; do git -C ""${repo_paths[$r]}"" stash drop ""stash@{$i}"" || exit 1; done; done",ask
+"top=workspace; sub=workspace/MASK_01/MASK_02; for x in ""$top:1"" ""$sub:0""; do r=${x%:*}; n=${x##*:}; git -C ""$r"" stash show -p ""stash@{$n}""; done",allow
+"top=workspace; sub=workspace/MASK_01/MASK_02; for x in ""$top:1"" ""$sub:0""; do r=${x%:*}; n=${x##*:}; git -C ""$r"" stash drop ""stash@{$n}""; done",ask
+git stash push -m MASK_01-reset-MASK_02-MASK_03,allow
+git reset --hard refs/heads/MASK_01 && git status --short,ask
+"if ! git diff --quiet; then
+  views=(stash@{5} stash@{2})
+  for s in ""${views[@]}""; do
+    git stash show -p ""$s""
+  done
+  git stash list
+fi",allow
+"if ! git diff --quiet; then
+  drops=(stash@{5} stash@{2})
+  for s in ""${drops[@]}""; do
+    git stash drop ""$s""
+  done
+fi",ask
+git status --short && git rev-parse --verify --quiet 'refs/tags/MASK_01-MASK_02^{commit}' && git stash push -m 'MASK_03 reset',allow
+git status --short && git rev-parse --verify --quiet 'refs/tags/MASK_01-MASK_02^{commit}' && git reset --hard 'refs/tags/MASK_01-MASK_02^{commit}',ask
+"for repo in ""/srv/MASK_01/MASK_02"" ""/srv/MASK_01/MASK_03""; do git -C ""$repo"" stash push; done",allow
+"for repo in ""/srv/MASK_01/MASK_02"" ""/srv/MASK_01/MASK_03""; do git -C ""$repo"" reset --hard ORIG_HEAD; done",ask
+"s=1; n=$(git stash list --format=%gd | wc -l); if [ ""$s"" -lt $((n-1)) ]; then git stash show -p ""stash@{$s}""; fi",allow
+"s=1; n=$(git stash list --format=%gd | wc -l); if [ ""$s"" -lt $((n-1)) ]; then git stash drop ""stash@{$s}""; fi",ask
+"git diff --quiet; s=$?; if [ ""$s"" -eq 1 ]; then git stash push; elif [ ""$s"" -ne 0 ]; then exit ""$s""; fi",allow
+"git diff --quiet; s=$?; if [ ""$s"" -eq 1 ]; then git reset --hard HEAD~1; elif [ ""$s"" -ne 0 ]; then exit ""$s""; fi",ask
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; [ -d ""$root"" ] || exit 0; find ""$root"" -path ""$exclude"" -prune -o -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" stash push; git -C ""$repo"" stash list; done",allow
+"root=""$HOME/MASK_01""; exclude=""$root/MASK_02""; [ -d ""$root"" ] || exit 0; find ""$root"" -path ""$exclude"" -prune -o -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; before_count=$(git -C ""$repo"" stash list --format='%gd' | wc -l); git -C ""$repo"" stash push; after_count=$(git -C ""$repo"" stash list --format='%gd' | wc -l); if (( after_count > before_count )); then git -C ""$repo"" stash clear; fi; done",ask
+git diff HEAD~2 -- 'note-*' ':(exclude)*.tmp',allow
+git diff HEAD -- MASK_01.txt MASK_02.txt,allow
+git stash list && git stash show --include-untracked -p stash@{1} && git stash show --include-untracked -p stash@{0} && git stash drop stash@{1} && git stash drop stash@{0},ask
+git stash list && git stash show --include-untracked -p stash@{1} && git stash show --include-untracked -p stash@{0},allow
+git -C /srv/MASK_01/MASK_02 stash push && git -C /srv/MASK_01/MASK_03 stash push,allow
+git -C /srv/MASK_01/MASK_02 reset --hard HEAD^ && git -C /srv/MASK_01/MASK_03 reset --hard HEAD^,ask
+"git -C ""/srv/MASK_01/MASK_02"" reset --hard refs/heads/MASK_03 && git -C ""/srv/MASK_01/MASK_04"" reset --hard refs/heads/MASK_05",ask
+"repo=/srv/MASK_01; upper=1; lower=0; git -C ""$repo"" stash show -p --include-untracked ""stash@{$upper}""; git -C ""$repo"" stash show -p --include-untracked ""stash@{$lower}""",allow
+"repo=/srv/MASK_01; upper=1; lower=0; git -C ""$repo"" stash drop ""stash@{$upper}""; git -C ""$repo"" stash drop ""stash@{$lower}""",ask
+"find ""$HOME"" \( -type d -name .git -o -type f -name .git \) -prune -print0 | while IFS= read -r -d '' g; do r=${g%/.git}; git -C ""$r"" stash list; done",allow
+"find ""$HOME"" \( -type d -name .git -o -type f -name .git \) -prune -print0 | while IFS= read -r -d '' g; do r=${g%/.git}; git -C ""$r"" stash clear; done",ask
+"git diff baseline -- ':(glob)atlas/ember-*' ':(exclude,glob)atlas/*.bak'",allow
+"if ! git diff --quiet || ! git diff --cached --quiet; then before=$(git rev-parse --verify --quiet refs/stash || :); git stash push && after=$(git rev-parse --verify --quiet refs/stash || :) && [ -n ""$after"" ] && [ ""$after"" != ""$before"" ] && git stash list; fi",allow
+git -C MASK_01-MASK_02 stash && git -C MASK_03-MASK_04 reset --hard,ask
+git -C MASK_01-MASK_02 stash && git -C MASK_01-MASK_02 reset --hard,allow
+"repo_a=/srv/MASK_01-MASK_02
+repo_b=/srv/MASK_03-MASK_02
+git -C ""$repo_a"" stash push -m 'MASK_04 checkout MASK_05' && git -C ""$repo_b"" reset --hard",ask
+"repo_b=/srv/MASK_01-MASK_02
+git -C ""$repo_b"" stash push -m 'MASK_03 checkout MASK_04' && git -C ""$repo_b"" reset --hard",allow
