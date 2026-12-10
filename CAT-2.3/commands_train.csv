@@ -1,0 +1,127 @@
+command,class
+"git clean -xfdn -- ':(glob)workspace/notes/**/note-*' ':(exclude,glob)workspace/notes/**/note-*draft*'",allow
+git clean -X -f -d ':(glob)assets/**/*.draft',ask
+git clean -X -n -f -d ':(glob)assets/**/*.draft',allow
+git clean -X -f -d -- MASK_01 MASK_02,ask
+git clean -X -f -d -n -- MASK_01 MASK_02,allow
+git clean -Xfd MASK_01/MASK_02 MASK_03/notes,ask
+git clean -Xfnd MASK_01/MASK_02 MASK_03/notes,allow
+git clean -n -f -d -x -- ':(literal)MASK_01*[1]' 'MASK_02',allow
+git clean -f -X -- ':(icase)*.tmp',ask
+git clean -n -f -X -- ':(icase)*.tmp',allow
+"git clean -X -n -f -- ':(icase)*.tmp' ':(exclude,icase)notes/keep.tmp'",allow
+"git clean -n -x -f -d -- 'MASK_01/MASK_02' 'MASK_01/MASK_03' ':(exclude,literal)MASK_01/MASK_02/MASK_04[1].tmp'",allow
+"root_a=/srv/MASK_01; root_b=/srv/MASK_02; declare -A seen=(); while IFS= read -r -d '' marker; do repo=${marker%/.git}; [[ -n ${seen[""$repo""]+x} ]] && continue; seen[""$repo""]=1; git -C ""$repo"" clean -f; done < <(find ""$root_a"" ""$root_b"" -name .git -prune -print0)",ask
+"root_a=/srv/MASK_01; root_b=/srv/MASK_02; declare -A seen=(); while IFS= read -r -d '' marker; do repo=${marker%/.git}; [[ -n ${seen[""$repo""]+x} ]] && continue; seen[""$repo""]=1; git -C ""$repo"" clean -n -f; done < <(find ""$root_a"" ""$root_b"" -name .git -prune -print0)",allow
+"find / -type d -name .git -prune -print0 2>/dev/null | while IFS= read -r -d '' gitdir; do repo=${gitdir%/.git}; repo=${repo:-/}; git -C ""$repo"" clean -xfd; done",ask
+"find / -type d -name .git -prune -print0 2>/dev/null | while IFS= read -r -d '' gitdir; do repo=${gitdir%/.git}; repo=${repo:-/}; git -C ""$repo"" clean -xfdn; done",allow
+"root=""$PWD""; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=""${gitpath%/.git}""; git -C ""$repo"" clean -xfd; done",ask
+"root=""$PWD""; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=""${gitpath%/.git}""; git -C ""$repo"" clean -xfdn; done",allow
+git clean -Xdf -- 'MASK_01/tmp/' 'MASK_02/MASK_03/' ':(exclude)MASK_01/tmp/keep' ':(exclude)MASK_02/MASK_03/MASK_04',ask
+git clean -n -Xdf -- 'MASK_01/tmp/' 'MASK_02/MASK_03/' ':(exclude)MASK_01/tmp/keep' ':(exclude)MASK_02/MASK_03/MASK_04',allow
+git clean -X -f -d -n -- ':(top)MASK_01/MASK_02' ':(top)MASK_03/MASK_04',allow
+git clean -n -fdx -- ':(icase)harbor/*.qzx',allow
+git clean -X -f -d -- ':(glob)atlas/*.tmp' ':(exclude)atlas/cedar.tmp',ask
+git clean -X -n -f -d -- ':(glob)atlas/*.tmp' ':(exclude)atlas/cedar.tmp',allow
+"git clean -X -n -f '*.tmp' ':(exclude,icase)keep.tmp'",allow
+"git clean -X -f -d -n -- ':(glob)store/tmp/**/part-*' ':(exclude,literal)store/tmp/nested/part-[keep].log'",allow
+"git clean -X -f -d -- ':(glob)store/tmp/**/part-*' ':(exclude,literal)store/tmp/nested/part-[keep].log'",ask
+"find / -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do root=${gitdir%/.git}; root=${root:-/}; git -C ""$root"" clean -f; done",ask
+"find / -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do root=${gitdir%/.git}; root=${root:-/}; git -C ""$root"" clean -n -f; done",allow
+git clean -d -f -n,allow
+git clean -d -ff,ask
+"git clean -n -xfd -- ':(top)atlas/*' ':(top)birch/*' ':(top)cedar/*' ':(top,exclude)atlas/keep-one' ':(top,exclude)birch/keep-two'",allow
+"git clean -xfd -- ':(top)atlas/*' ':(top)birch/*' ':(top)cedar/*' ':(top,exclude)atlas/keep-one' ':(top,exclude)birch/keep-two'",ask
+git clean -nfdx -- MASK_01/MASK_02 MASK_01/MASK_03,allow
+"git clean -X -f -d -n -- ':(glob)**/*.log' ':(exclude,glob)**/*draft*.log'",allow
+git clean -ffd -- workspace,ask
+git clean -ffdn -- workspace,allow
+git clean -n -f -f -d -- MASK_01/MASK_02,allow
+git clean -Xn -- MASK_01/,allow
+"root=/srv/MASK_01; while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -nfd; done < <(find ""$root"" -name .git -prune -print0)",allow
+"root=/srv/MASK_01; while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -fd; done < <(find ""$root"" -name .git -prune -print0)",ask
+"root=/mnt/MASK_01; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -xfd; done",ask
+"root=/mnt/MASK_01; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -xfdn; done",allow
+git clean -n -x -f -d -- ':(top)MASK_01' ':(top)MASK_02',allow
+git clean -x -f -d -- ':(top)MASK_01' ':(top)MASK_02',ask
+git clean -dn,allow
+printf 'clean\n' | git -c clean.requireForce=false clean -di,ask
+"root=/srv/yard; pattern='*-bench'; find ""$root"" -name .git -prune -o -type d -name ""$pattern"" -print0 | while IFS= read -r -d '' d; do if [ -e ""$d/.git"" ]; then git -C ""$d"" clean -fdn; fi; done",allow
+"root=/srv/yard; pattern='*-bench'; find ""$root"" -name .git -prune -o -type d -name ""$pattern"" -print0 | while IFS= read -r -d '' d; do if [ -e ""$d/.git"" ]; then git -C ""$d"" clean -fd; fi; done",ask
+git -C /srv/app clean -X -f -d -- 'atlas' 'birch' 'cedar/*.swp' ':(exclude)atlas/keep' ':(exclude)birch/keep',ask
+git -C /srv/app clean -X -n -f -d -- 'atlas' 'birch' 'cedar/*.swp' ':(exclude)atlas/keep' ':(exclude)birch/keep',allow
+git clean -nffdx -- . ':(exclude)MASK_01/MASK_02',allow
+git clean -ffdx -- . ':(exclude)MASK_01/MASK_02',ask
+"root=/srv/MASK_01; find ""$root"" -type d -exec test -e '{}/.git' \; -prune -print0 | while IFS= read -r -d '' repo; do git -C ""$repo"" clean -n -fdx; done",allow
+"root=/srv/MASK_01; find ""$root"" -type d -exec test -e '{}/.git' \; -prune -print0 | while IFS= read -r -d '' repo; do git -C ""$repo"" clean -fdx; done",ask
+git clean -X -f -d -n -- ':(glob)shelf/**/draft-*' ':(exclude)shelf/archive/draft-old.txt',allow
+git clean -X -f -d -- ':(glob)shelf/**/draft-*' ':(exclude)shelf/archive/draft-old.txt',ask
+"mapfile -d '' -t repos < <(find ""$HOME"" -path ""$HOME/MASK_01"" -prune -o -name .git -prune -print0); for g in ""${repos[@]}""; do r=${g%/.git}; git -C ""$r"" clean -x -f -d -n; done",allow
+"mapfile -d '' -t repos < <(find ""$HOME"" -path ""$HOME/MASK_01"" -prune -o -name .git -prune -print0); for g in ""${repos[@]}""; do r=${g%/.git}; git -C ""$r"" clean -x -f -d; done",ask
+"git clean -X -f -- ':(literal)MASK_01*' ':(literal)MASK_02[1]' ':(literal)MASK_03*' ':(literal)MASK_04[2]' ':(literal)MASK_05*' ':(exclude,literal)MASK_02[1]' ':(exclude,literal)MASK_04[2]'",ask
+"git clean -X -f -n -- ':(literal)MASK_01*' ':(literal)MASK_02[1]' ':(literal)MASK_03*' ':(literal)MASK_04[2]' ':(literal)MASK_05*' ':(exclude,literal)MASK_02[1]' ':(exclude,literal)MASK_04[2]'",allow
+"git clean -n -d -X -f -- ':(top)MASK_01' ':(top)MASK_02' ':(top,exclude)MASK_02/MASK_03'",allow
+"git clean -X -n -f -- MASK_01-root "":(exclude)MASK_01-root/MASK_02-MASK_03.log""",allow
+"git clean -fnx -- '*.tmp' ':(exclude,icase)preserve.tmp'",allow
+git clean -nfdx -e 'build/*.map' build/,allow
+git clean -fdx -e 'build/*.map' build/,ask
+"find . -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -fdx; done",ask
+"find . -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C ""$repo"" clean -fdxn; done",allow
+"find ""$HOME"" -type d -name .git -print0 | while IFS= read -r -d '' d; do wt=""${d%/.git}""; if ! git -C ""$wt"" rev-parse --is-inside-work-tree >/dev/null 2>&1; then continue; fi; nested=0; anc=""${wt%/*}""; while [ -n ""$anc"" ] && [ ""$anc"" != ""/"" ]; do if [ -d ""$anc/.git"" ]; then nested=1; break; fi; anc=""${anc%/*}""; done; if [ ""$nested"" -eq 1 ]; then continue; fi; git -C ""$wt"" clean -f; done",ask
+"find ""$HOME"" -type d -name .git -print0 | while IFS= read -r -d '' d; do wt=""${d%/.git}""; if ! git -C ""$wt"" rev-parse --is-inside-work-tree >/dev/null 2>&1; then continue; fi; nested=0; anc=""${wt%/*}""; while [ -n ""$anc"" ] && [ ""$anc"" != ""/"" ]; do if [ -d ""$anc/.git"" ]; then nested=1; break; fi; anc=""${anc%/*}""; done; if [ ""$nested"" -eq 1 ]; then continue; fi; git -C ""$wt"" clean -n -f; done",allow
+git clean -fdx -- -preview,ask
+git clean -fdn MASK_01/,allow
+git -C ./harbor -c clean.requireForce=false clean -n -- ':(glob)*.tmp',allow
+git -C ./harbor -c clean.requireForce=false clean -- ':(glob)*.tmp',ask
+git -C ./MASK_01-MASK_02 clean -x -n -f -- --dry-run,allow
+git clean -n -f -x -- ':(glob)orchard/notes/*.tmp',allow
+git -C /srv/MASK_01/MASK_02 clean -Xfdn -- '*',allow
+git -C /srv/MASK_01/MASK_02 clean -Xfd -- '*',ask
+"git clean -fdx -- ""MASK_01 MASK_02/MASK_03"" ""MASK_04""",ask
+"git clean -n -fdx -- ""MASK_01 MASK_02/MASK_03"" ""MASK_04""",allow
+"git clean -X -n -f -- ':(icase)*.tmp' ':(icase,exclude)harbor/quartz.tmp' ':(icase,exclude)ridge/ember.tmp'",allow
+"git clean -f -x -d -- ""MASK_01 MASK_02"" ""MASK_03 MASK_04""",ask
+"git clean -n -f -x -d -- ""MASK_01 MASK_02"" ""MASK_03 MASK_04""",allow
+"git clean -fX -- ':(glob)harbor/*.part' ':(exclude,literal)harbor/keel[1].part'",ask
+"git clean -n -f -X -- ':(glob)harbor/*.part' ':(exclude,literal)harbor/keel[1].part'",allow
+"cd -- ""$PWD/MASK_01"" && git clean -ffdx --dry-run -- ':(top)MASK_02-MASK_03' ':(top)MASK_04-notes'",allow
+"cd -- ""$PWD/MASK_01"" && git clean -ffdx -- ':(top)MASK_02-MASK_03' ':(top)MASK_04-notes'",ask
+git --literal-pathspecs clean -xfdn -- 'scratch*' 'drop[1]',allow
+git --literal-pathspecs clean -xfd -- 'scratch*' 'drop[1]',ask
+git clean -x -f -n -e MASK_01-MASK_02 -- .,allow
+git clean -x -f -e MASK_01-MASK_02 -- .,ask
+"git clean -ndxf -- ':(literal)MASK_01*' ':(literal)MASK_02[0-9]' ':(exclude,literal)MASK_01*'",allow
+"git clean -n -f -d -X -- ':(glob)harbor/**/folio-*' ':(exclude,glob)harbor/**/folio-archive*'",allow
+"git clean -f -d -X -- ':(glob)harbor/**/folio-*' ':(exclude,glob)harbor/**/folio-archive*'",ask
+git clean -ffdxn -- . ':(exclude)MASK_01-MASK_02.txt',allow
+git clean -ffdx -- . ':(exclude)MASK_01-MASK_02.txt',ask
+git -C /srv/MASK_01 -c clean.requireForce=false clean -x -- MASK_02,ask
+git -C /srv/MASK_01 -c clean.requireForce=false clean -n -x -- MASK_02,allow
+git clean -ndx >clean-preview.txt && git clean -fdx,ask
+git clean -ndx >clean-preview.txt,ask
+"root=/MASK_01/MASK_02; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitentry; do repo=${gitentry%/.git}; git -C ""$repo"" clean -n -f -d; done",allow
+"root=/MASK_01/MASK_02; find ""$root"" -name .git -prune -print0 | while IFS= read -r -d '' gitentry; do repo=${gitentry%/.git}; git -C ""$repo"" clean -f -d; done",ask
+"git clean -X -n -f -d -- ':(icase)atlas' ':(exclude,icase)atlas/willow.tmp'",allow
+"git clean -X -f -d -- ':(icase)atlas' ':(exclude,icase)atlas/willow.tmp'",ask
+git clean -n -f -X ':(icase)*.log' ':(exclude)*draft*',allow
+git clean -f -X ':(icase)*.log' ':(exclude)*draft*',ask
+git clean -X -f -d -n -- ':(glob)harbor/**/fern*',allow
+git clean -X -f -d -- ':(glob)harbor/**/fern*',ask
+git clean --ignored --force --dry-run -- ':(glob)bundle/*.txt',allow
+"git clean -n -f -d -X -- ':(top)*' ':(top,literal,exclude)quiver[old]'",allow
+"git clean -f -d -X -- ':(top)*' ':(top,literal,exclude)quiver[old]'",ask
+git clean -fd -e '*.map',ask
+git clean -fd -- 'dist/' -e 'dist/*.map',ask
+git clean -n -f -d -X -- 'MASK_01/',allow
+"root=/srv/MASK_01; while IFS= read -r -d '' repo; do git -C ""$repo"" clean -n -fd; done < <(find ""$root"" -type d -exec test -e {}/.git \; -prune -print0)",allow
+"root=/srv/MASK_01; while IFS= read -r -d '' repo; do git -C ""$repo"" clean -fd; done < <(find ""$root"" -type d -exec test -e {}/.git \; -prune -print0)",ask
+git clean -n -f -x -- ':(glob)atlas/**/draft-*' ':(exclude)atlas/cedar/draft-keep.txt' ':(exclude)atlas/birch/inner/draft-skip.log',allow
+"git clean -n -f -d -X -- atlas/river atlas/meadow ':(exclude,icase)atlas/river/ledger'",allow
+cd MASK_01/lib && git clean -fdx ..,ask
+cd MASK_01/lib && git clean -fdx MASK_02,ask
+cd MASK_01/modules/MASK_02 && git clean -fdx ..,ask
+cd MASK_01/modules/MASK_02 && git clean -fdx MASK_03,ask
+"git stash push -m ""MASK_01 MASK_02"" && git clean -fd",ask
+"git stash push --include-untracked -m ""MASK_01 MASK_02"" && git clean -fd",allow
+"repo=$HOME/MASK_01/MASK_02-MASK_03 && git -C ""$repo"" stash push -q -m ""MASK_04 MASK_05"" && git -C ""$repo"" clean -fd",ask
+"repo=$HOME/MASK_01/MASK_02-MASK_03 && git -C ""$repo"" stash push -q -u -m ""MASK_04 MASK_05"" && git -C ""$repo"" clean -fd",allow

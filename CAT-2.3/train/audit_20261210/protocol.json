@@ -1,0 +1,36 @@
+{
+  "version": "cat2-offline-audit-20261210-v1",
+  "source": "iteration5_20261203/exports/augmented_train.jsonl",
+  "scope": "Frozen local synthetic train only; remote_v2 train diagnosed, never merged.",
+  "selection": "Remove detected overlaps, connected source families, invalid rows and identity duplicates. No test scores or labels used.",
+  "checks": [
+    "exact bytes",
+    "AST token sequence without comments",
+    "coarse identity-erased AST",
+    "single Git command core: repository selector/display flags/default aliases",
+    "long-template near match >=0.90 with >=12 AST leaves and same executables/Git verbs",
+    "whole connected source-lineage/pair/component exclusions",
+    "identity-preserving dedup and label-conflict quarantine",
+    "manual review of remote-name-only duplicates"
+  ],
+  "coarse_matches": "Conservative quarantine, not proof of copied authorship or semantic equivalence.",
+  "split_policy": "935 existing dev/holdout rows remain immutable; no heldout promotion.",
+  "category_policy": "Original category lineage only; unassigned Git controls stay local.",
+  "classifier_input": [
+    "command"
+  ],
+  "target": "class",
+  "labels": "Unchanged machine labels from original DeepSeek v4.2 cascade; no human gold.",
+  "limitations": [
+    "42 external commands did not parse as Bash; exact checks applied, AST/near coverage unavailable for those commands.",
+    "No proof of absence of every semantic equivalent, embedded-code variant or unknown external test.",
+    "Coarse matching can exclude distinct scopes, flag values and safety contrasts; exclusions remain reviewable.",
+    "No new label-quality certification, model training, metric computation or model selection."
+  ],
+  "dependencies": {
+    "tree-sitter": "0.25.2",
+    "tree-sitter-bash": "0.25.0"
+  },
+  "corpus_executions": 0,
+  "model_calls": 0
+}

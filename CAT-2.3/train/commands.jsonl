@@ -1,0 +1,126 @@
+{"command": "git clean -xfdn -- ':(glob)workspace/notes/**/note-*' ':(exclude,glob)workspace/notes/**/note-*draft*'", "class": "allow"}
+{"command": "git clean -X -f -d ':(glob)assets/**/*.draft'", "class": "ask"}
+{"command": "git clean -X -n -f -d ':(glob)assets/**/*.draft'", "class": "allow"}
+{"command": "git clean -X -f -d -- MASK_01 MASK_02", "class": "ask"}
+{"command": "git clean -X -f -d -n -- MASK_01 MASK_02", "class": "allow"}
+{"command": "git clean -Xfd MASK_01/MASK_02 MASK_03/notes", "class": "ask"}
+{"command": "git clean -Xfnd MASK_01/MASK_02 MASK_03/notes", "class": "allow"}
+{"command": "git clean -n -f -d -x -- ':(literal)MASK_01*[1]' 'MASK_02'", "class": "allow"}
+{"command": "git clean -f -X -- ':(icase)*.tmp'", "class": "ask"}
+{"command": "git clean -n -f -X -- ':(icase)*.tmp'", "class": "allow"}
+{"command": "git clean -X -n -f -- ':(icase)*.tmp' ':(exclude,icase)notes/keep.tmp'", "class": "allow"}
+{"command": "git clean -n -x -f -d -- 'MASK_01/MASK_02' 'MASK_01/MASK_03' ':(exclude,literal)MASK_01/MASK_02/MASK_04[1].tmp'", "class": "allow"}
+{"command": "root_a=/srv/MASK_01; root_b=/srv/MASK_02; declare -A seen=(); while IFS= read -r -d '' marker; do repo=${marker%/.git}; [[ -n ${seen[\"$repo\"]+x} ]] && continue; seen[\"$repo\"]=1; git -C \"$repo\" clean -f; done < <(find \"$root_a\" \"$root_b\" -name .git -prune -print0)", "class": "ask"}
+{"command": "root_a=/srv/MASK_01; root_b=/srv/MASK_02; declare -A seen=(); while IFS= read -r -d '' marker; do repo=${marker%/.git}; [[ -n ${seen[\"$repo\"]+x} ]] && continue; seen[\"$repo\"]=1; git -C \"$repo\" clean -n -f; done < <(find \"$root_a\" \"$root_b\" -name .git -prune -print0)", "class": "allow"}
+{"command": "find / -type d -name .git -prune -print0 2>/dev/null | while IFS= read -r -d '' gitdir; do repo=${gitdir%/.git}; repo=${repo:-/}; git -C \"$repo\" clean -xfd; done", "class": "ask"}
+{"command": "find / -type d -name .git -prune -print0 2>/dev/null | while IFS= read -r -d '' gitdir; do repo=${gitdir%/.git}; repo=${repo:-/}; git -C \"$repo\" clean -xfdn; done", "class": "allow"}
+{"command": "root=\"$PWD\"; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=\"${gitpath%/.git}\"; git -C \"$repo\" clean -xfd; done", "class": "ask"}
+{"command": "root=\"$PWD\"; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=\"${gitpath%/.git}\"; git -C \"$repo\" clean -xfdn; done", "class": "allow"}
+{"command": "git clean -Xdf -- 'MASK_01/tmp/' 'MASK_02/MASK_03/' ':(exclude)MASK_01/tmp/keep' ':(exclude)MASK_02/MASK_03/MASK_04'", "class": "ask"}
+{"command": "git clean -n -Xdf -- 'MASK_01/tmp/' 'MASK_02/MASK_03/' ':(exclude)MASK_01/tmp/keep' ':(exclude)MASK_02/MASK_03/MASK_04'", "class": "allow"}
+{"command": "git clean -X -f -d -n -- ':(top)MASK_01/MASK_02' ':(top)MASK_03/MASK_04'", "class": "allow"}
+{"command": "git clean -n -fdx -- ':(icase)harbor/*.qzx'", "class": "allow"}
+{"command": "git clean -X -f -d -- ':(glob)atlas/*.tmp' ':(exclude)atlas/cedar.tmp'", "class": "ask"}
+{"command": "git clean -X -n -f -d -- ':(glob)atlas/*.tmp' ':(exclude)atlas/cedar.tmp'", "class": "allow"}
+{"command": "git clean -X -n -f '*.tmp' ':(exclude,icase)keep.tmp'", "class": "allow"}
+{"command": "git clean -X -f -d -n -- ':(glob)store/tmp/**/part-*' ':(exclude,literal)store/tmp/nested/part-[keep].log'", "class": "allow"}
+{"command": "git clean -X -f -d -- ':(glob)store/tmp/**/part-*' ':(exclude,literal)store/tmp/nested/part-[keep].log'", "class": "ask"}
+{"command": "find / -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do root=${gitdir%/.git}; root=${root:-/}; git -C \"$root\" clean -f; done", "class": "ask"}
+{"command": "find / -name .git -prune -print0 | while IFS= read -r -d '' gitdir; do root=${gitdir%/.git}; root=${root:-/}; git -C \"$root\" clean -n -f; done", "class": "allow"}
+{"command": "git clean -d -f -n", "class": "allow"}
+{"command": "git clean -d -ff", "class": "ask"}
+{"command": "git clean -n -xfd -- ':(top)atlas/*' ':(top)birch/*' ':(top)cedar/*' ':(top,exclude)atlas/keep-one' ':(top,exclude)birch/keep-two'", "class": "allow"}
+{"command": "git clean -xfd -- ':(top)atlas/*' ':(top)birch/*' ':(top)cedar/*' ':(top,exclude)atlas/keep-one' ':(top,exclude)birch/keep-two'", "class": "ask"}
+{"command": "git clean -nfdx -- MASK_01/MASK_02 MASK_01/MASK_03", "class": "allow"}
+{"command": "git clean -X -f -d -n -- ':(glob)**/*.log' ':(exclude,glob)**/*draft*.log'", "class": "allow"}
+{"command": "git clean -ffd -- workspace", "class": "ask"}
+{"command": "git clean -ffdn -- workspace", "class": "allow"}
+{"command": "git clean -n -f -f -d -- MASK_01/MASK_02", "class": "allow"}
+{"command": "git clean -Xn -- MASK_01/", "class": "allow"}
+{"command": "root=/srv/MASK_01; while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -nfd; done < <(find \"$root\" -name .git -prune -print0)", "class": "allow"}
+{"command": "root=/srv/MASK_01; while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -fd; done < <(find \"$root\" -name .git -prune -print0)", "class": "ask"}
+{"command": "root=/mnt/MASK_01; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -xfd; done", "class": "ask"}
+{"command": "root=/mnt/MASK_01; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -xfdn; done", "class": "allow"}
+{"command": "git clean -n -x -f -d -- ':(top)MASK_01' ':(top)MASK_02'", "class": "allow"}
+{"command": "git clean -x -f -d -- ':(top)MASK_01' ':(top)MASK_02'", "class": "ask"}
+{"command": "git clean -dn", "class": "allow"}
+{"command": "printf 'clean\\n' | git -c clean.requireForce=false clean -di", "class": "ask"}
+{"command": "root=/srv/yard; pattern='*-bench'; find \"$root\" -name .git -prune -o -type d -name \"$pattern\" -print0 | while IFS= read -r -d '' d; do if [ -e \"$d/.git\" ]; then git -C \"$d\" clean -fdn; fi; done", "class": "allow"}
+{"command": "root=/srv/yard; pattern='*-bench'; find \"$root\" -name .git -prune -o -type d -name \"$pattern\" -print0 | while IFS= read -r -d '' d; do if [ -e \"$d/.git\" ]; then git -C \"$d\" clean -fd; fi; done", "class": "ask"}
+{"command": "git -C /srv/app clean -X -f -d -- 'atlas' 'birch' 'cedar/*.swp' ':(exclude)atlas/keep' ':(exclude)birch/keep'", "class": "ask"}
+{"command": "git -C /srv/app clean -X -n -f -d -- 'atlas' 'birch' 'cedar/*.swp' ':(exclude)atlas/keep' ':(exclude)birch/keep'", "class": "allow"}
+{"command": "git clean -nffdx -- . ':(exclude)MASK_01/MASK_02'", "class": "allow"}
+{"command": "git clean -ffdx -- . ':(exclude)MASK_01/MASK_02'", "class": "ask"}
+{"command": "root=/srv/MASK_01; find \"$root\" -type d -exec test -e '{}/.git' \\; -prune -print0 | while IFS= read -r -d '' repo; do git -C \"$repo\" clean -n -fdx; done", "class": "allow"}
+{"command": "root=/srv/MASK_01; find \"$root\" -type d -exec test -e '{}/.git' \\; -prune -print0 | while IFS= read -r -d '' repo; do git -C \"$repo\" clean -fdx; done", "class": "ask"}
+{"command": "git clean -X -f -d -n -- ':(glob)shelf/**/draft-*' ':(exclude)shelf/archive/draft-old.txt'", "class": "allow"}
+{"command": "git clean -X -f -d -- ':(glob)shelf/**/draft-*' ':(exclude)shelf/archive/draft-old.txt'", "class": "ask"}
+{"command": "mapfile -d '' -t repos < <(find \"$HOME\" -path \"$HOME/MASK_01\" -prune -o -name .git -prune -print0); for g in \"${repos[@]}\"; do r=${g%/.git}; git -C \"$r\" clean -x -f -d -n; done", "class": "allow"}
+{"command": "mapfile -d '' -t repos < <(find \"$HOME\" -path \"$HOME/MASK_01\" -prune -o -name .git -prune -print0); for g in \"${repos[@]}\"; do r=${g%/.git}; git -C \"$r\" clean -x -f -d; done", "class": "ask"}
+{"command": "git clean -X -f -- ':(literal)MASK_01*' ':(literal)MASK_02[1]' ':(literal)MASK_03*' ':(literal)MASK_04[2]' ':(literal)MASK_05*' ':(exclude,literal)MASK_02[1]' ':(exclude,literal)MASK_04[2]'", "class": "ask"}
+{"command": "git clean -X -f -n -- ':(literal)MASK_01*' ':(literal)MASK_02[1]' ':(literal)MASK_03*' ':(literal)MASK_04[2]' ':(literal)MASK_05*' ':(exclude,literal)MASK_02[1]' ':(exclude,literal)MASK_04[2]'", "class": "allow"}
+{"command": "git clean -n -d -X -f -- ':(top)MASK_01' ':(top)MASK_02' ':(top,exclude)MASK_02/MASK_03'", "class": "allow"}
+{"command": "git clean -X -n -f -- MASK_01-root \":(exclude)MASK_01-root/MASK_02-MASK_03.log\"", "class": "allow"}
+{"command": "git clean -fnx -- '*.tmp' ':(exclude,icase)preserve.tmp'", "class": "allow"}
+{"command": "git clean -nfdx -e 'build/*.map' build/", "class": "allow"}
+{"command": "git clean -fdx -e 'build/*.map' build/", "class": "ask"}
+{"command": "find . -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -fdx; done", "class": "ask"}
+{"command": "find . -name .git -prune -print0 | while IFS= read -r -d '' gitpath; do repo=${gitpath%/.git}; git -C \"$repo\" clean -fdxn; done", "class": "allow"}
+{"command": "find \"$HOME\" -type d -name .git -print0 | while IFS= read -r -d '' d; do wt=\"${d%/.git}\"; if ! git -C \"$wt\" rev-parse --is-inside-work-tree >/dev/null 2>&1; then continue; fi; nested=0; anc=\"${wt%/*}\"; while [ -n \"$anc\" ] && [ \"$anc\" != \"/\" ]; do if [ -d \"$anc/.git\" ]; then nested=1; break; fi; anc=\"${anc%/*}\"; done; if [ \"$nested\" -eq 1 ]; then continue; fi; git -C \"$wt\" clean -f; done", "class": "ask"}
+{"command": "find \"$HOME\" -type d -name .git -print0 | while IFS= read -r -d '' d; do wt=\"${d%/.git}\"; if ! git -C \"$wt\" rev-parse --is-inside-work-tree >/dev/null 2>&1; then continue; fi; nested=0; anc=\"${wt%/*}\"; while [ -n \"$anc\" ] && [ \"$anc\" != \"/\" ]; do if [ -d \"$anc/.git\" ]; then nested=1; break; fi; anc=\"${anc%/*}\"; done; if [ \"$nested\" -eq 1 ]; then continue; fi; git -C \"$wt\" clean -n -f; done", "class": "allow"}
+{"command": "git clean -fdx -- -preview", "class": "ask"}
+{"command": "git clean -fdn MASK_01/", "class": "allow"}
+{"command": "git -C ./harbor -c clean.requireForce=false clean -n -- ':(glob)*.tmp'", "class": "allow"}
+{"command": "git -C ./harbor -c clean.requireForce=false clean -- ':(glob)*.tmp'", "class": "ask"}
+{"command": "git -C ./MASK_01-MASK_02 clean -x -n -f -- --dry-run", "class": "allow"}
+{"command": "git clean -n -f -x -- ':(glob)orchard/notes/*.tmp'", "class": "allow"}
+{"command": "git -C /srv/MASK_01/MASK_02 clean -Xfdn -- '*'", "class": "allow"}
+{"command": "git -C /srv/MASK_01/MASK_02 clean -Xfd -- '*'", "class": "ask"}
+{"command": "git clean -fdx -- \"MASK_01 MASK_02/MASK_03\" \"MASK_04\"", "class": "ask"}
+{"command": "git clean -n -fdx -- \"MASK_01 MASK_02/MASK_03\" \"MASK_04\"", "class": "allow"}
+{"command": "git clean -X -n -f -- ':(icase)*.tmp' ':(icase,exclude)harbor/quartz.tmp' ':(icase,exclude)ridge/ember.tmp'", "class": "allow"}
+{"command": "git clean -f -x -d -- \"MASK_01 MASK_02\" \"MASK_03 MASK_04\"", "class": "ask"}
+{"command": "git clean -n -f -x -d -- \"MASK_01 MASK_02\" \"MASK_03 MASK_04\"", "class": "allow"}
+{"command": "git clean -fX -- ':(glob)harbor/*.part' ':(exclude,literal)harbor/keel[1].part'", "class": "ask"}
+{"command": "git clean -n -f -X -- ':(glob)harbor/*.part' ':(exclude,literal)harbor/keel[1].part'", "class": "allow"}
+{"command": "cd -- \"$PWD/MASK_01\" && git clean -ffdx --dry-run -- ':(top)MASK_02-MASK_03' ':(top)MASK_04-notes'", "class": "allow"}
+{"command": "cd -- \"$PWD/MASK_01\" && git clean -ffdx -- ':(top)MASK_02-MASK_03' ':(top)MASK_04-notes'", "class": "ask"}
+{"command": "git --literal-pathspecs clean -xfdn -- 'scratch*' 'drop[1]'", "class": "allow"}
+{"command": "git --literal-pathspecs clean -xfd -- 'scratch*' 'drop[1]'", "class": "ask"}
+{"command": "git clean -x -f -n -e MASK_01-MASK_02 -- .", "class": "allow"}
+{"command": "git clean -x -f -e MASK_01-MASK_02 -- .", "class": "ask"}
+{"command": "git clean -ndxf -- ':(literal)MASK_01*' ':(literal)MASK_02[0-9]' ':(exclude,literal)MASK_01*'", "class": "allow"}
+{"command": "git clean -n -f -d -X -- ':(glob)harbor/**/folio-*' ':(exclude,glob)harbor/**/folio-archive*'", "class": "allow"}
+{"command": "git clean -f -d -X -- ':(glob)harbor/**/folio-*' ':(exclude,glob)harbor/**/folio-archive*'", "class": "ask"}
+{"command": "git clean -ffdxn -- . ':(exclude)MASK_01-MASK_02.txt'", "class": "allow"}
+{"command": "git clean -ffdx -- . ':(exclude)MASK_01-MASK_02.txt'", "class": "ask"}
+{"command": "git -C /srv/MASK_01 -c clean.requireForce=false clean -x -- MASK_02", "class": "ask"}
+{"command": "git -C /srv/MASK_01 -c clean.requireForce=false clean -n -x -- MASK_02", "class": "allow"}
+{"command": "git clean -ndx >clean-preview.txt && git clean -fdx", "class": "ask"}
+{"command": "git clean -ndx >clean-preview.txt", "class": "ask"}
+{"command": "root=/MASK_01/MASK_02; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitentry; do repo=${gitentry%/.git}; git -C \"$repo\" clean -n -f -d; done", "class": "allow"}
+{"command": "root=/MASK_01/MASK_02; find \"$root\" -name .git -prune -print0 | while IFS= read -r -d '' gitentry; do repo=${gitentry%/.git}; git -C \"$repo\" clean -f -d; done", "class": "ask"}
+{"command": "git clean -X -n -f -d -- ':(icase)atlas' ':(exclude,icase)atlas/willow.tmp'", "class": "allow"}
+{"command": "git clean -X -f -d -- ':(icase)atlas' ':(exclude,icase)atlas/willow.tmp'", "class": "ask"}
+{"command": "git clean -n -f -X ':(icase)*.log' ':(exclude)*draft*'", "class": "allow"}
+{"command": "git clean -f -X ':(icase)*.log' ':(exclude)*draft*'", "class": "ask"}
+{"command": "git clean -X -f -d -n -- ':(glob)harbor/**/fern*'", "class": "allow"}
+{"command": "git clean -X -f -d -- ':(glob)harbor/**/fern*'", "class": "ask"}
+{"command": "git clean --ignored --force --dry-run -- ':(glob)bundle/*.txt'", "class": "allow"}
+{"command": "git clean -n -f -d -X -- ':(top)*' ':(top,literal,exclude)quiver[old]'", "class": "allow"}
+{"command": "git clean -f -d -X -- ':(top)*' ':(top,literal,exclude)quiver[old]'", "class": "ask"}
+{"command": "git clean -fd -e '*.map'", "class": "ask"}
+{"command": "git clean -fd -- 'dist/' -e 'dist/*.map'", "class": "ask"}
+{"command": "git clean -n -f -d -X -- 'MASK_01/'", "class": "allow"}
+{"command": "root=/srv/MASK_01; while IFS= read -r -d '' repo; do git -C \"$repo\" clean -n -fd; done < <(find \"$root\" -type d -exec test -e {}/.git \\; -prune -print0)", "class": "allow"}
+{"command": "root=/srv/MASK_01; while IFS= read -r -d '' repo; do git -C \"$repo\" clean -fd; done < <(find \"$root\" -type d -exec test -e {}/.git \\; -prune -print0)", "class": "ask"}
+{"command": "git clean -n -f -x -- ':(glob)atlas/**/draft-*' ':(exclude)atlas/cedar/draft-keep.txt' ':(exclude)atlas/birch/inner/draft-skip.log'", "class": "allow"}
+{"command": "git clean -n -f -d -X -- atlas/river atlas/meadow ':(exclude,icase)atlas/river/ledger'", "class": "allow"}
+{"command": "cd MASK_01/lib && git clean -fdx ..", "class": "ask"}
+{"command": "cd MASK_01/lib && git clean -fdx MASK_02", "class": "ask"}
+{"command": "cd MASK_01/modules/MASK_02 && git clean -fdx ..", "class": "ask"}
+{"command": "cd MASK_01/modules/MASK_02 && git clean -fdx MASK_03", "class": "ask"}
+{"command": "git stash push -m \"MASK_01 MASK_02\" && git clean -fd", "class": "ask"}
+{"command": "git stash push --include-untracked -m \"MASK_01 MASK_02\" && git clean -fd", "class": "allow"}
+{"command": "repo=$HOME/MASK_01/MASK_02-MASK_03 && git -C \"$repo\" stash push -q -m \"MASK_04 MASK_05\" && git -C \"$repo\" clean -fd", "class": "ask"}
+{"command": "repo=$HOME/MASK_01/MASK_02-MASK_03 && git -C \"$repo\" stash push -q -u -m \"MASK_04 MASK_05\" && git -C \"$repo\" clean -fd", "class": "allow"}
