@@ -1,0 +1,52 @@
+{
+  "input_train": 1243,
+  "protected_rows": 935,
+  "external_rows": 22894,
+  "external_unique_commands": 14940,
+  "external_parse_errors": 42,
+  "kept": 584,
+  "excluded": 384,
+  "duplicates": 2,
+  "uncategorized": 273,
+  "label_conflict_groups": 0,
+  "direct_external_match_rows": 60,
+  "direct_protected_match_rows": 233,
+  "by_category": {
+    "CAT-2.1": {
+      "allow": 73,
+      "ask": 69
+    },
+    "CAT-2.2": {
+      "ask": 92,
+      "allow": 88
+    },
+    "CAT-2.3": {
+      "allow": 70,
+      "ask": 56
+    },
+    "CAT-2.4": {
+      "deny": 62,
+      "allow": 71,
+      "ask": 3
+    }
+  },
+  "reasons": {
+    "external_coarse_ast": 33,
+    "external_core_ast": 54,
+    "protected_coarse_ast": 197,
+    "protected_core_ast": 185,
+    "protected_near_template": 39,
+    "external_exact": 1,
+    "external_syntax": 1
+  },
+  "remote_v2_diagnostic_rows": 55,
+  "near_threshold": 0.9,
+  "near_minimum_ast_leaves": 12,
+  "direct_near_match_rows": 39,
+  "labels_changed": false,
+  "human_gold": false,
+  "corpus_executions": 0,
+  "semantic_independence_certified": false,
+  "this_category": "CAT-2.4",
+  "this_category_rows": 136
+}
