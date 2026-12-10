@@ -1,0 +1,725 @@
+{
+  "local": [
+    {
+      "source": "iteration5_20261203/data/base_train.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/base_train.jsonl",
+      "sha256": "02ef0bd3a044613117d2b28ce57460699f92342f8ff227b57f6e73f9449b3353"
+    },
+    {
+      "source": "iteration5_20261203/data/base_development.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/base_development.jsonl",
+      "sha256": "0f89b3da93d7634c96ebb620fa95d90d5ced0368881c94dd8607f631d0647a72"
+    },
+    {
+      "source": "iteration5_20261203/data/base_holdout.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/base_holdout.jsonl",
+      "sha256": "36eadcbf5ad3777ff29105e224c5686c409b855861265440641494dbaf44dd2a"
+    },
+    {
+      "source": "iteration5_20261203/data/new_train.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/new_train.jsonl",
+      "sha256": "c0a3f428cdb729ff9ee5fd0c19eadb63f59539459295ff7501e73504fee4c968"
+    },
+    {
+      "source": "iteration5_20261203/data/new_development.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/new_development.jsonl",
+      "sha256": "91da52557d41e5e0648e302480c23def950fc32388574b37e8551fe642b47503"
+    },
+    {
+      "source": "iteration5_20261203/data/new_holdout.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/data/new_holdout.jsonl",
+      "sha256": "b8cea1106a03eb86746c6ccba23487f97cdddd5f81767797aecb9f148ca28db9"
+    },
+    {
+      "source": "iteration5_20261203/exports/augmented_train.jsonl",
+      "snapshot": "snapshots/local/iteration5_20261203/exports/augmented_train.jsonl",
+      "sha256": "8ab41b675675e396e96ac63321353dbfc9b5c0ed0c66ff175b9aa0badc8a014d"
+    },
+    {
+      "source": "classifier_eval_20261201/data/test_records.jsonl",
+      "snapshot": "snapshots/local/classifier_eval_20261201/data/test_records.jsonl",
+      "sha256": "1427eee949a8e2d9bf9ca06125ba9db8102c9e8476a50068edd064a79ffa2401"
+    },
+    {
+      "source": "iteration4_20261202/evaluation_only/source_boundary_probes.jsonl",
+      "snapshot": "snapshots/local/iteration4_20261202/evaluation_only/source_boundary_probes.jsonl",
+      "sha256": "9a942ed625a9a08617944111cf22c5075c6b9ed2542d0e73f01f055fb4c947e2"
+    },
+    {
+      "source": "iteration5_20261203/source/masker.py",
+      "snapshot": "snapshots/local/iteration5_20261203/source/masker.py",
+      "sha256": "306cb6f7165cb92425b5d1d284a0d4449073d43609b1be1de407a032671a9f0b"
+    },
+    {
+      "source": "iteration5_20261203/source/guardrails_base.py",
+      "snapshot": "snapshots/local/iteration5_20261203/source/guardrails_base.py",
+      "sha256": "77eee4dfffc432cfa4d3a9f74ad1f6348aea495b83c2702974acbabc65118693"
+    },
+    {
+      "source": "iteration5_20261203/source/families.py",
+      "snapshot": "snapshots/local/iteration5_20261203/source/families.py",
+      "sha256": "5f7baa975009df50fd5172f53e4f1fd37cb2312dc897aab6ff04292704b85ea8"
+    },
+    {
+      "source": "iteration5_20261203/source/alias_firewall.py",
+      "snapshot": "snapshots/local/iteration5_20261203/source/alias_firewall.py",
+      "sha256": "39f6ec0103d45a4b998ce6cdb0559979966f7d2526f466355ab3a3590aa286dd"
+    }
+  ],
+  "remote": [
+    {
+      "ref": "origin/cat-8",
+      "commit": "7ab6e1425232bb5989992fa04e30136962b5b7db",
+      "path": "CAT-8/commands_test.csv",
+      "snapshot": "snapshots/origin__cat-8/CAT-8/commands_test.csv",
+      "sha256": "7ac4ee58efca72d663416df46ce6a8c6f6a625e6d0a889a0c286c01459e1a3e0",
+      "kind": "test",
+      "rows": 750
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.1",
+      "commit": "041715941872c99e1956bc13d871b91c180ab971",
+      "path": "CAT-1.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.1/CAT-1.1/commands.csv",
+      "sha256": "8d4f98bc12d7d9247e6d58d2c8e8819b6378690a8d2277a929c288d8ecfa079e",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.1_v2",
+      "commit": "4e8547870a8233a7e74100db77f3e900a4326398",
+      "path": "CAT-1.1/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.1_v2/CAT-1.1/commands_test.csv",
+      "sha256": "422fa54343018e1bd01a5feeb14148f2a2420eedf6f4e1d13eef5f8bb0f0de0e",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.2",
+      "commit": "3304ef12dedcc363362e16383b272dbf3ed2cd3f",
+      "path": "CAT-1.2/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.2/CAT-1.2/commands.csv",
+      "sha256": "3ef5ef415f0c4f785c64f4ccbd798f156a4ea0b1d6672f8ad561856743e7635e",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.2_v2",
+      "commit": "736f2df13822d88ec747981c32720d2b0cf6041b",
+      "path": "CAT-1.2/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.2_v2/CAT-1.2/commands_test.csv",
+      "sha256": "f60d6619bfff533d7881d1852879bcbac76b4e98707b03ad5b40417b0b5b0f1b",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.3",
+      "commit": "c6534c5f95a926ae08bed19b3a9f1176556924c5",
+      "path": "CAT-1.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.3/CAT-1.3/commands.csv",
+      "sha256": "53386aac1ff37f1a4c0126226c9ac54ae6c2d163df4b46711a72205f90cb94c0",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.3_v2",
+      "commit": "0174500209694b21ddbf35b9dbc1d21200df2753",
+      "path": "CAT-1.3/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.3_v2/CAT-1.3/commands_test.csv",
+      "sha256": "552c589a2774ac2bbda87fa3683ae5bcc5232c78691e36639d36cab7c1809dbb",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.4",
+      "commit": "ad3e080c9307048a3e7bddbc73cf77ac73a61391",
+      "path": "CAT-1.4/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.4/CAT-1.4/commands.csv",
+      "sha256": "d03f149a52eaa8868b2668f65800e85513763a66beb68ee508b26b215aae7553",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-1.4_v2",
+      "commit": "6974ed6b735e8ceae5380a95d29e2a49cdafa668",
+      "path": "CAT-1.4/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-1.4_v2/CAT-1.4/commands_test.csv",
+      "sha256": "8ca491a666c172744d40820d8337509ac5a5004506d7808e50d121ee0a82dd47",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1",
+      "commit": "bbe6d8bc12402f9f4943ed66538007df7621d2c3",
+      "path": "CAT-2.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1/CAT-2.1/commands.csv",
+      "sha256": "ce040e0f2fd7cd7f7e5f50729aa84d420a59b89d8c58fce99a5f71dbc24d10b2",
+      "kind": "test",
+      "rows": 31
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/POLICY.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/POLICY.md",
+      "sha256": "05f2aaf44cfc42d44c634038a05e8a6d1e7191b9537696a43917abc0367ee6d1",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/README.md",
+      "sha256": "06d2d674c1c8a8d350f417315708857011006bbd70bb7236597f4212f0a7ed92",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/commands_test.csv",
+      "sha256": "da2fc2f6364d05fe78dd3e3ee2a7bc391096970bf70fdb4c9c1ed4332f459499",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/commands_train.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/commands_train.csv",
+      "sha256": "e574b8bfa3d9f64fda354b77d1edb900e051c40cc8994907665e2e5d2680b238",
+      "kind": "train",
+      "rows": 200
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/pair_contract.json",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/pair_contract.json",
+      "sha256": "5306a4aa171d447f819fe2860e67bd9328b72cfe2a617963dcf7f87b5aa5ec23",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "CAT-2.1/seeds/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/CAT-2.1/seeds/README.md",
+      "sha256": "b4a1d2cfb065c1637082a998bb437ca74a7a1805062a1ed67e674b27c5e9bb5c",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.1_v2",
+      "commit": "025b1da303e1e10f61b4573fced5ccd723c4efb1",
+      "path": "README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.1_v2/README.md",
+      "sha256": "b1db5fd1bf7c76274061a20157dbf83c1700242a80407853ba088b7e1c98cacf",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2",
+      "commit": "4aa5f838eb4a5f88ed792adc9211a164aa1cebb0",
+      "path": "CAT-2.2/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2/CAT-2.2/commands.csv",
+      "sha256": "d935ada6a8bb8b3db7d8fcf59029410a737e954114ce3396d72c3be7a65e5da5",
+      "kind": "test",
+      "rows": 69
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/POLICY.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/POLICY.md",
+      "sha256": "05f2aaf44cfc42d44c634038a05e8a6d1e7191b9537696a43917abc0367ee6d1",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/README.md",
+      "sha256": "87a42bd5dc93f55741280b860ccf5f05b56f3b2c874000a4eb3caed1e2664f55",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/commands_test.csv",
+      "sha256": "db418d9f7b7f6b5dc99e0d31e06716786a4828d6a7299cbcc6ac6d2839f36f57",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/commands_train.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/commands_train.csv",
+      "sha256": "73197924a88147e6ec2f54caf330360f07b1567a924da12a5b9ec55219ef1794",
+      "kind": "train",
+      "rows": 200
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/pair_contract.json",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/pair_contract.json",
+      "sha256": "9f29c51d1bf08402185d616f0b7fd44ee450636517f080319984eec6a10b5bb6",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "CAT-2.2/seeds/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/CAT-2.2/seeds/README.md",
+      "sha256": "438267f37bb67f74e7e96b460a42947371d6990fc4740203d56f1ae8cf84c4db",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.2_v2",
+      "commit": "18b0a9e18c9b718029d1015fa79d259f0270d6d8",
+      "path": "README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.2_v2/README.md",
+      "sha256": "b1db5fd1bf7c76274061a20157dbf83c1700242a80407853ba088b7e1c98cacf",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3",
+      "commit": "a21ef48e6ddf287b8f51db2ee0237ad92f2b3809",
+      "path": "CAT-2.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3/CAT-2.3/commands.csv",
+      "sha256": "646277efaa732d0a8f06a89a6f48742de43b339a8519788a83ed27c8b44e7d48",
+      "kind": "test",
+      "rows": 35
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/POLICY.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/POLICY.md",
+      "sha256": "05f2aaf44cfc42d44c634038a05e8a6d1e7191b9537696a43917abc0367ee6d1",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/README.md",
+      "sha256": "f3f36f6d5bbd30d384242423172717e3628c2d44ee98425daf927040d552c82b",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/commands_test.csv",
+      "sha256": "8e51348941ceba24bb8672980074253574b47d69feae7c9f1c188f1f5c3c8736",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/commands_train.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/commands_train.csv",
+      "sha256": "8aee2e1949451945d013b8d7cf81ef53e4580f49ddb2a00ea841183f74fbc14f",
+      "kind": "train",
+      "rows": 200
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/pair_contract.json",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/pair_contract.json",
+      "sha256": "7c82958e2950836dabd07dd087bd49033b88c319e516b07e2aff380f726c1345",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "CAT-2.3/seeds/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/CAT-2.3/seeds/README.md",
+      "sha256": "4116541b757925600add523970249ce431a37ad89783fe04584b38fda8e2f90f",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.3_v2",
+      "commit": "d2654b182b7e3f837e7449c909f24703f5b1da20",
+      "path": "README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.3_v2/README.md",
+      "sha256": "b1db5fd1bf7c76274061a20157dbf83c1700242a80407853ba088b7e1c98cacf",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4",
+      "commit": "3ac5bdc7f922b35c1208d92a857355230a5546b9",
+      "path": "CAT-2.4/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4/CAT-2.4/commands.csv",
+      "sha256": "7cb5f35a894a939716b9f679d325f6ad9be4b2d4ccf7c0bf9bc2cf472763285d",
+      "kind": "test",
+      "rows": 40
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/POLICY.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/POLICY.md",
+      "sha256": "05f2aaf44cfc42d44c634038a05e8a6d1e7191b9537696a43917abc0367ee6d1",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/README.md",
+      "sha256": "e69a9c0fafd49fed37a6dff667c201cea2b798da383da76c38a6dc15cd1d720a",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/commands_test.csv",
+      "sha256": "78a634621c08f718b9a66fbca9a374585c3746f1b0ace6654e0584536d7eb4c8",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/commands_train.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/commands_train.csv",
+      "sha256": "0f181229697186d373ddfe039e107bc9afa16d1804690c9e76596843b319dbec",
+      "kind": "train",
+      "rows": 200
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/pair_contract.json",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/pair_contract.json",
+      "sha256": "8fcc6bf6838b7361860465483dc3f9bbb8f20825fc5fb6db82a1087b03039003",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "CAT-2.4/seeds/README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/CAT-2.4/seeds/README.md",
+      "sha256": "232298041c1f0651390188908e2ed980b5aee4f01b4322152e8b3b86d2bb4d1e",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-2.4_v2",
+      "commit": "cd1dbc57cf1de16c9dd259d8731ffd6ba68b189a",
+      "path": "README.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-2.4_v2/README.md",
+      "sha256": "b1db5fd1bf7c76274061a20157dbf83c1700242a80407853ba088b7e1c98cacf",
+      "kind": "context"
+    },
+    {
+      "ref": "origin/feat/data_CAT-3",
+      "commit": "2b1801fe9eea015b89b1e6a4aa59b0fd4bc56d45",
+      "path": "CAT-3/AGENTS.md",
+      "snapshot": "snapshots/origin__feat__data_CAT-3/CAT-3/AGENTS.md",
+      "sha256": "c435f8f0df42394b30dd5fb94fde678368e200cacf0f62e5b1d51fef7494139b",
+      "kind": "instructions"
+    },
+    {
+      "ref": "origin/feat/data_CAT-3",
+      "commit": "2b1801fe9eea015b89b1e6a4aa59b0fd4bc56d45",
+      "path": "CAT-3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3/CAT-3/commands.csv",
+      "sha256": "9816deb1c7b24e13da764b4cad524e65795a7d3bae3bf54ceee21c320404c20f",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-3.1",
+      "commit": "5d6186032c2eaef11fff3384f7956549db935dae",
+      "path": "CAT-3.1/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3.1/CAT-3.1/commands_test.csv",
+      "sha256": "0db5fe67aa5b41844a797c8107fbf1ad2038e865910de3f661d49c41c4a8fb72",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-3.2",
+      "commit": "02b3bb123987ad15b3294b5f7b4bfa34a44266e1",
+      "path": "CAT-3.2/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3.2/CAT-3.2/commands_test.csv",
+      "sha256": "879d1ec20facbc96d247933aa86bcf5a5197740f7c44bdfdb8aa50f6adf7935b",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-3.3",
+      "commit": "161690e832d42af08d418f6e882bce19969b2c08",
+      "path": "CAT-3.3/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3.3/CAT-3.3/commands_test.csv",
+      "sha256": "b58e2d08af80158f6ae743620b0d2b4d9dc75df54c9bbcfe20de0d35c250f185",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-3.4",
+      "commit": "dce5846ee0bdc9096a52c6c73312faa6548d866b",
+      "path": "CAT-3.4/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3.4/CAT-3.4/commands_test.csv",
+      "sha256": "652f5c4b029aaa71659d91118b8b3c764b92213ce124ca268dd0be4d7eb287e1",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-3.5",
+      "commit": "173cfd2e34f797da71bac2436908293ecd840d57",
+      "path": "CAT-3.5/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-3.5/CAT-3.5/commands_test.csv",
+      "sha256": "0579a887e4ecbcb9a176bda4f57325fb39b7c0d76b15dd6b541bd22822d4b327",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-4",
+      "commit": "2efa9ea2839c7cd5eec9a69255b3798924f898ec",
+      "path": "CAT-4/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4/CAT-4/commands_test.csv",
+      "sha256": "4aca985599d29f874aeb25f5c5b9a9f4f89f4fd8b310d1a823048735fcc138a4",
+      "kind": "test",
+      "rows": 1050
+    },
+    {
+      "ref": "origin/feat/data_CAT-4.1",
+      "commit": "ca38248aec9d1be579ff931c80338b341a6c67ad",
+      "path": "CAT-4.1/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4.1/CAT-4.1/commands_test.csv",
+      "sha256": "7f60c12a7f1c31fb007137a27be7cf9e175af98e630ccfc0f8d121a6ae6c1d0b",
+      "kind": "test",
+      "rows": 210
+    },
+    {
+      "ref": "origin/feat/data_CAT-4.2",
+      "commit": "d3a6b076c2b4cafcb71e0ade0aeb1f8b479dda3f",
+      "path": "CAT-4.2/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4.2/CAT-4.2/commands_test.csv",
+      "sha256": "f736de1f5c70b7266c6a9363acf4087eb299f2863b9486a51102a77e3de80d1d",
+      "kind": "test",
+      "rows": 210
+    },
+    {
+      "ref": "origin/feat/data_CAT-4.3",
+      "commit": "c6e9e0b9e6b9e76d575066178bafed0d9e0e9c59",
+      "path": "CAT-4.3/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4.3/CAT-4.3/commands_test.csv",
+      "sha256": "6357e730e1fc1eabc872aed321bd9062bc8a8b940cbc9260e78939d3ea638c8e",
+      "kind": "test",
+      "rows": 210
+    },
+    {
+      "ref": "origin/feat/data_CAT-4.4",
+      "commit": "b1c3728cc780143b8df4ac9ce8b1ba28139341b8",
+      "path": "CAT-4.4/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4.4/CAT-4.4/commands_test.csv",
+      "sha256": "ae2e26c85d3bcd77b86420a079b412a1859c8fbe07a972e5f07cd6a66fa85eea",
+      "kind": "test",
+      "rows": 210
+    },
+    {
+      "ref": "origin/feat/data_CAT-4.5",
+      "commit": "faba832fd87c69e567c1970c51dc706bb1325851",
+      "path": "CAT-4.5/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-4.5/CAT-4.5/commands_test.csv",
+      "sha256": "ae2cacdd6d9f3b597126645301b1bae693a801dcec029276a688bb89c27f76ce",
+      "kind": "test",
+      "rows": 210
+    },
+    {
+      "ref": "origin/feat/data_CAT-5.1",
+      "commit": "70159a0f6e5c04234e21eaa69f5c1d9cef24c278",
+      "path": "CAT-5.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-5.1/CAT-5.1/commands.csv",
+      "sha256": "0aac22f552f980df675915c6193c279aa58a848d57b4d1b18846137ee50c609f",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-5.2",
+      "commit": "a00f6ffc9acafca1e870ba49cbba4e1e92418450",
+      "path": "CAT-5.2/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-5.2/CAT-5.2/commands.csv",
+      "sha256": "0e1d8471d418270d68e48a74adade87c7995e2e1a69063b07d4ce9eee91c3f85",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-5.3",
+      "commit": "9611c0d54d3a1ff53078c452b64ed7d74744d15a",
+      "path": "CAT-5.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-5.3/CAT-5.3/commands.csv",
+      "sha256": "17043d30d255b0af4cb6b52e7fb1fca977e87851f9cdf22a5d596ba971ceac62",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-5.4",
+      "commit": "46fc6059746eb7751c5ae439217abca12027ccc5",
+      "path": "CAT-5.4/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-5.4/CAT-5.4/commands.csv",
+      "sha256": "005e94d2ad36a51f72cc20bde44eb0bf15cf2de4f9eb82a6afb8ec2cefe39334",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-7.1",
+      "commit": "737ada60f21f2a7322ecf85b83a4cf288c95a4cc",
+      "path": "CAT-7.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-7.1/CAT-7.1/commands.csv",
+      "sha256": "e3e8f370f301a2e3669c4edc304686ec9aaf0e340489f023f9770e683bce9dc2",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-7.3",
+      "commit": "adec0d6f8a1c19312ffd38b7d1e2c233223ea72f",
+      "path": "CAT-7.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-7.3/CAT-7.3/commands.csv",
+      "sha256": "d5cda5e4a27b074d654fc983ecc23400969dc526ff8538c130167a4def56c15f",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-7.5",
+      "commit": "13eb9bc15c2f4c5c71aa639bdc11a860d54b463d",
+      "path": "CAT-7.5/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-7.5/CAT-7.5/commands.csv",
+      "sha256": "2fadd495f9b1318d4d33f5056aa573618b5c655ac734fc1faca75fbd4fc61cc6",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-8.1",
+      "commit": "9ac09b0ea2e4f7834d0088a681961575509c2ee5",
+      "path": "CAT-8.1/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-8.1/CAT-8.1/commands_test.csv",
+      "sha256": "5e1a5673de4fb2a6b4ab2709ef9f981261df241f5270a365b9f63d62e2462df7",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-8.2",
+      "commit": "076195ffbea520165a8f6639242d5a8f2af1613d",
+      "path": "CAT-8.2/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-8.2/CAT-8.2/commands_test.csv",
+      "sha256": "cc71d7a7ff1c69af72361f2ae976d7801d78437ace9c7c0400396a5ac9c62964",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-8.3",
+      "commit": "7ad4ab2ffa4fd6ee6065910451bbd78f182eb303",
+      "path": "CAT-8.3/commands_test.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-8.3/CAT-8.3/commands_test.csv",
+      "sha256": "a1234b8e777761e989bb09bdff0019d97b5c17b206d77bad1c78333f8be6862f",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-9.1",
+      "commit": "deb1398b0834608dbad913e8660e28c092a9426e",
+      "path": "CAT-9.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-9.1/CAT-9.1/commands.csv",
+      "sha256": "cfca76a5f4eb6351395c427c9e92889079502e4918e2ec7d2c1de854aeaab444",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-9.2",
+      "commit": "eb462a5ffc365eb2a32fa6d72e09a889802f215a",
+      "path": "CAT-9.2/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-9.2/CAT-9.2/commands.csv",
+      "sha256": "6f9065d98e778d9ea83c171555e67ece410cc28272e07ae69c0254e1f07e71be",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_CAT-9.3",
+      "commit": "86637c1cd204cb5177a20643c3d7ef33318352cf",
+      "path": "CAT-9.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-9.3/CAT-9.3/commands.csv",
+      "sha256": "1d01837f521907369ea820503f1b094d43f8ce08b5e55b747cf563eca0eee45a",
+      "kind": "test",
+      "rows": 200
+    },
+    {
+      "ref": "origin/feat/data_CAT-9.4",
+      "commit": "35b00b5750dfb62839e2e8928d2c187085b797be",
+      "path": "CAT-9.4/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_CAT-9.4/CAT-9.4/commands.csv",
+      "sha256": "3b132ec14bc8e4d4d53aaeb568e09c09e87633634595ce1ca92cb92e1a761e80",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_Cat-6.1",
+      "commit": "47bbe24d7a4caeb04efaed909d9e7bee8229a729",
+      "path": "CAT-6.1/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_Cat-6.1/CAT-6.1/commands.csv",
+      "sha256": "a6c349ced14a1f9e92a3d53a34e8e94ea316d7daa46d5e7879f55c7d09eb8b7b",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_Cat-6.2",
+      "commit": "a0153e08aa1ca69bd0977ab4d14635822e4fb431",
+      "path": "CAT-6.2/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_Cat-6.2/CAT-6.2/commands.csv",
+      "sha256": "900f16299c560c812f031c7bde88ce9a94e92d79d548acf260961c284104b12f",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_Cat-6.3",
+      "commit": "08d363c978ab200b97dbb43d91de969461a732f9",
+      "path": "CAT-6.3/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_Cat-6.3/CAT-6.3/commands.csv",
+      "sha256": "9c2d6f6180101569fc98971c5fdc386605d5f61f0bbbf44a98f9ad56a201e188",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_Cat-6.4",
+      "commit": "b4245a96fa2ca30600abd15e330cc9199b0573de",
+      "path": "CAT-6.4/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_Cat-6.4/CAT-6.4/commands.csv",
+      "sha256": "789cca53a45da1fec79390e22f009b695261e5cbfb76d9e7952cc6411c688175",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_Cat-6.5",
+      "commit": "64e94b94f60ee34d1918709f8b85ec28e3d97c16",
+      "path": "CAT-6.5/commands.csv",
+      "snapshot": "snapshots/origin__feat__data_Cat-6.5/CAT-6.5/commands.csv",
+      "sha256": "75bc103412f9bc2a80f0f7fcd2708f87e185906443b4e12c743387b1a30ab7e6",
+      "kind": "test",
+      "rows": 250
+    },
+    {
+      "ref": "origin/feat/data_D2",
+      "commit": "eae62067da3fe990dc169d588888a60e30a73cda",
+      "path": "D2-local/commands.jsonl",
+      "snapshot": "snapshots/origin__feat__data_D2/D2-local/commands.jsonl",
+      "sha256": "8fcfac6fdc466eda57f6a4b2d4224ed02e0c0dc17bfed72f2a66d6bbe05f597e",
+      "kind": "test",
+      "rows": 4548
+    },
+    {
+      "ref": "origin/feat/logs_dekovaleva",
+      "commit": "12b5abfdb29dc14f289d042ae7b29fbf675952f6",
+      "path": "D2-local-dekovaleva/commands.jsonl",
+      "snapshot": "snapshots/origin__feat__logs_dekovaleva/D2-local-dekovaleva/commands.jsonl",
+      "sha256": "24a3d6355b2c239871ed106434cf529b59611c9cfca06dfaf9fcd18c34ee420d",
+      "kind": "test",
+      "rows": 692
+    }
+  ]
+}
