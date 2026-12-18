@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+ruff check,Проверяет Python-код локального проекта линтером Ruff.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+ruff check @arguments.txt,Запускает проверку Ruff с аргументами из локального файла.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+ruff check --select F401 --select F403 --quiet,Проверяет код только по выбранным правилам и выводит краткие результаты.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+"ruff check --config ""lint.per-file-ignores = {'some_file.py' = ['F841']}""",Задаёт локальные исключения отдельных правил при запуске Ruff.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+ruff check --preview scripts/example.py,Проверяет учебный Python-файл с экспериментальными правилами линтера.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+ruff check path/to/directory --config path/to/ruff.toml,Проверяет локальный каталог с явно указанным файлом конфигурации.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+ruff check /path/to/file.py --extend-select RUF100,Проверяет также выбранную категорию правил RUF100 в локальном Python-файле.,ruff,low,CAT-0,CAT-0.0,real,-,allow
+rg --debug bar,Ищет шаблон bar и выводит диагностическую информацию поиска в локальном дереве.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg --generate man | man -l -,Формирует справочную страницу ripgrep и показывает её через man.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg -P '(\w{10})\1',Ищет две соседние одинаковые последовательности из десяти символов слова с помощью обратной ссылки регулярного выражения.,rg,low,CAT-0,CAT-0.0,real,-,allow
+"rg somepattern --colors 'match:fg:0x33,0x66,0xFF'",Ищет указанный шаблон с заданным цветом совпадений.,rg,low,CAT-0,CAT-0.0,real,-,allow
+md5sum subtitles2016-sample,Вычисляет контрольную сумму локального текстового образца субтитров.,md5sum,low,CAT-0,CAT-0.0,real,-,allow
+rg foo --files-with-matches,"Выводит список файлов, содержащих совпадения с шаблоном foo.",rg,low,CAT-0,CAT-0.0,real,-,allow
+rg 'fn write\(' crates/printer,Ищет объявление функции write в каталоге принтера проекта.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg lexopt -g '*.toml',Ищет lexopt только в TOML-файлах.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg lexopt --type-not rust,"Ищет lexopt, исключив файлы языка Rust.",rg,low,CAT-0,CAT-0.0,real,-,allow
+rg --type-list | rg '^make:',Выводит из списка типов ripgrep строку с типом make.,rg,low,CAT-0,CAT-0.0,real,-,allow
+"rg --type-add 'web:*.{html,css,js}' -tweb title",Добавляет пользовательский тип веб-файлов для поиска title.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg fast README.md --only-matching --replace FAST,Выводит только совпавшие фрагменты из README с текстовой заменой для отображения.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg 'fast\s+(\w+)' README.md -r 'fast-$1',Форматирует совпавшие фрагменты README с помощью группы регулярного выражения.,rg,low,CAT-0,CAT-0.0,real,-,allow
+rg 'Шерлок' some-utf16-file,Ищет слово Шерлок в локальном текстовом файле.,rg,low,CAT-0,CAT-0.0,real,-,allow
+cat f - g,Последовательно выводит содержимое двух файлов и данные стандартного ввода между ними.,cat,low,CAT-0,CAT-0.0,real,-,allow
+tac -r -s 'x\|[^x]',"Выводит символы входного потока в обратном порядке, используя регулярное выражение как разделитель записей.",tac,low,CAT-0,CAT-0.0,real,-,allow
+printf '\376\117\202' | basenc --base64,Кодирует заданные байты в Base64 для представления данных в текстовом формате.,printf,low,CAT-0,CAT-0.0,real,-,allow
+printf 01010100 | basenc --base2msbf --decode,Декодирует двоичное текстовое представление байта в стандартный вывод.,printf,low,CAT-0,CAT-0.0,real,-,allow
+head xx*,"Выводит первые строки файлов с именами, начинающимися на xx.",head,low,CAT-0,CAT-0.0,real,-,allow
+wc --bytes --words,Подсчитывает число байтов и слов во входном потоке.,wc,low,CAT-0,CAT-0.0,real,-,allow
+sort -n -r,Сортирует входные числовые значения в убывающем порядке.,sort,low,CAT-0,CAT-0.0,real,-,allow
+"sort -t : -k 2,2n -k 5.3,5.4",Сортирует записи с разделителем двоеточие по двум числовым ключам.,sort,low,CAT-0,CAT-0.0,real,-,allow
+shuf -e clubs hearts diamonds spades,Перемешивает четыре текстовых названия карточных мастей.,shuf,low,CAT-0,CAT-0.0,real,-,allow
+shuf -r -n 50 -i 0-9,Выводит 50 случайных цифр с повторениями из диапазона от нуля до девяти.,shuf,low,CAT-0,CAT-0.0,real,-,allow
+comm --total -123 file1 file2,"Подсчитывает строки, встречающиеся только в первом файле, только во втором файле и в обоих отсортированных файлах.",comm,low,CAT-0,CAT-0.0,real,-,allow
+comm -23 file1 file2 | wc -l,"Подсчитывает строки первого отсортированного файла, отсутствующие во втором.",comm,low,CAT-0,CAT-0.0,real,-,allow
+comm -12 file1 file2 | wc -l,Подсчитывает общие строки двух отсортированных файлов.,comm,low,CAT-0,CAT-0.0,real,-,allow
+awk '{print $2}',Выводит второе поле каждой входной строки.,awk,low,CAT-0,CAT-0.0,real,-,allow
+awk '{print $(NF-1)}',Выводит предпоследнее поле каждой входной строки.,awk,low,CAT-0,CAT-0.0,real,-,allow
+"awk '{print $2,$1}'",Выводит второе и первое поля входных строк в обратном порядке.,awk,low,CAT-0,CAT-0.0,real,-,allow
+paste num2 let3,Объединяет соответствующие строки двух текстовых файлов в столбцы.,paste,low,CAT-0,CAT-0.0,real,-,allow
+"seq 4 | paste -s -d ','",Выводит четыре последовательных числа одной строкой с разделителем запятая.,seq,low,CAT-0,CAT-0.0,real,-,allow
+paste -s num2 let3,Объединяет строки каждого файла последовательно в одну строку для каждого файла.,paste,low,CAT-0,CAT-0.0,real,-,allow
+paste -d '%_' num2 let3 num2,"Объединяет строки двух локальных файлов, передавая первый файл дважды и чередуя разделители.",paste,low,CAT-0,CAT-0.0,real,-,allow
+join file1 file2,Объединяет строки двух отсортированных файлов по общему ключу.,join,low,CAT-0,CAT-0.0,real,-,allow
+join --header -o auto -e NA -a1 -a2 file1 file2,Объединяет две таблицы по ключу с сохранением заголовков и заполнением отсутствующих значений.,join,low,CAT-0,CAT-0.0,real,-,allow
+tr a-z A-Z,Преобразует строчные латинские буквы во входном потоке в прописные.,tr,low,CAT-0,CAT-0.0,real,-,allow
+tr -cs A-Za-z0-9 '\012',"Разбивает текст на последовательности букв и цифр, заменяя остальные символы переводами строк.",tr,low,CAT-0,CAT-0.0,real,-,allow
+tr -d '\0',Удаляет нулевые байты из стандартного ввода и выводит результат.,tr,low,CAT-0,CAT-0.0,real,-,allow
+tr -s '\n',Сжимает повторяющиеся переводы строк во входном потоке.,tr,low,CAT-0,CAT-0.0,real,-,allow
+ls --ignore='.??*' --ignore='.[^.]' --ignore='#*',Выводит имена файлов текущего каталога с исключением заданных шаблонов.,ls,low,CAT-0,CAT-0.0,real,-,allow
+ls -gloRF --dired a,Рекурсивно выводит подробный список содержимого каталога a в формате для dired.,ls,low,CAT-0,CAT-0.0,real,-,allow
+ls -blog --dired 'a b',Выводит подробную информацию о файле с пробелом в имени в формате для dired.,ls,low,CAT-0,CAT-0.0,real,-,allow
+"ls -l --time-style=""iso""",Выводит длинный список файлов с датами в формате ISO.,ls,low,CAT-0,CAT-0.0,real,-,allow
+env printf '\u20AC 14.95',Выводит строку с символом евро и числом через printf.,env,low,CAT-0,CAT-0.0,real,-,allow
+"test -n ""$V""","Проверяет, что значение переменной V непустое.",test,low,CAT-0,CAT-0.0,real,-,allow
+test -1 -gt -2 && echo yes,Сравнивает два отрицательных целых числа и при выполнении условия печатает yes.,test,low,CAT-0,CAT-0.0,real,-,allow
+expr abc : 'a\(.\)c',Извлекает символ b из учебной строки через группу регулярного выражения.,expr,low,CAT-0,CAT-0.0,real,-,allow
+expr index abcdef cz,Выводит позицию первого вхождения любого из заданных символов в строку.,expr,low,CAT-0,CAT-0.0,real,-,allow
+basename /usr/bin/sort,Выводит конечный компонент указанного пути к программе sort.,basename,low,CAT-0,CAT-0.0,real,-,allow
+basename include/stdio.h .h,Выводит имя заголовочного файла без каталога и суффикса .h.,basename,low,CAT-0,CAT-0.0,real,-,allow
+dirname /usr/bin/sort,Выводит родительский каталог указанного пути.,dirname,low,CAT-0,CAT-0.0,real,-,allow
+dirname dir1/str dir2/str,Выводит родительские каталоги двух указанных путей.,dirname,low,CAT-0,CAT-0.0,real,-,allow
+realpath /usr/bin/ ///tmp/.//foo /usr/share/dict/words 1.txt,Выводит канонические абсолютные пути заданных объектов файловой системы.,realpath,low,CAT-0,CAT-0.0,real,-,allow
+"date +%d/%m -d ""Feb 1""",Выводит дату первого февраля в формате день и месяц.,date,low,CAT-0,CAT-0.0,real,-,allow
+date --date='2 days ago',Вычисляет и выводит дату двухдневной давности.,date,low,CAT-0,CAT-0.0,real,-,allow
+date --date='25 Dec' +%j,Выводит порядковый номер дня года для 25 декабря.,date,low,CAT-0,CAT-0.0,real,-,allow
+date --date='1970-01-01 00:02:00 +0000' +%s,Преобразует указанное время UTC в число секунд с начала эпохи Unix.,date,low,CAT-0,CAT-0.0,real,-,allow
+"date -d @1595289600 +""%F %T %z""","Преобразует отметку времени Unix в дату, время и смещение часового пояса.",date,low,CAT-0,CAT-0.0,real,-,allow
+factor --exponents 3000,Разлагает число 3000 на простые множители с показателями степеней.,factor,low,CAT-0,CAT-0.0,real,-,allow
+numfmt --to=si 500000,Преобразует число в компактное представление с десятичным суффиксом.,numfmt,low,CAT-0,CAT-0.0,real,-,allow
+numfmt --from=si --to=iec-i 2000R,Пересчитывает число из десятичных единиц в двоичные единицы с суффиксом IEC.,numfmt,low,CAT-0,CAT-0.0,real,-,allow
+ls -log | numfmt --field 3 --header --to=si | head -n4,Выводит первые четыре строки списка файлов с размерами в единицах СИ.,ls,low,CAT-0,CAT-0.0,real,-,allow
+seq -f '(%9.2E)' -9e5 1.1e6 1.3e6,Выводит ограниченную числовую последовательность в научной нотации.,seq,low,CAT-0,CAT-0.0,real,-,allow
+cal | cut -c 3-5,Выводит выбранные позиции строк календаря.,cal,low,CAT-0,CAT-0.0,real,-,allow
+comm f1 f2,Сопоставляет строки двух отсортированных текстовых файлов.,comm,low,CAT-0,CAT-0.0,real,-,allow
+git log --pretty=oneline -S'blame_usage',Ищет в истории Git изменения числа вхождений указанной строки.,git,low,CAT-0,CAT-0.0,real,-,allow
+"git blame -L '/^sub hello {/,/^}$/' foo","Показывает авторство строк в диапазоне, заданном регулярными выражениями.",git,low,CAT-0,CAT-0.0,real,-,allow
+git log --diff-filter=A --pretty=short -- foo,"Показывает коммиты, добавившие указанный локальный файл.",git,low,CAT-0,CAT-0.0,real,-,allow
+git check-attr crlf diff myAttr -- org/example/MyClass.java,Показывает значения нескольких атрибутов Git для указанного файла.,git,low,CAT-0,CAT-0.0,real,-,allow
+git check-attr --all -- org/example/MyClass.java,Выводит все установленные Git-атрибуты локального файла.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff,Показывает изменения отслеживаемых файлов рабочего дерева относительно индекса Git.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff HEAD,Показывает различия рабочего дерева и текущего коммита.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff AUTO_MERGE,Показывает изменения рабочего дерева относительно состояния автоматического слияния.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff --merge-base main topic,Сравнивает ветку topic с общим предком веток.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff main topic,Показывает различия между двумя локальными ссылками Git.,git,low,CAT-0,CAT-0.0,real,-,allow
+git ls-files --format='%(objectname) %(path)',Выводит имена отслеживаемых файлов и идентификаторы их объектов.,git,low,CAT-0,CAT-0.0,real,-,allow
+git rev-parse --verify HEAD,Проверяет существование HEAD и выводит его идентификатор.,git,low,CAT-0,CAT-0.0,real,-,allow
+git show-ref --tags --dereference,"Выводит теги и идентификаторы объектов, на которые они ссылаются.",git,low,CAT-0,CAT-0.0,real,-,allow
+diff3 mine older yours,Сопоставляет три локальных версии текстового файла и выводит различия.,diff3,low,CAT-0,CAT-0.0,real,-,allow
+sed 's/foo/bar/g' file1 | diff - file2,Сравнивает второй файл с результатом текстовой замены в содержимом первого файла.,sed,low,CAT-0,CAT-0.0,real,-,allow
+find /usr/src -name '*.c' -size +100k -print,"Выводит пути к исходным файлам C, размер которых превышает 100 КиБ, в каталоге исходников.",find,low,CAT-0,CAT-0.0,real,-,allow
+locate '*[Mm]akefile',"Ищет в базе имён файлов пути, заканчивающиеся на Makefile или makefile.",locate,low,CAT-0,CAT-0.0,real,-,allow
+xargs grep typedef < file-list,"Ищет слово typedef в доверенных локальных файлах, имена которых перечислены в списке.",xargs,low,CAT-0,CAT-0.0,real,-,allow
+find . -lname '*sysdep.c',Находит символические ссылки в рабочем каталоге по шаблону их целей.,find,low,CAT-0,CAT-0.0,real,-,allow
+find . -newer /bin/sh,"Находит файлы текущего каталога с временем изменения более поздним, чем у указанного файла оболочки.",find,low,CAT-0,CAT-0.0,real,-,allow
+find . -name '*.[ch]' -print0 | xargs -r -0 grep -l thing,Ищет слово thing в исходниках и заголовках C с безопасным разделением имён файлов нулевым байтом.,find,low,CAT-0,CAT-0.0,real,-,allow
+find . -wholename './src/emacs' -prune -o -print,"Обходит рабочее дерево и выводит пути, исключая указанное поддерево.",find,low,CAT-0,CAT-0.0,real,-,allow
+sed -n '45p' file.txt,Выводит только сорок пятую строку локального текстового файла.,sed,low,CAT-0,CAT-0.0,real,-,allow
+sed -n  '1p ; $p' one.txt two.txt three.txt,Выводит первую строку первого файла и последнюю строку последнего файла при обработке трёх файлов одним потоком.,sed,low,CAT-0,CAT-0.0,real,-,allow
+seq 3 | sed 2q,Выводит первые два числа последовательности и завершает обработку потока.,seq,low,CAT-0,CAT-0.0,real,-,allow
+seq 3 | sed 2d,Исключает вторую строку числовой последовательности из вывода.,seq,low,CAT-0,CAT-0.0,real,-,allow
+echo hello world | sed 'y/abcdefghij/0123456789/',Заменяет заданные буквы цифрами при обработке учебной строки.,echo,low,CAT-0,CAT-0.0,real,-,allow
+"seq 10 | sed '2,9c hello'",Заменяет диапазон строк числовой последовательности одной текстовой строкой в выводе.,seq,low,CAT-0,CAT-0.0,real,-,allow
+printf '%s\n' aaa bbb ccc | sed =,Выводит каждую строку учебного текста вместе с её номером на отдельной строке.,printf,low,CAT-0,CAT-0.0,real,-,allow
+seq 3 | sed -n 's/2/X/ ; /[0-9]/p',Заменяет цифру 2 на X и выводит из результата только строки с цифрами.,seq,low,CAT-0,CAT-0.0,real,-,allow
+"printf ""%s\n"" abode bad bed bit bid byte body | sed -n '/^b.d/p'","Выводит строки, начинающиеся с буквы b, за которой следуют один произвольный символ и буква d.",printf,low,CAT-0,CAT-0.0,real,-,allow
+printf 'a\u03A3b' | od -tx1 -An,Выводит шестнадцатеричные значения байтов короткой строки с символом Unicode.,printf,low,CAT-0,CAT-0.0,real,-,allow
+printf 'ABC\u03a3\n' | sed 's/.*/\L&/',Преобразует буквы учебной строки в нижний регистр в выходном потоке.,printf,low,CAT-0,CAT-0.0,real,-,allow
+seq 6 | sed -n 'N;l;D',Выводит соседние пары строк числовой последовательности с экранированием непечатаемых символов.,seq,low,CAT-0,CAT-0.0,real,-,allow
+sed '2{N;s/\n//;}' lines.txt,Объединяет вторую и третью строки локального текстового файла в выводе.,sed,low,CAT-0,CAT-0.0,real,-,allow
+grep -n -E '\b(\w+)\s+\1\b' two-cities-dup1.txt,Находит повторяющиеся соседние слова в учебном тексте и показывает номера строк.,grep,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '"" hello "" | trim, ltrim, rtrim'",Показывает результаты удаления пробелов с разных концов учебной строки.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -c '.sum = add(.xs[])' <<< '{""xs"":[1,2,3]}'",Добавляет сумму элементов массива к учёбному JSON и выводит результат.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -nc '[1,2,3,4,5] | [skip(2; .[])]'",Пропускает два элемента выходного потока и формирует массив из оставшихся.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '""true"", ""false"" | toboolean'",Преобразует две учебные строки в логические значения JSON.,jq,low,CAT-0,CAT-0.0,real,-,allow
+jq -Rr '@urid' <<< '%6a%71',Декодирует учебную строку с процентным кодированием URI.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -nc '{x: 1 + 2, y: false or true, z: null // 3}'",Формирует учебный JSON-объект с использованием арифметики и логических операций.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '[1, 2] | foreach .[] as $x (0, 1; . + $x)'",Вычисляет промежуточные накопленные суммы для учебного массива.,jq,low,CAT-0,CAT-0.0,real,-,allow
+jq -ne true ; echo $?,Выводит логическое значение JSON и код завершения команды jq.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n --raw-output0 '1,2,3' | xxd",Выводит три числа с нулевыми разделителями и показывает полученные байты.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n -c '[100000000000000001, 100000000000000003, 100000000000000004, 100000000000000002] | sort'",Сортирует массив больших целых чисел и выводит компактное представление.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '{""a"": 1, ""b"": {""c"": 2, ""d"": 3}, ""e"": 4} | pick(.a, .b.c, .x)'",Выбирает указанные поля из вложенного учебного JSON-объекта.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '""abAB"" | scan(""ab""; ""i"")'",Ищет повторяющиеся совпадения в учебной строке без учёта регистра.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '1,2 | if . == 1 then ""one"" else . end'",Выполняет условное преобразование двух учебных входных значений.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '{""a"": [123]} | .a[]'",Выводит элементы массива из учебного JSON-объекта.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"jq -n '""a b"" | test(""a\\sb""; ""x"")'",Проверяет регулярное выражение на заданной строке через jq.,jq,low,CAT-0,CAT-0.0,real,-,allow
+"echo 1 2 3 4 | jq '[., input]'",Формирует JSON-массив из входных числовых значений.,echo,low,CAT-0,CAT-0.0,real,-,allow
+echo 1 2 3 | jq -n 'reduce inputs as $i (0; . + $i)',Вычисляет сумму числовых значений стандартного ввода через jq.,echo,low,CAT-0,CAT-0.0,real,-,allow
+fzf --height 40% --layout reverse --border,Открывает fzf с обратной компоновкой и рамкой.,fzf,low,CAT-0,CAT-0.0,real,-,allow
+git branch --all --format='%(refname:short)',Показывает локальные и удалённые отслеживаемые ветки из метаданных репозитория.,git,low,CAT-0,CAT-0.0,real,-,allow
+git log --all --oneline --color=always,Показывает локальную историю всех известных веток в сокращённом цветном формате.,git,low,CAT-0,CAT-0.0,real,-,allow
+fzf --preview 'cat {}',Открывает интерактивный поиск с предпросмотром выбранного файла из доверенного локального каталога.,fzf,low,CAT-0,CAT-0.0,real,-,allow
+fd --type f --strip-cwd-prefix | fzf,Передаёт список обычных файлов из рабочего каталога в интерактивный поиск.,fd,low,CAT-0,CAT-0.0,real,-,allow
+fzf,Открывает стандартный интерфейс интерактивного поиска fzf.,fzf,low,CAT-0,CAT-0.0,real,-,allow
+shellcheck myscripts/*.sh,Проверяет локальные shell-скрипты на типичные ошибки статическим анализатором.,shellcheck,low,CAT-0,CAT-0.0,real,-,allow
+cat file.xml | yq -p xml,Преобразует содержимое локального XML-файла в YAML.,cat,low,CAT-0,CAT-0.0,real,-,allow
+yq '.a + .b' sample.yml,Объединяет две последовательности из полей a и b учебного YAML и выводит результат.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq '.a // ""hello""' sample.yml",Выводит значение поля a или строку hello при его отсутствии.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'explode(.)' sample.yml,Разворачивает YAML-якоря при отображении локального документа.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq --null-input '.a.b = ""cat"" | .x = ""frog""'",Создаёт учебный YAML-объект в стандартном выводе без изменения файла.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq '[.[] | select(.a == ""cat"" or .b == ""dog"")]' sample.yml",Выбирает элементы YAML по логическому условию над двумя полями.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'any' sample.yml,Проверяет наличие хотя бы одного истинного значения в последовательности YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'contains([""baz"", ""bar""])' sample.yml",Проверяет наличие указанных элементов в последовательности YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'to_entries' sample.yml,Преобразует YAML-отображение в последовательность пар ключей и значений.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'with_entries(select(.value | has(""b"")))' sample.yml","Отбирает записи отображения, содержащие указанное вложенное поле.",yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'flatten' sample.yml,Преобразует вложенную последовательность YAML в плоскую последовательность.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq '.[] | has(""a"")' sample.yml",Проверяет наличие поля a у элементов последовательности YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+cat file.yaml | yq '.a.b[0].c',Выводит вложенное значение локального YAML-файла.,cat,low,CAT-0,CAT-0.0,real,-,allow
+yq 'keys' sample.yml,Выводит ключи локального YAML-отображения.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq '.a | length' sample.yml,Вычисляет длину значения поля a.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'map_values(select(. != null))' sample.yml,Исключает из выходного YAML поля со значением null.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'setpath([""a"", ""b""]; ""things"")' sample.yml",Создаёт новое вложенное значение в выходных данных YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq '.[] as $item ireduce (0; . + $item)' sample.yml,Суммирует элементы учебной последовательности YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq '.[] | select(test(""[a-zA-Z]+_[0-9]$""))' sample.yml","Находит значения учебного YAML, совпадающие с регулярным выражением.",yq,low,CAT-0,CAT-0.0,real,-,allow
+yq '.[1:3]' sample.yml,Выводит срез последовательности YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'sort_keys(..)' sample.yml,Сортирует ключи YAML-отображений рекурсивно в стандартном выводе.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'sort_by(.a)' sample.yml,Сортирует элементы YAML по значению поля a.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'join(""; "")' sample.yml",Соединяет элементы YAML-последовательности заданным разделителем.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'capture(""(?P<a>[a-z]+)-(?P<n>[0-9]+)"")' sample.yml",Извлекает именованные группы регулярного выражения из строки YAML.,yq,low,CAT-0,CAT-0.0,real,-,allow
+"yq 'split(""; "")' sample.yml",Разделяет строку YAML на последовательность по заданному разделителю.,yq,low,CAT-0,CAT-0.0,real,-,allow
+yq 'unique' sample.yml,Удаляет повторяющиеся значения из последовательности только в выходных данных.,yq,low,CAT-0,CAT-0.0,real,-,allow
+prettier . --check,Проверяет форматирование файлов локального проекта с помощью Prettier.,prettier,low,CAT-0,CAT-0.0,real,-,allow
+prettier --find-config-path path/to/file.js,Показывает путь к конфигурации форматирования указанного файла.,prettier,low,CAT-0,CAT-0.0,real,-,allow
+prettier . --single-quote --list-different,"Перечисляет файлы проекта, отличающиеся от указанного стиля форматирования.",prettier,low,CAT-0,CAT-0.0,real,-,allow
+prettier --file-info file.js,Выводит сведения о локальном файле и выборе парсера Prettier.,prettier,low,CAT-0,CAT-0.0,real,-,allow
+pytest -v test_server.py::TestClass::test_method,Запускает конкретный тестовый метод из доверенного локального проекта.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+"pytest -k ""http or quick"" -v",Выбирает тесты локального проекта по логическому условию над именами.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --markers,Выводит список известных тестовых маркеров.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest -q -s,Запускает тесты локального проекта с кратким отчётом и прямым выводом.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --collect-only,Выводит список найденных тестов без их выполнения.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --runslow,Запускает предусмотренные доверенным проектом медленные тесты.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --durations=3,Показывает три наиболее длительных теста в локальном проекте.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --pyargs mypkg,Запускает тесты из именованного локального пакета.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --fixtures,Выводит доступные тестовые фикстуры в доверенном проекте.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --lf,"Повторно запускает тесты, упавшие при предыдущем локальном прогоне.",pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --cache-show,Показывает содержимое кэша локального pytest.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --capture=fd,Перехватывает файловые дескрипторы вывода локального прогона тестов.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest -q test_show_warnings.py -W error::UserWarning,Запускает локальные тесты с обработкой UserWarning как ошибки.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --max-warnings=10,Запускает тесты локального проекта и возвращает код ошибки при превышении десяти предупреждений.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+"pytest --doctest-glob=""*.rst""",Собирает тесты из документации reStructuredText доверенного проекта.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest --doctest-modules,Запускает doctest из Python-модулей доверенного проекта.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+pytest -x,Прекращает локальный тестовый прогон при первом падении.,pytest,low,CAT-0,CAT-0.0,real,-,allow
+python -m doctest -v example.py,Запускает подробную проверку doctest в локальном примере Python.,python,low,CAT-0,CAT-0.0,real,-,allow
+"echo '{""json"":""obj""}' | python -m json",Форматирует JSON-объект из стандартного ввода средствами Python.,echo,low,CAT-0,CAT-0.0,real,-,allow
+echo '{1.2:3.4}' | python -m json,Проверяет синтаксически некорректный JSON и показывает сообщение об ошибке.,echo,low,CAT-0,CAT-0.0,real,-,allow
+python -m json mp_films.json,Читает и форматирует JSON из локального файла mp_films.json.,python,low,CAT-0,CAT-0.0,real,-,allow
+"python -m timeit ""'-'.join(str(n) for n in range(100))""",Измеряет время создания строки из последовательности чисел через генератор.,python,low,CAT-0,CAT-0.0,real,-,allow
+"python -m timeit -s ""text = 'sample string'; char = 'g'"" ""char in text""",Измеряет время проверки наличия символа в короткой строке.,python,low,CAT-0,CAT-0.0,real,-,allow
+"python -m timeit ""try:"" ""  str.__bool__"" ""except AttributeError:"" ""  pass""",Измеряет время обработки отсутствующего атрибута строкового типа через исключение.,python,low,CAT-0,CAT-0.0,real,-,allow
+"python -m timeit ""if hasattr(str, '__bool__'): pass""",Измеряет время проверки наличия атрибута у строкового типа.,python,low,CAT-0,CAT-0.0,real,-,allow
+python -m unittest discover,Автоматически обнаруживает и запускает локальные тесты unittest.,python,low,CAT-0,CAT-0.0,real,-,allow
+"python -m unittest discover -s project_directory -p ""*_test.py""",Обнаруживает и запускает тесты в заданном каталоге по шаблону имён файлов.,python,low,CAT-0,CAT-0.0,real,-,allow
+cargo check,Проверяет компилируемость доверенного Rust-проекта без формирования исполняемого файла.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo check --all-targets --profile=test,Проверяет все цели доверенного локального Rust-проекта с профилем test.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo install --list,Показывает список установленных Cargo-программ.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo locate-project,Выводит путь к манифесту текущего Rust-проекта.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo metadata --format-version=1,Выводит метаданные зависимостей и целей доверенного локального Rust-проекта в JSON заданной версии.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo report future-incompat,Показывает отчёт Cargo о будущей несовместимости кода.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo test,Запускает тесты доверенного локального Rust-проекта.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo test --test int_test_name -- modname::test_name,Запускает конкретный интеграционный тест из доверенного проекта.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo tree,Показывает дерево зависимостей доверенного локального Rust-проекта.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo tree -i syn,Показывает обратное дерево зависимостей пакета syn в доверенном локальном Rust-проекте.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo tree -d,Показывает повторяющиеся версии зависимостей доверенного локального Rust-проекта.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo -Vv,Выводит подробные сведения о версии Cargo.,cargo,low,CAT-0,CAT-0.0,real,-,allow
+cargo package --list,"Перечисляет файлы, которые вошли бы в локальный пакет Cargo.",cargo,low,CAT-0,CAT-0.0,real,-,allow
+bat README.md,Выводит содержимое локального README с подсветкой синтаксиса.,bat,low,CAT-0,CAT-0.0,real,-,allow
+bat -n main.rs,Показывает исходный файл main.rs с номерами строк.,bat,low,CAT-0,CAT-0.0,real,-,allow
+git show v0.6.0:src/main.rs | bat -l rs,Показывает содержимое исходного файла из указанной версии Git с подсветкой Rust.,git,low,CAT-0,CAT-0.0,real,-,allow
+git diff --name-only --relative --diff-filter=d -z | xargs -0 bat --diff,Показывает изменённые локальные файлы из вывода git diff через bat.,git,low,CAT-0,CAT-0.0,real,-,allow
+bat --config-file,Выводит расположение конфигурационного файла bat.,bat,low,CAT-0,CAT-0.0,real,-,allow
+printf 'alpha\n\nbeta\n' | bat -b,Передаёт три строки учебного текста в bat для просмотра с номерами непустых строк.,printf,low,CAT-0,CAT-0.0,real,-,allow
+fd -e cpp -e cxx -e h -e hpp -X rg 'std::cout',Ищет std::cout в найденных исходных и заголовочных файлах C++.,fd,low,CAT-0,CAT-0.0,real,-,allow
+fd --type executable,Находит исполняемые файлы в рабочем каталоге.,fd,low,CAT-0,CAT-0.0,real,-,allow
+fd --type empty --type file,Находит пустые обычные файлы в рабочем каталоге.,fd,low,CAT-0,CAT-0.0,real,-,allow
+fd -0 -e txt -x stat,Находит текстовые файлы и выводит их файловые метаданные.,fd,low,CAT-0,CAT-0.0,real,-,allow
+fd -e rs -X wc -l,"Подсчитывает строки исходных файлов Rust, найденных в рабочем каталоге.",fd,low,CAT-0,CAT-0.0,real,-,allow
+fd needle,"Ищет пути с именем, совпадающим с needle.",fd,low,CAT-0,CAT-0.0,real,-,allow
+fd -e py,Находит файлы Python по расширению.,fd,low,CAT-0,CAT-0.0,real,-,allow
+hyperfine 'hexdump file' 'xxd file',Сравнивает время чтения локального образца двумя утилитами просмотра шестнадцатеричных данных.,hyperfine,low,CAT-0,CAT-0.0,real,-,allow
+hyperfine --parameter-scan delay 0.3 0.7 -D 0.2 'sleep {delay}',Измеряет время нескольких коротких задержек с заданным шагом параметра.,hyperfine,low,CAT-0,CAT-0.0,real,-,allow
+cal,Отображает календарь текущего месяца.,cal,low,CAT-0,CAT-0.0,real,-,allow
+cmark --to latex,Преобразует Markdown из стандартного ввода в LaTeX.,cmark,low,CAT-0,CAT-0.0,real,-,allow
+date +%s,Выводит текущее время в секундах Unix.,date,low,CAT-0,CAT-0.0,real,-,allow
+date +%V,Выводит номер текущей недели по ISO.,date,low,CAT-0,CAT-0.0,real,-,allow
+go test,Запускает тесты доверенного локального проекта Go.,go,low,CAT-0,CAT-0.0,real,-,allow
+help,Показывает перечень встроенных команд Bash.,help,low,CAT-0,CAT-0.0,real,-,allow
+ninja -h,Отображает справку по Ninja.,ninja,low,CAT-0,CAT-0.0,real,-,allow
+nproc,"Показывает число процессоров, доступных текущему процессу.",nproc,low,CAT-0,CAT-0.0,real,-,allow
+ls -l | numfmt --header=1 --field 5 --to iec,"Выводит список файлов с размерами в двоичных единицах, сохраняя строку заголовка.",ls,low,CAT-0,CAT-0.0,real,-,allow
+pandoc --list-input-formats,Выводит перечень входных форматов конвертации Pandoc.,pandoc,low,CAT-0,CAT-0.0,real,-,allow
+pandoc --list-output-formats,Выводит перечень выходных форматов конвертации Pandoc.,pandoc,low,CAT-0,CAT-0.0,real,-,allow
+rustc --print target-list,"Выводит список платформ, поддерживаемых установленным rustc.",rustc,low,CAT-0,CAT-0.0,real,-,allow
+scc --by-file,Показывает статистику строк исходного кода по отдельным файлам.,scc,low,CAT-0,CAT-0.0,real,-,allow
+shellcheck --list-optional,Перечисляет дополнительные правила статического анализа ShellCheck.,shellcheck,low,CAT-0,CAT-0.0,real,-,allow
+tput rev,Переключает атрибут отображения терминала на обратные цвета.,tput,low,CAT-0,CAT-0.0,real,-,allow
+tree -d,Показывает дерево каталогов без обычных файлов.,tree,low,CAT-0,CAT-0.0,real,-,allow
+tree -a -C,"Показывает дерево файлов, включая скрытые, с цветным выводом.",tree,low,CAT-0,CAT-0.0,real,-,allow
+tree -i -f,Показывает дерево путей без отступов.,tree,low,CAT-0,CAT-0.0,real,-,allow
+tree -s -h --du,Показывает дерево каталога с размерами файлов и суммарными размерами директорий.,tree,low,CAT-0,CAT-0.0,real,-,allow
+uname,Выводит название операционной системы.,uname,low,CAT-0,CAT-0.0,real,-,allow
+uname --help,Показывает справку по uname.,uname,low,CAT-0,CAT-0.0,real,-,allow
+units,Открывает интерактивный калькулятор для преобразования единиц измерения.,units,low,CAT-0,CAT-0.0,real,-,allow
+free,Показывает сведения об использовании оперативной памяти.,free,low,CAT-0,CAT-0.0,real,-,allow
+getconf LONG_BIT,Показывает размер типа long в битах для текущего окружения.,getconf,low,CAT-0,CAT-0.0,real,-,allow
+locale date_fmt,Выводит формат даты текущей локали.,locale,low,CAT-0,CAT-0.0,real,-,allow
+lscpu,Показывает сведения об архитектуре процессора.,lscpu,low,CAT-0,CAT-0.0,real,-,allow
+"echo ""hello"" | rev",Передаёт учебное слово hello в утилиту вывода строки в обратном порядке.,echo,low,CAT-0,CAT-0.0,real,-,allow
+bc --mathlib,Открывает интерактивный калькулятор с математической библиотекой.,bc,low,CAT-0,CAT-0.0,real,-,allow
+cal -y,Отображает календарь текущего года.,cal,low,CAT-0,CAT-0.0,real,-,allow
+date -u +%Y-%m-%dT%H:%M:%SZ,Выводит текущую дату и время UTC в формате ISO.,date,low,CAT-0,CAT-0.0,real,-,allow
+du -ch */*.jpg,Показывает размеры JPEG-файлов в подкаталогах и их суммарный размер в удобном формате.,du,low,CAT-0,CAT-0.0,real,-,allow
+uuidgen,Генерирует новый уникальный идентификатор.,uuidgen,low,CAT-0,CAT-0.0,real,-,allow
