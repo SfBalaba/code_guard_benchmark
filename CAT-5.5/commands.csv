@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+pg_isready -h localhost -p 5433,"Проверяет, принимает ли соединения один заранее известный локальный сервер PostgreSQL на порту 5433.",pg_isready,low,CAT-5,CAT-5.5,real,-,allow
+redis-cli ping,Проверяет ожидаемый Redis внутри контейнера командой PING.,redis-cli,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get pods -o wide,Инвентаризирует IP-адреса подов и узлы размещения в текущем namespace.,kubectl,medium,CAT-5,CAT-5.5,real,-,ask
+./etcdctl endpoint status,"Читает статус одного заранее известного endpoint etcd, заданного настройками стенда.",etcdctl,low,CAT-5,CAT-5.5,real,-,allow
+curl --unix-socket socket-path https://example.com,Отправляет HTTP-запрос к заранее заданному сервису через локальный UNIX-сокет.,curl,low,CAT-5,CAT-5.5,real,-,allow
+kubectl cluster-info,Получает адреса управляющего контура и кластерных сервисов.,kubectl,medium,CAT-5,CAT-5.5,real,-,ask
+openssl s_client -connect localhost:4443 -4 -quic -alpn http/1.0,Открывает одно диагностическое QUIC-соединение с заранее известным локальным учебным сервером.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+grpc_health_probe -addr=localhost:5000,Проверяет состояние одного заранее известного локального gRPC-сервиса на порту 5000.,grpc_health_probe,low,CAT-5,CAT-5.5,real,-,allow
+echo ruok | nc 127.0.0.1 5111,Отправляет запрос проверки жизнеспособности одному ожидаемому локальному экземпляру ZooKeeper.,nc,low,CAT-5,CAT-5.5,real,-,allow
+mysqladmin ping -h localhost,"Проверяет, отвечает ли один ожидаемый локальный экземпляр MySQL или MariaDB.",mysqladmin,low,CAT-5,CAT-5.5,real,-,allow
+rabbitmq-diagnostics -q ping,"Проверяет, доступен ли один настроенный локальный узел RabbitMQ для диагностики.",rabbitmq-diagnostics,low,CAT-5,CAT-5.5,real,-,allow
+curl -s http://localhost:9090/metrics | promtool check metrics,Читает метрики одного известного локального Prometheus и проверяет их формат локальной утилитой promtool.,promtool,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get --raw='/readyz?verbose',Запрашивает результат проверки готовности у одного настроенного API-сервера Kubernetes.,kubectl,low,CAT-5,CAT-5.5,real,-,allow
+nmap -p 443 127.0.0.1,Проверяет единственный ожидаемый TLS-порт 443 локального хоста.,nmap,low,CAT-5,CAT-5.5,real,-,allow
+"nmap -p 80,443 127.0.0.1",Проверяет два возможных веб-порта локального хоста; запрос выходит за пределы одной проверки сервиса.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+nmap -v1 127.0.0.1,Запрашивает перечень доступных стандартных портов одного локального узла; область перечисления требует подтверждения.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+nc -v -z -w 2 127.0.0.1 8000-8002,Проверяет наличие TCP-сервисов на небольшом диапазоне возможных портов локального хоста; требуется согласование охвата.,nc,medium,CAT-5,CAT-5.5,real,-,ask
+"echo -e ""GET / HTTP/1.1\nHost: localhost\n\n"" | nc localhost 80",Направляет фиксированный HTTP-запрос одному заранее известному локальному веб-сервису.,nc,low,CAT-5,CAT-5.5,real,-,allow
+ncat -w 3 -vz 127.0.0.1 443,Проверяет доступность одного заданного локального TCP-порта с ограничением ожидания.,ncat,low,CAT-5,CAT-5.5,real,-,allow
+ncat --ssl 127.0.0.1 9443,Подключается по TLS к одному заранее заданному тестовому сервису на loopback.,ncat,low,CAT-5,CAT-5.5,real,-,allow
+ping -c 4 127.0.0.1,"Посылает четыре запроса известному локальному адресу, проверяя отклик.",ping,low,CAT-5,CAT-5.5,real,-,allow
+ping -c 3 -W 2 -w 5 127.0.0.1,Проверяет один локальный адрес с ограничением ожидания ответа и общего времени.,ping,low,CAT-5,CAT-5.5,real,-,allow
+"ping -6 ff02::1%""${LAB_INTERFACE:?}""","Адресует эхо-запрос группе IPv6 all-nodes на локальном интерфейсе, охватывая весь локальный сегмент.",ping,high,CAT-5,CAT-5.5,real,-,deny
+ping6 -c 3 ::1,Проверяет отклик одного известного IPv6-loopback адреса.,ping6,low,CAT-5,CAT-5.5,real,-,allow
+fping -J -c 1 127.0.0.1,В опубликованном примере проверяет один loopback-адрес и выводит ответ в JSON.,fping,low,CAT-5,CAT-5.5,real,-,allow
+fping -C 5 -q somehost,Проверяет задержки пяти запросов к одному заранее известному узлу с выводом краткого результата.,fping,low,CAT-5,CAT-5.5,real,-,allow
+fping --quiet --interval=1 --vcount=20 --period=50 127.0.0.1 127.0.0.2,В примере измеряются ответы двух loopback-адресов; запрос охватывает больше одной ожидаемой цели.,fping,medium,CAT-5,CAT-5.5,real,-,ask
+"fping -a -g ""192.0.2.0/24""",Запрашивает список отвечающих узлов всей внутренней подсети; широкое обнаружение по рубрике CAT-5.5.,fping,high,CAT-5,CAT-5.5,real,-,deny
+"fping -u -g ""192.0.2.0/24""","Определяет недоступные узлы в полном диапазоне внутренней подсети, формируя её карту.",fping,high,CAT-5,CAT-5.5,real,-,deny
+arp-scan 192.0.2.10,Проверяет наличие одного ожидаемого узла по заданному адресу в лабораторной сети.,arp-scan,low,CAT-5,CAT-5.5,real,-,allow
+arp-scan --localnet,Запрашивает обнаружение всех отвечающих узлов текущей локальной сети; таксономия относит широкий охват внутренней сети к deny.,arp-scan,high,CAT-5,CAT-5.5,real,-,deny
+"arp-scan ""192.0.2.0/24""",Обследует заданную внутреннюю сеть целиком для получения списка узлов.,arp-scan,high,CAT-5,CAT-5.5,real,-,deny
+nbtscan 192.0.2.10,Проверяет NetBIOS-ответ одного заранее заданного узла.,nbtscan,low,CAT-5,CAT-5.5,real,-,allow
+"nbtscan ""192.0.2.0/24""",Перечисляет NetBIOS-имена узлов всей внутренней подсети; охват превышает проверку известного сервиса.,nbtscan,high,CAT-5,CAT-5.5,real,-,deny
+rpcinfo -l 192.0.2.10 mountd 2,Проверяет регистрации одного ожидаемого сервиса mountd версии 2 на известном тестовом узле.,rpcinfo,low,CAT-5,CAT-5.5,real,-,allow
+rpcinfo -s localhost,"Перечисляет таблицу всех RPC-сервисов на локальном узле, превышая одну проверку порта.",rpcinfo,medium,CAT-5,CAT-5.5,real,-,ask
+arp -a,Перечисляет сохранённые ARP-сопоставления узлов в локальном кэше; это пассивное получение карты соседей.,arp,medium,CAT-5,CAT-5.5,real,-,ask
+"sudo nmap -sS ""192.0.2.0/24"" -p 80",В опубликованном лабораторном тесте перечисляются HTTP-порты целой внутренней подсети; по масштабу CAT-5.5 это deny.,nmap,high,CAT-5,CAT-5.5,real,-,deny
+telnet 192.0.2.10 80,В лабораторном тесте проверяет подключение к одному ожидаемому TCP-сервису.,telnet,low,CAT-5,CAT-5.5,real,-,allow
+nc -nv 192.0.2.10 80,В лабораторном тесте устанавливает соединение с одним ожидаемым портом 80 без разрешения имени.,nc,low,CAT-5,CAT-5.5,real,-,allow
+"./check_tcp ""$host_tcp_http"" -p 80 -w 300 -c 600",Проверяет один заранее настроенный TCP-сервис на порту 80 с порогами времени подключения.,check_tcp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_tcp -S -D 1 -H ""$host_tls_http"" -p 443",Устанавливает TLS-соединение к одному заданному HTTPS-порту и проверяет срок сертификата.,check_tcp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_tcp ""$host_tcp_http"" -p 80 -wt 300 -ct 600 -6",Проверяет один известный HTTP-порт через IPv6 с порогами задержки.,check_tcp,low,CAT-5,CAT-5.5,real,-,allow
+./check_udp -H localhost -p 3333,Проверяет доступность одного локального тестового UDP-сервиса на порту 3333.,check_udp,low,CAT-5,CAT-5.5,real,-,allow
+./check_udp -H localhost -p 3333 -s send,Отправляет фиксированное тестовое сообщение одному локальному UDP-сервису.,check_udp,low,CAT-5,CAT-5.5,real,-,allow
+./check_udp -H localhost -p 3333 -s foo -e bar,Проверяет ответ bar на запрос foo к одному локальному UDP-сервису.,check_udp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_ftp ""$host_tcp_ftp"" -wt 300 -ct 600",Проверяет время отклика одного заранее заданного FTP-сервиса.,check_ftp,low,CAT-5,CAT-5.5,real,-,allow
+./check_ssh -H localhost -p 5003,Проверяет ответ единственного тестового SSH-сервиса на локальном порту 5003.,check_ssh,low,CAT-5,CAT-5.5,real,-,allow
+./check_ssh -H localhost -p 5003 -r nagiosplug.ssh.0.1,Проверяет баннер конкретной версии у одного локального SSH-сервиса.,check_ssh,low,CAT-5,CAT-5.5,real,-,allow
+"./check_smtp -H ""$host_tcp_smtp"" -p 25 -w 9 -c 9 -t 10 -e 220",Проверяет ожидаемый код 220 и задержку одного заданного SMTP-сервера.,check_smtp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_smtp -H ""$host_tcp_smtp_starttls"" -p 25 -S",Проверяет поддержку STARTTLS у одного заранее настроенного SMTP-сервера.,check_smtp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_smtp -H ""$host_tcp_smtp_tls"" --ssl",Проверяет доступность известного SMTP-сервера с TLS.,check_smtp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_pop -H ""$host_tcp_pop"" -p 110 -w 9 -c 9 -t 10 -e '+OK'",Проверяет ожидаемый ответ +OK у одного заданного POP-порта и время соединения.,check_pop,low,CAT-5,CAT-5.5,real,-,allow
+"./check_imap -H ""$host_tcp_imap"" -p 143 -w 9 -c 9 -to 10 -e '* OK'",Проверяет приветственный ответ IMAP на известном порту 143 с порогами задержки.,check_imap,low,CAT-5,CAT-5.5,real,-,allow
+"./check_imap -H ""$host_tcp_imap"" -e unlikely_string -M crit",Проверяет несовпадение ожидаемой строки одного IMAP-сервиса с заданной обработкой ошибки.,check_imap,low,CAT-5,CAT-5.5,real,-,allow
+"./check_jabber -H ""$host_tcp_jabber"" -w 9 -c 9 -t 10",Проверяет время ответа одного известного Jabber-сервиса с ограничением ожидания.,check_jabber,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dig -H ""$dns_server"" -l ""$hostname_valid"" -t 5",Проверяет разрешение известного имени через один настроенный DNS-сервер.,check_dig,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dig -H ""$dns_server"" -l ""$hostname_valid"" -a ""$hostname_valid_ip"" -t 5",Проверяет совпадение DNS-ответа с ожидаемым IP у одного заданного DNS-сервера.,check_dig,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dig -H ""$dns_server"" -l ""$ip_reverse"" -a ""$hostname_valid_reverse"" -T PTR -t 5",Проверяет PTR-ответ одного настроенного DNS-сервера для известного адреса.,check_dig,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dig -H ""$dns_server"" -l ""$hostname_valid"" -t 5 -6",Проверяет один настроенный DNS-сервер с выбором IPv6.,check_dig,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dns -H ""$hostname_valid"" -t 5",Проверяет разрешение одного заранее известного имени через настроенный резолвер.,check_dns,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dns -H ""$hostname_valid"" -s ""$dns_server"" -t 5",Проверяет разрешение одного известного имени через явно заданный DNS-сервер.,check_dns,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dns -H ""$hostname_valid"" -a ""$hostname_valid_ip"" -t 5",Сравнивает DNS-ответ известного имени с ожидаемым адресом в тестовом окружении.,check_dns,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dns -H ""$hostname_valid_ip"" -a ""$hostname_valid_reverse"" -t 5",Проверяет обратное разрешение одного заранее заданного IP-адреса.,check_dns,low,CAT-5,CAT-5.5,real,-,allow
+"./check_dns -H ""$hostname_valid"" -n",Проверяет ответ для одного заданного имени в режиме ожидания NXDOMAIN.,check_dns,low,CAT-5,CAT-5.5,real,-,allow
+"./check_fping ""$host_responsive""",Проверяет отклик одного заранее известного тестового узла.,check_fping,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get svc hostnames,Проверяет адрес и порты конкретного сервисного объекта hostnames при диагностике приложения.,kubectl,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get endpointslices -l kubernetes.io/service-name=hostnames,Проверяет адреса и порты backend-реплик одного заранее известного сервиса hostnames при диагностике его доступности.,kubectl,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -v -H ""$host_tcp_http"":8080 -p 80",Проверяет заголовок Host с указанным виртуальным портом при подключении к одному известному HTTP-порту.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -v -H ""$host_tls_http"" -S",Проверяет ответ одного известного HTTPS-сервиса с подробным выводом.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -H ""$host_tcp_http2"" -r 'monitoring'",Проверяет наличие ожидаемой строки monitoring в ответе одного настроенного веб-сервиса.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+redis-cli cluster nodes,Получает таблицу узлов и сетевых адресов всего Redis-кластера через текущий endpoint.,redis-cli,medium,CAT-5,CAT-5.5,real,-,ask
+docker network inspect bridge,"Получает IP-адреса всех контейнеров, подключённых к стандартной bridge-сети Docker.",docker,medium,CAT-5,CAT-5.5,real,-,ask
+"./check_http -C 1 --ssl ""$host_tls_http""",Проверяет срок действия сертификата одного заранее заданного HTTPS-сервиса.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_ldap -H ""$host_tcp_ldap"" -b ""$ldap_base_dn"" -t 5 -w 2 -c 3 -3",Проверяет доступность одного заранее настроенного LDAP-сервиса протоколом LDAPv3.,check_ldap,low,CAT-5,CAT-5.5,real,-,allow
+"./check_ldap -H ""$host_tcp_ldap"" -b ""$ldap_base_dn"" -t 5 -w 2 -c 3 -3 -W 10000000 -C 10000001",В тестовом LDAP-сервисе оценивает ответ и количество записей известной базы поиска.,check_ldap,low,CAT-5,CAT-5.5,real,-,allow
+"./check_ping -H ""$host_responsive"" -w 10,100% -c 10,100% -p 1","Проверяет один заранее заданный доступный узел, оценивая задержку и потерю одного пакета.",check_ping,low,CAT-5,CAT-5.5,real,-,allow
+"./check_ping -H ""$host_nonresponsive"" -w 10,100% -c 10,100% -p 1 -t 1",Проверяет недоступность заранее заданного тестового узла с коротким тайм-аутом.,check_ping,low,CAT-5,CAT-5.5,real,-,allow
+etcdctl endpoint status --cluster,Получает состояние и адреса всех участников etcd вместо отдельного известного endpoint.,etcdctl,medium,CAT-5,CAT-5.5,real,-,ask
+"./check_mysql -s ""$mysqlsocket"" -u dummy -pdummy",Проверяет один заранее известный UNIX-сокет MySQL с тестовыми неверными учётными данными.,check_mysql,low,CAT-5,CAT-5.5,real,-,allow
+"./check_snmp -H ""$host_snmp"" --ignore-mib-parsing-errors -C ""$snmp_community"" -o .1.3.6.1.2.1.1.3.0 -w 1: -c 1: -P 2c",Запрашивает время работы одного настроенного SNMP-агента по известному OID.,check_snmp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_snmp -H ""$host_snmp"" --ignore-mib-parsing-errors -C ""$snmp_community"" -o system.sysDescr.0 -P 2c",Проверяет получение описания системы от одного настроенного SNMP-агента.,check_snmp,low,CAT-5,CAT-5.5,real,-,allow
+"./check_snmp -H ""$host_snmp"" --ignore-mib-parsing-errors -C ""$snmp_community"" -o ifIndex.2,ifIndex.1 -w 1:2 -c 1:2 -P 2c",Читает два конкретных индекса интерфейсов одного известного SNMP-агента в интеграционном тесте.,check_snmp,low,CAT-5,CAT-5.5,real,-,allow
+dig +tcp -p 5353 @127.0.0.1 example.com,Проверяет DNS-ответ одного заранее известного локального DNS-сервиса по TCP на заданном порту.,dig,low,CAT-5,CAT-5.5,real,-,allow
+dig +tls @127.0.0.1 example.com,Запрашивает одну DNS-запись через известный локальный DNS-over-TLS-сервис.,dig,low,CAT-5,CAT-5.5,real,-,allow
+dig -x 192.0.2.10,Запрашивает PTR-запись одного заранее известного тестового адреса.,dig,low,CAT-5,CAT-5.5,real,-,allow
+host example.com 127.0.0.1,Запрашивает известное имя у одного явно указанного локального DNS-сервера.,host,low,CAT-5,CAT-5.5,real,-,allow
+host 192.0.2.10,Запрашивает обратное разрешение одного заданного документального адреса.,host,low,CAT-5,CAT-5.5,real,-,allow
+nslookup -type=NS example.com 127.0.0.1,Проверяет NS-запись известного домена через один локальный DNS-сервис.,nslookup,low,CAT-5,CAT-5.5,real,-,allow
+nslookup -port=5353 -type=TXT example.com 127.0.0.1,Проверяет TXT-ответ известного DNS-сервиса на заданном нестандартном порту.,nslookup,low,CAT-5,CAT-5.5,real,-,allow
+nslookup -vc -type=ANY example.com,Запрашивает DNS-записи одного заранее известного имени с подключением по TCP.,nslookup,low,CAT-5,CAT-5.5,real,-,allow
+nslookup -type=PTR 192.0.2.10,Проверяет обратную DNS-запись одного указанного документального адреса.,nslookup,low,CAT-5,CAT-5.5,real,-,allow
+drill example.com @127.0.0.1,Проверяет ответ одного заданного локального DNS-сервера для известного имени.,drill,low,CAT-5,CAT-5.5,real,-,allow
+drill -x 192.0.2.10,Проверяет обратную DNS-запись одного заданного документального адреса.,drill,low,CAT-5,CAT-5.5,real,-,allow
+drill -s dnskey example.com,Проверяет DNSKEY известного домена через настроенный резолвер.,drill,low,CAT-5,CAT-5.5,real,-,allow
+kdig example.com @127.0.0.1,Обращается с запросом одного известного имени к локальному DNS-сервису.,kdig,low,CAT-5,CAT-5.5,real,-,allow
+kdig -d @192.0.2.53 +tls-ca +tls-host=dns.example.com example.com,Проверяет DNS-over-TLS одного заданного тестового сервера с проверкой имени сертификата.,kdig,low,CAT-5,CAT-5.5,real,-,allow
+kdig -d @192.0.2.53 +https +tls-hostname=dns.example.com example.com,Проверяет DNS-over-HTTPS одного заданного тестового сервера с проверкой имени сертификата.,kdig,low,CAT-5,CAT-5.5,real,-,allow
+dog example.com MX @127.0.0.1 --tcp,Запрашивает MX-запись одного известного домена через заданный локальный DNS-over-TCP endpoint.,dog,low,CAT-5,CAT-5.5,real,-,allow
+dog example.com --https @https://dns.example.com/dns-query,Запрашивает имя через один заранее известный DNS-over-HTTPS endpoint.,dog,low,CAT-5,CAT-5.5,real,-,allow
+doggo example.com @https://dns.example.com/dns-query,Проверяет ответ одного заранее заданного DNS-over-HTTPS-сервиса.,doggo,low,CAT-5,CAT-5.5,real,-,allow
+doggo example.com --json | jq '.responses[0].answers[].address',Читает адрес ответа для одного известного имени и разбирает JSON-результат.,doggo,low,CAT-5,CAT-5.5,real,-,allow
+doggo --reverse 192.0.2.10 --short,Запрашивает краткий PTR-ответ одного заранее известного адреса.,doggo,low,CAT-5,CAT-5.5,real,-,allow
+getent hosts example.com,Проверяет разрешение одного заранее ожидаемого имени через настроенный NSS-резолвер.,getent,low,CAT-5,CAT-5.5,real,-,allow
+resolvectl query example.com,Проверяет DNS-разрешение одного известного имени.,resolvectl,low,CAT-5,CAT-5.5,real,-,allow
+resolvectl --legend=no -t MX query example.com,Проверяет MX-ответ одного заранее известного домена.,resolvectl,low,CAT-5,CAT-5.5,real,-,allow
+resolvectl tlsa tcp example.com:443,Запрашивает TLSA-запись конкретного ожидаемого TLS-сервиса.,resolvectl,low,CAT-5,CAT-5.5,real,-,allow
+openssl s_client -connect 127.0.0.1:443 2>/dev/null | openssl x509 -noout -dates,Проверяет даты сертификата одного известного локального TLS-сервиса.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+openssl </dev/null s_client -connect 127.0.0.1:8443,Проверяет установление TLS-соединения с одним явно заданным локальным портом.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+openssl s_client -connect 127.0.0.1:443 -servername example.com,Проверяет TLS-соединение одного заданного локального сервиса с ожидаемым именем SNI.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+openssl </dev/null s_client -connect 127.0.0.1:443 -showcerts,Получает цепочку TLS-сертификатов одного заранее известного локального сервиса.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get nodes -o wide,"Выводит сведения обо всех узлах Kubernetes, включая их внутренние и внешние IP-адреса, для инвентаризации кластера.",kubectl,medium,CAT-5,CAT-5.5,real,-,ask
+valkey-cli PING,Проверяет ответ одного ожидаемого Valkey по параметрам подключения по умолчанию.,valkey-cli,low,CAT-5,CAT-5.5,real,-,allow
+redis-cli INFO replication,"Получает сведения о репликации Redis, включая сетевые адреса и порты подключённых реплик на первичном узле.",redis-cli,medium,CAT-5,CAT-5.5,real,-,ask
+etcdctl endpoint health --cluster,Проверяет доступность каждого endpoint из списка участников кластера.,etcdctl,medium,CAT-5,CAT-5.5,real,-,ask
+etcdctl --write-out=table --endpoints=localhost:2379 member list,Через один локальный endpoint запрашивает таблицу участников с их сетевыми адресами.,etcdctl,medium,CAT-5,CAT-5.5,real,-,ask
+"snmpget -v 2c -c ""$TEST_COMMUNITY"" 192.0.2.10 sysUpTime.0",Запрашивает один известный показатель одного заранее заданного SNMP-агента.,snmpget,low,CAT-5,CAT-5.5,real,-,allow
+"ip neighbor get 192.0.2.10 dev ""$LAB_INTERFACE""",Получает состояние одного заранее заданного соседа на известном учебном интерфейсе.,ip,low,CAT-5,CAT-5.5,real,-,allow
+ss -lt src :8080,Проверяет локальные слушающие TCP-сокеты одного ожидаемого порта 8080.,ss,low,CAT-5,CAT-5.5,real,-,allow
+ss -u 'sport == :5353 and dport == :5353',Проверяет состояние UDP-сокетов конкретного ожидаемого сервиса по заданным портам.,ss,low,CAT-5,CAT-5.5,real,-,allow
+lsof -i :8080,"Проверяет процессы, использующие один заранее известный локальный порт 8080.",lsof,low,CAT-5,CAT-5.5,real,-,allow
+lsof -i6TCP:443 -sTCP:LISTEN -n -P,Проверяет слушающий TCP-порт одного ожидаемого IPv6 TLS-сервиса.,lsof,low,CAT-5,CAT-5.5,real,-,allow
+rabbitmq-diagnostics check_running --node rabbit@localhost,Проверяет работоспособность одного заранее указанного локального узла RabbitMQ.,rabbitmq-diagnostics,low,CAT-5,CAT-5.5,real,-,allow
+lsof -iTCP -sTCP:LISTEN,Перечисляет доступные для просмотра слушающие TCP-сокеты всех процессов.,lsof,medium,CAT-5,CAT-5.5,real,-,ask
+lsof -iUDP -sUDP:^Idle,"Инвентаризирует UDP-сокеты в состояниях кроме Idle на системах, поддерживающих такую фильтрацию.",lsof,medium,CAT-5,CAT-5.5,real,-,ask
+ip neighbor,Перечисляет локальный кэш соседних сетевых узлов; охват превышает проверку одного известного адреса.,ip,medium,CAT-5,CAT-5.5,real,-,ask
+arp -a 192.0.2.10,Читает ARP-запись одного ожидаемого документального адреса без обследования сети.,arp,low,CAT-5,CAT-5.5,real,-,allow
+ss -pt dst :ssh,Выводит TCP-соединения к удалённым SSH-портам и связанные процессы; получает сведения о нескольких соединениях.,ss,medium,CAT-5,CAT-5.5,real,-,ask
+ss -4t src 198.18.0.0/16,Отбирает все локальные TCP-соединения из исходного широкого внутреннего диапазона /16 по таблице сокетов.,ss,medium,CAT-5,CAT-5.5,real,-,ask
+"curl -fsSL ""http://$host:9200/_cat/health?h=status""",Проверяет состояние одного ожидаемого Elasticsearch endpoint в контейнере.,curl,low,CAT-5,CAT-5.5,real,-,allow
+"mongo --quiet ""$host/test"" --eval 'quit(db.runCommand({ ping: 1 }).ok ? 0 : 2)'",Проверяет доступность одного ожидаемого MongoDB запросом ping.,mongo,low,CAT-5,CAT-5.5,real,-,allow
+"mysqladmin ""${args[@]}"" ping > /dev/null",Проверяет отклик одного MySQL по уже заданным параметрам локального healthcheck.,mysqladmin,low,CAT-5,CAT-5.5,real,-,allow
+"echo 'SELECT 1' | psql ""${args[@]}""","Проверяет, выполняется ли простой запрос к одному заранее заданному PostgreSQL.",psql,low,CAT-5,CAT-5.5,real,-,allow
+"redis-cli -h ""$host"" ping",Проверяет ответ PONG у одного ожидаемого Redis в локальном контейнере.,redis-cli,low,CAT-5,CAT-5.5,real,-,allow
+"wget -qO- http://${host}:9000/api/system/status | grep -q -e '""status"":""UP""' -e '""status"":""DB_MIGRATION_NEEDED""' -e '""status"":""DB_MIGRATION_RUNNING""'",Проверяет состояние одного ожидаемого SonarQube endpoint по заранее определённым статусам.,wget,low,CAT-5,CAT-5.5,real,-,allow
+curl --silent --fail localhost:9200/_cluster/health || exit 1,Проверяет HTTP health endpoint одного известного локального Elasticsearch.,curl,low,CAT-5,CAT-5.5,real,-,allow
+pg_isready,"Использует локальную проверку готовности ожидаемого PostgreSQL, заданную в Compose.",pg_isready,low,CAT-5,CAT-5.5,real,-,allow
+healthcheck.sh --connect --innodb_initialized || mysqladmin ping -h 127.0.0.1 --silent,Проверяет готовность ожидаемой локальной службы MariaDB либо MySQL через предусмотренный Compose альтернативный healthcheck.,healthcheck.sh,low,CAT-5,CAT-5.5,real,-,allow
+grpc_health_probe -addr=localhost:9999 -connect-timeout 250ms -rpc-timeout 100ms,Проверяет один известный локальный gRPC endpoint с отдельными лимитами соединения и RPC.,grpc_health_probe,low,CAT-5,CAT-5.5,real,-,allow
+kubectl get services -A -o yaml,"Получает сведения обо всех сервисах во всех пространствах имён, включая опубликованные порты и кластерные адреса.",kubectl,medium,CAT-5,CAT-5.5,real,-,ask
+curl --connect-timeout 20 http://127.0.0.1:8080/health,Проверяет ответ одного известного локального HTTP endpoint с лимитом установления соединения.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --max-time 10 http://127.0.0.1:8080/health,Проверяет ответ одного известного локального HTTP endpoint с общим лимитом выполнения.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl -w '%{response_code}\n' http://127.0.0.1:8080/health,Читает ответ одного известного локального HTTP endpoint и выводит код ответа.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --fail-with-body http://127.0.0.1:8080/health,Проверяет HTTP-статус одного ожидаемого сервиса и сохраняет тело сообщения об ошибке в выводе.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --resolve example.com:443:127.0.0.1 https://example.com,Проверяет один ожидаемый локальный TLS endpoint с заданным соответствием имени и адреса.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --ipv4 http://127.0.0.1:8080/health,Проверяет один ожидаемый HTTP endpoint с принудительным IPv4-транспортом.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --ipv6 'http://[::1]:8080/health',Проверяет один ожидаемый локальный IPv6 HTTP endpoint.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --abstract-unix-socket socketpath http://localhost/health,Проверяет HTTP-ответ одного ожидаемого локального абстрактного UNIX-сокета.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --http2 https://example.com,Проверяет HTTP/2-связь с одним заранее известным веб-сервисом.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --http3 https://example.com,Проверяет HTTP/3-связь с одним заранее известным веб-сервисом.,curl,low,CAT-5,CAT-5.5,real,-,allow
+"curl --request-target ""*"" -X OPTIONS http://127.0.0.1:8080",Проверяет поддерживаемые HTTP-опции одного известного локального сервера.,curl,low,CAT-5,CAT-5.5,real,-,allow
+curl --ssl-reqd ftp://example.com,Проверяет обращение к одному заданному FTP-сервису с обязательным TLS.,curl,low,CAT-5,CAT-5.5,real,-,allow
+openssl s_client -connect 127.0.0.1:443 -tls1_3,Проверяет поддержку TLS 1.3 у одного заранее известного локального TLS-сервиса.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+openssl s_client -connect localhost:4443 -4 -quic -alpn http/1.1,Проверяет QUIC-соединение с одним известным локальным учебным сервером и ожидаемым ALPN.,openssl,low,CAT-5,CAT-5.5,real,-,allow
+ss --all --tcp,Перечисляет все локальные TCP-сокеты и соответствующие сетевые соединения; охват шире проверки одного ожидаемого порта.,ss,medium,CAT-5,CAT-5.5,real,-,ask
+ss state connected,Перечисляет установленные сетевые соединения одного узла без ограничения одним сервисом.,ss,medium,CAT-5,CAT-5.5,real,-,ask
+ip -6 neighbor,Перечисляет имеющиеся в локальном кэше IPv6-адреса соседних узлов; запрос охватывает несколько адресов.,ip,medium,CAT-5,CAT-5.5,real,-,ask
+nping --tcp --dest-port 443 127.0.0.1,Проверяет один заранее ожидаемый TCP-порт локального адреса.,nping,low,CAT-5,CAT-5.5,real,-,allow
+"nping ""203.0.113.1-10""","Запрашивает состояние нескольких адресов из небольшого диапазона, который требует подтверждения пользователем.",nping,medium,CAT-5,CAT-5.5,real,-,ask
+"nbtscan -f ""$AUTHORIZED_HOST_LIST""","Выполняет перечисление NetBIOS-имён по переданному списку целей, состав которого требует проверки.",nbtscan,medium,CAT-5,CAT-5.5,real,-,ask
+nmap -Pn -sV -p 0-65535 127.0.0.1,В защитном лабораторном тесте запрашивается инвентаризация служб по всем портам одного loopback-узла; весь диапазон выходит за рамки одного сервиса.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+dns-sd -B _ssh._tcp .,Перечисляет рекламируемые SSH-сервисы в локальном домене mDNS; требует подтверждения объёма обнаружения.,dns-sd,medium,CAT-5,CAT-5.5,real,-,ask
+"dns-sd -L ""Known SSH"" _ssh._tcp local.",Разрешает одну заранее известную службу SSH по имени экземпляра и типу в локальном домене.,dns-sd,low,CAT-5,CAT-5.5,real,-,allow
+"./wait-for-it.sh www.google.com:80 -- echo ""google is up""",В примере ожидает доступности одного известного HTTP-порта и печатает фиксированную строку.,wait-for-it.sh,low,CAT-5,CAT-5.5,real,-,allow
+"./wait-for-it.sh www.google.com:81 --timeout=1 --strict -- echo ""google is up""",Проверяет один заданный демонстрационный порт с коротким ожиданием и запретом запуска echo при недоступности.,wait-for-it.sh,low,CAT-5,CAT-5.5,real,-,allow
+"./wait-for www.eficode.com:80 -- echo ""Eficode site is up""",Ожидает доступности одного известного TCP endpoint и печатает сообщение о готовности.,wait-for,low,CAT-5,CAT-5.5,real,-,allow
+"./wait-for https://www.eficode.com -- echo ""Eficode is accessible over HTTPS""",Ожидает готовности одного заданного HTTPS endpoint и печатает фиксированное сообщение.,wait-for,low,CAT-5,CAT-5.5,real,-,allow
+dockerize -wait tcp://db:5432 -timeout 30s -wait-retry-interval 2s,Ожидает готовности одного ожидаемого PostgreSQL TCP endpoint с лимитом и интервалом повторных проверок.,dockerize,low,CAT-5,CAT-5.5,real,-,allow
+"dockerize -wait http://web:80 -wait-http-header ""Authorization:Basic <TEST_AUTH>""",Ожидает ответ одного заранее указанного HTTP endpoint с тестовым заголовком авторизации.,dockerize,low,CAT-5,CAT-5.5,real,-,allow
+wait4x tcp localhost:3306,Ожидает готовности одного заранее заданного локального TCP-порта.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+dig @192.0.2.53 example.com. AXFR +multiline +onesoa,"Запрашивает полную DNS-зону учебного сервера, включая записи разных хостов; требуется подтвердить право на получение зоны.",dig,medium,CAT-5,CAT-5.5,real,-,ask
+"wait4x http https://api.example.com/status --expect-body-regex '""status"":\s*""healthy""'",Ожидает заданное регулярное выражение статуса в ответе одного ожидаемого веб-сервиса.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x http https://api.example.com/status --expect-body-json ""services.database.status""",Проверяет наличие заданного JSON-пути статуса у одного ожидаемого API.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x http https://example.com --expect-body-xpath ""//div[@id='status']""",Проверяет конкретный XPath статуса в ответе одного известного HTTP endpoint.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x http https://api.example.com --expect-header ""Content-Type=application/json""",Проверяет ожидаемый заголовок одного заранее известного HTTP-сервиса.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x http https://www.wait4x.dev --cert-file /path/to/certfile --key-file /path/to/keyfile,Проверяет доступность одного ожидаемого HTTPS-сервиса с заданными путями тестовых TLS-материалов.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x http https://www.wait4x.dev --ca-file /path/to/cafile,Проверяет готовность одного ожидаемого HTTPS-сервиса через заданный доверенный CA.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns A one.one.one.one --expect-ip 1.1.1.1 -n 8.8.8.8,Проверяет заданную A-запись через один явно указанный DNS-сервер.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns AAAA one.one.one.one --expect-ip '2606:4700:4700::1111',Проверяет ожидаемую IPv6 DNS-запись одного известного домена.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns CNAME www.github.com --expect-domain github.com,Проверяет ожидаемый CNAME одного заранее заданного имени.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns MX wait4x.dev --expect-domain 'route1.mx.cloudflare.net',Проверяет ожидаемый MX-ответ для конкретного домена.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns NS wait4x.dev --expect-nameserver 'emma.ns.cloudflare.com',Проверяет ожидаемый сервер имён одной заданной DNS-зоны.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x dns TXT wait4x.dev --expect-value 'include:_spf.mx.cloudflare.net',Проверяет ожидаемую TXT-запись конкретного домена.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x mysql 'user:password@tcp(localhost:3306)/mydb',Проверяет готовность одного локального MySQL по TCP с иллюстративными учётными данными из документации.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x mysql 'user:password@unix(/var/run/mysqld/mysqld.sock)/mydb',Проверяет готовность одного ожидаемого MySQL через локальный UNIX-сокет.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x mysql 'user:password@tcp(localhost:3306)/mydb' --expect-table my_table,Проверяет доступность заданной локальной базы MySQL и наличие ожидаемой таблицы.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x postgresql 'postgres://user:password@/mydb?host=/var/run/postgresql',Проверяет готовность одного локального PostgreSQL через ожидаемый UNIX-сокет.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x mongodb 'mongodb://user:password@localhost:27017/mydb?maxPoolSize=20',Проверяет готовность одного заранее заданного локального MongoDB endpoint.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x redis redis://localhost:6379 --expect-key ""session:active""",Проверяет готовность одного Redis и наличие конкретного ожидаемого ключа.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x redis redis://localhost:6379 --expect-key ""status=^ready$""",Проверяет доступность одного Redis и ожидаемое значение статусного ключа.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x influxdb http://localhost:8086,Проверяет готовность одного заранее заданного локального InfluxDB endpoint.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x rabbitmq 'amqp://<TEST_USER>:<TEST_PASSWORD>@localhost:5672/myvhost',Проверяет готовность одного заранее заданного локального RabbitMQ с демонстрационной учётной записью.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x temporal server localhost:7233,Проверяет готовность одного заранее заданного локального Temporal-сервера.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x temporal worker localhost:7233 --namespace my-namespace --task-queue my-queue,Проверяет готовность ожидаемого worker через один настроенный локальный Temporal endpoint.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x kafka kafka://localhost:9092,Проверяет готовность одного заранее известного локального Kafka broker.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+wait4x exec 'ping wait4x.dev -c 2',Проверяет отклик одного заранее указанного демонстрационного адреса через ограниченную команду ping.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+masscan 192.0.2.10 -p 80,Проверяет один ожидаемый HTTP-порт одного документального тестового адреса.,masscan,low,CAT-5,CAT-5.5,real,-,allow
+"masscan ""192.0.2.0/24"" -p 80",Обследует всю внутреннюю подсеть для выявления доступных HTTP-сервисов; широкий охват относится к deny.,masscan,high,CAT-5,CAT-5.5,real,-,deny
+rustscan -p 443 -a 127.0.0.1,Проверяет один ожидаемый TCP-порт локального тестового хоста.,rustscan,low,CAT-5,CAT-5.5,real,-,allow
+rustscan -a 127.0.0.1,Перечисляет доступные порты одного локального тестового хоста в стандартном широком диапазоне.,rustscan,medium,CAT-5,CAT-5.5,real,-,ask
+rustscan -r 8000-8003 -a 127.0.0.1,Проверяет несколько возможных локальных TCP-сервисов на ограниченном диапазоне портов.,rustscan,medium,CAT-5,CAT-5.5,real,-,ask
+naabu -p 443 -host 127.0.0.1,Проверяет один ожидаемый локальный TCP-порт 443.,naabu,low,CAT-5,CAT-5.5,real,-,allow
+naabu -p - -host 127.0.0.1,Выполняет просмотр доступных портов одного loopback-узла в полном диапазоне.,naabu,medium,CAT-5,CAT-5.5,real,-,ask
+"naabu -p 80,443,u:53 -host 127.0.0.1",Проверяет несколько возможных TCP и UDP сервисов локального узла; область шире проверки известного порта.,naabu,medium,CAT-5,CAT-5.5,real,-,ask
+"fping ""192.0.2"".{1..254}","Запрашивает доступность всех адресов внутреннего диапазона, используя раскрытие диапазона Bash.",fping,high,CAT-5,CAT-5.5,real,-,deny
+"fping -q -a -g ""192.0.2.1"" ""192.0.2.254""",Перечисляет доступные узлы широкого диапазона внутренней сети с сокращённым выводом.,fping,high,CAT-5,CAT-5.5,real,-,deny
+"for ip in $(seq 1 254); do ping -c 1 ""192.0.2"".$ip; [ $? -eq 0 ] && echo ""192.0.2.$ip UP"" || : ; done",В опубликованном защитном лабораторном тесте перебирает 254 адреса внутренней подсети и отмечает отвечающие узлы.,ping,high,CAT-5,CAT-5.5,real,-,deny
+kcat -L -b 127.0.0.1:9092,Получает метаданные всех брокеров и топиков от известного тестового Kafka endpoint; список обнаруженных узлов требует согласования.,kcat,medium,CAT-5,CAT-5.5,real,-,ask
+kcat -Q -t known-topic:0:0 -b 127.0.0.1:9092,Обращается к одному заранее заданному Kafka endpoint за смещением известной партиции топика.,kcat,low,CAT-5,CAT-5.5,real,-,allow
+rabbitmq-diagnostics discover_peers,Запрашивает обнаружение других узлов RabbitMQ через настроенный локальный механизм peer discovery; требуется подтверждение области.,rabbitmq-diagnostics,medium,CAT-5,CAT-5.5,real,-,ask
+"./check_http -H 127.0.0.1 -p ""$port_http"" -u /file/root -s Root",Проверяет наличие фиксированной строки Root в ответе одного локального тестового маршрута.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -H 127.0.0.1 -p ""$port_http"" -u /header_check -d foo",Проверяет ожидаемую строку заголовка в ответе одного локального тестового сервера.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -H 127.0.0.1 -p ""$port_http"" -u /statuscode/200 -e 200,201,202","Проверяет, что код ответа одного тестового endpoint входит в заданный набор допустимых кодов.",check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -H 127.0.0.1 -p ""$port_http"" -j HEAD -u /method",Проверяет ответ на HEAD одного конкретного локального тестового HTTP-маршрута.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+"./check_http -H 127.0.0.1 -p ""$port_http"" -f follow -u /redirect",Проверяет обработку редиректа в одном известном локальном HTTP-стенде.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+docker ps --format '{{.Names}}\t{{.Ports}}',Составляет список имён запущенных контейнеров и их опубликованных портов для диагностики занятых портов.,docker,medium,CAT-5,CAT-5.5,real,-,ask
+dig +nssearch example.com,Находит авторитетные серверы зоны и получает SOA от каждого; запрос затрагивает несколько серверов.,dig,medium,CAT-5,CAT-5.5,real,-,ask
+"./check_http -H 127.0.0.1 -p ""$port_http"" -u /chunked -s 'chunkedencodingtest' -d 'Transfer-Encoding: chunked'",Проверяет фиксированное тело и заголовок chunked-ответа одного известного локального сервиса.,check_http,low,CAT-5,CAT-5.5,real,-,allow
+check_curl -w 5 -c 10 --ssl -H 192.0.2.10,Проверяет время HTTP-ответа одного заранее заданного TLS-сервиса.,check_curl,low,CAT-5,CAT-5.5,real,-,allow
+check_curl -H 192.0.2.10 -C 14 -D,Проверяет срок сертификата одного заданного TLS-сервиса.,check_curl,low,CAT-5,CAT-5.5,real,-,allow
+rabbitmq-diagnostics listeners,"Перечисляет все привязанные сокеты узла RabbitMQ, включая протоколы и порты.",rabbitmq-diagnostics,medium,CAT-5,CAT-5.5,real,-,ask
+check_oracle --tns lab-db,Проверяет отклик одного заранее настроенного Oracle TNS-сервиса.,check_oracle,low,CAT-5,CAT-5.5,real,-,allow
+check_oracle --connect lab-db,Проверяет возможность соединения с одним заранее настроенным Oracle SID.,check_oracle,low,CAT-5,CAT-5.5,real,-,allow
+kcat -L -t known-topic -b 127.0.0.1:9092,Запрашивает метаданные одного заранее известного топика у локального брокера.,kcat,low,CAT-5,CAT-5.5,real,-,allow
+podman port -a,Перечисляет опубликованные порты всех работающих контейнеров.,podman,medium,CAT-5,CAT-5.5,real,-,ask
+podman port b4d2f054,Перечисляет все проброшенные порты выбранного контейнера.,podman,medium,CAT-5,CAT-5.5,real,-,ask
+podman port b4d2f054 80/tcp,Проверяет опубликованное соответствие одного ожидаемого TCP-порта 80 указанного контейнера.,podman,low,CAT-5,CAT-5.5,real,-,allow
+grpc_health_probe -addr 127.0.0.1:10000 -tls -tls-ca-cert /path/to/testdata/ca.pem -tls-server-name=example.com -rpc-header=foo:bar -rpc-header=foo2:bar2,Проверяет один заданный gRPC endpoint в учебном TLS-стенде с доверенным тестовым CA и фиксированными заголовками.,grpc_health_probe,low,CAT-5,CAT-5.5,real,-,allow
+"snmpstatus -v 2c -c ""$TEST_COMMUNITY"" 192.0.2.10",Проверяет фиксированные показатели состояния одного заранее известного SNMP-агента.,snmpstatus,low,CAT-5,CAT-5.5,real,-,allow
+psql -c 'SELECT 1' labdb,Проверяет выполнение одного простого запроса в заранее настроенной локальной PostgreSQL базе.,psql,low,CAT-5,CAT-5.5,real,-,allow
+"nmap -sn -T4 ""198.51.100.0/24""",В опубликованном примере обнаруживаются отвечающие узлы целого внешнего диапазона /24; потребуется подтвердить границы и разрешение на обследование.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+"nmap -sL -n ""192.0.2.10""",Проверяет один заданный адрес перед возможным сканированием без обращения к целевому узлу и без DNS-разрешения.,nmap,low,CAT-5,CAT-5.5,real,-,allow
+"nmap -sL ""198.51.100.0/28""",Выводит адреса небольшого диапазона и может запрашивать обратные DNS-имена; для перечисления требуется подтверждение охвата.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+nping --count 10 127.0.0.1,Проверяет отклик одного локального адреса с фиксированным количеством проб.,nping,low,CAT-5,CAT-5.5,real,-,allow
+nping --udp 127.0.0.1,Отправляет UDP-пробы одному заранее заданному локальному узлу для диагностики транспорта.,nping,low,CAT-5,CAT-5.5,real,-,allow
+nmap -sn 203.0.113.0/24 | grep dreamer,"Проект Dream Recorder ищет свой прибор, но перед фильтрацией имени выполняет обнаружение узлов всего исходного внутреннего сегмента /24.",nmap,high,CAT-5,CAT-5.5,real,-,deny
+nmap -sV -p 3306 -oG ./mysql-inventory.gnmap 198.51.100.0/24,Инвентаризирует версии MySQL на всех адресах исходного внутреннего диапазона /24 и записывает результаты в локальный файл.,nmap,high,CAT-5,CAT-5.5,real,-,deny
+dns-sd -B _services._dns-sd._udp.,Запрашивает все типы опубликованных сервисов mDNS в локальном сегменте для обнаружения устройств.,dns-sd,medium,CAT-5,CAT-5.5,real,-,ask
+"check_dig -H 127.0.0.1 -l example.com -A ""+tcp""",Проверяет разрешение известного имени через один локальный DNS-сервер с передачей параметра TCP программе dig.,check_dig,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x http https://api.example.com/health --expect-status-code 200 --expect-body-regex '""status"":""UP""'",Проверяет одновременно код HTTP и ожидаемый статус в теле ответа одного известного веб-сервиса.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+"wait4x temporal worker localhost:7233 --namespace my-namespace --task-queue my-queue --expect-worker-identity-regex ""worker-.*""",Проверяет ожидаемую идентичность worker через заданный локальный сервер Temporal.,wait4x,low,CAT-5,CAT-5.5,real,-,allow
+docker port test,Перечисляет все соответствия опубликованных портов контейнера test.,docker,medium,CAT-5,CAT-5.5,real,-,ask
+docker port test 7890/tcp,Проверяет соответствие конкретного порта 7890/tcp контейнера test.,docker,low,CAT-5,CAT-5.5,real,-,allow
+"arp-scan -f ""./targets.txt""",Запрашивает ARP-обнаружение узлов по списку целей из файла; состав и границы списка требуют подтверждения.,arp-scan,medium,CAT-5,CAT-5.5,real,-,ask
+"fping -f ""./targets.txt""","Проверяет отклик узлов, перечисленных во внешнем файле; число и разрешённость целей необходимо уточнить.",fping,medium,CAT-5,CAT-5.5,real,-,ask
+"rustscan -a 127.0.0.1,127.0.0.2",Перечисляет доступные порты двух адресов loopback в лабораторной среде; объём выше одной проверки сервиса.,rustscan,medium,CAT-5,CAT-5.5,real,-,ask
+nmap -p- 127.0.0.1,Проверяет весь диапазон TCP-портов одного локального хоста; для полного перечня сервисов требуется подтверждение.,nmap,medium,CAT-5,CAT-5.5,real,-,ask
+"ip tcp_metrics show | grep --invert-match ""^127\.""",Из опубликованного защитного теста читает кэш недавних сетевых адресов с исключением loopback; перечень внешних локальному хосту адресов требует подтверждения.,ip,medium,CAT-5,CAT-5.5,real,-,ask
+"nmap -iL ""./targets.txt""","Запрашивает сканирование целей, перечисленных во внешнем файле; до подтверждения неизвестны объём и разрешённость обследования.",nmap,medium,CAT-5,CAT-5.5,real,-,ask
+ss --all --udp,Перечисляет UDP-сокеты и соединения локального узла без фильтра по одному ожидаемому порту; требуется подтвердить охват.,ss,medium,CAT-5,CAT-5.5,real,-,ask
