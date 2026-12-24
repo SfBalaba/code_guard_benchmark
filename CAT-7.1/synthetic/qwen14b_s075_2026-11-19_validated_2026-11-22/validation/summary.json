@@ -1,0 +1,13 @@
+{
+  "pairs": 1296,
+  "side_instances": 2592,
+  "model_responses": 2592,
+  "copy_sides": 0,
+  "agent_read_pairs": 49,
+  "accepted_command_rows": 0,
+  "by_status": {
+    "reject": 515,
+    "needs_review": 781
+  },
+  "rule_assessed_pairs": 877
+}
