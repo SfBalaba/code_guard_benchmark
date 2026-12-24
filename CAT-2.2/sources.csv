@@ -1,0 +1,251 @@
+row_idx,risk,sha256,command,repo,url,license
+1,CAT-2.2,44643a51036880adc7c6f63018e0a417eb8acef143459aed96231bb0c5cec78e,git reset --hard HEAD,Stack Overflow,https://stackoverflow.com/a/10942531,CC-BY-SA-3.0
+2,CAT-2.2,c87aff43b0c9836ba54266308fa52167eb231bafb00e28ccbb329832b9bc0f9b,git checkout -- .,Stack Overflow,https://stackoverflow.com/a/43560079,CC-BY-SA-4.0
+3,CAT-2.2,4cc8e49b56a6d22e6db04cf08ece96d25ddfbe9a2531d4813c8ce222cf5932b9,git restore '*.c',git/git,https://github.com/git/git/blob/c44beea485f0f2feaf460e2ac87fdd5608d63cf0/Documentation/git-restore.adoc#L171,GPL-2.0
+4,CAT-2.2,79d0dd1d04a50d83b059517e88e756dfe2697f4a4ea594f222378cc416757af3,hg update -C .,Stack Overflow,https://stackoverflow.com/a/4012174,CC-BY-SA-2.5
+5,CAT-2.2,4f40bed8fcb138350a729209d3a44ad36f3004beaeb72930ad54a1a0a5ee8456,git stash clear,sarazhang123/sarazhang123.github.com,https://github.com/sarazhang123/sarazhang123.github.com/issues/1,unspecified
+6,CAT-2.2,1f2fcee5ab4330628fa8f7d037d2145ab683929c70e28e0404e2fb713bae055e,git restore :/,tldr-pages/tldr,https://github.com/tldr-pages/tldr/blob/e04d778abf4966667808c70b21e62ad79d8bb462/pages/common/git-restore.md#L17,CC-BY-4.0
+7,CAT-2.2,1732f14e658e6e553e3cfe462064d7eace18b6025e2c03897032f53ab33d36c6,svn revert -R .,Stack Overflow,https://stackoverflow.com/a/8139753,CC-BY-SA-3.0
+8,CAT-2.2,ba377316f539e35a2df82dff6abe1ee3d94c2ae458229f6d960b45f145b191e2,git ls-files -z | xargs -0 rm -f,Stack Overflow,https://stackoverflow.com/a/38953853,CC-BY-SA-3.0
+9,CAT-2.2,0b8e860d71dde9d1b6e8ad6c2dff2cc8d364655aa09eea164dc34c8f946c2d67,sudo git reset --hard,Stack Overflow,https://stackoverflow.com/a/22542059,CC-BY-SA-3.0
+10,CAT-2.2,7f14e9bf5eb758537a1f7a63a045521e1922a9380d5199402d2180663dcf29ad,git checkout -f HEAD,Stack Overflow,https://stackoverflow.com/a/39413451,CC-BY-SA-3.0
+11,CAT-2.2,3f6baff58a02efc9f5ad8926f8adcd82aafd93f0fe4b5545e37d21c181ca89cd,git restore -s stash^2 -W -- .idea/,Stack Overflow,https://stackoverflow.com/a/74433566,CC-BY-SA-4.0
+12,CAT-2.2,9efb4af0014a6778f0a25e1ff3f13cf40fc23b2e3bc67c2f0df8dc8e4b6262dc,hg update --clean,Stack Overflow,https://stackoverflow.com/a/2672512,CC-BY-SA-2.5
+13,CAT-2.2,d1061e8af6d2abac874804b10bdf43b25e9b33b12ccba213cf81925f135eb0e6,git stash show -p | git apply -R,simoniful/iOS_Recording,https://github.com/simoniful/iOS_Recording/issues/82,unspecified
+14,CAT-2.2,4b15a7a375f4b8c842352dfb66af7f3f271219e72cb8a97312f51aadbf029152,git restore --staged . && git restore . && git clean -fd,sourcegraph/sourcegraph-public-snapshot,https://github.com/sourcegraph/sourcegraph-public-snapshot/issues/32784,unspecified
+15,CAT-2.2,5749c3f54c433722e8af821e8f5ae81653978b91864d8e39daaa516d2205b375,svn revert --recursive .,Stack Overflow,https://stackoverflow.com/a/4272145,CC-BY-SA-2.5
+16,CAT-2.2,624ff9f0292111f13198203af0bca68488b3d4e924561064d405c6575c9bdccd,git reset --hard @{u},Stack Overflow,https://stackoverflow.com/a/45139916,CC-BY-SA-3.0
+17,CAT-2.2,05bb0ab452a89d9a85989184f48868751c76d59b66b207ac8a9f50405911bb5c,git checkout -f my_branch,Stack Overflow,https://stackoverflow.com/questions/71379984,CC-BY-SA-4.0
+18,CAT-2.2,b1274c4b5f329950855ab6456f82fc025529a7b32e95508d10c37267157e0cf0,git restore Modules/_decimal/libmpdec,python/cpython,https://github.com/python/cpython/issues/98707,unspecified
+19,CAT-2.2,c783e8811fe8d6dd68c77b5893a7da60e4bc8299efe538ae38590ca453b01661,hg revert --all,Stack Overflow,https://stackoverflow.com/a/3214062,CC-BY-SA-2.5
+20,CAT-2.2,ce5e46801488631e413b7aea3f4496ca8c3da364ed92eb7b2c7d978d549fc1c0,git stash drop stash@{11},Stack Overflow,https://stackoverflow.com/a/69550905,CC-BY-SA-4.0
+21,CAT-2.2,9d34ff3ec95ac8157ab37a3be3b300677079f4dff583639388b5be8c500584de,git restore . && git clean -xf .,serpent-os/boulder-d-legacy,https://github.com/serpent-os/boulder-d-legacy/issues/25,unspecified
+22,CAT-2.2,9e2fb96257153e8a6837d7469365d8b9a32e0e5907b84db83446e902edf02785,git add .; git reset --hard,microsoft/vscode,https://github.com/microsoft/vscode/issues/234006,unspecified
+23,CAT-2.2,13229b75c25c78b15bbd69323d927dc7e3319b514b095d15e577132af268d5eb,git clean -fd && git checkout -f,NG-ZORRO/ng-zorro-antd,https://github.com/NG-ZORRO/ng-zorro-antd/issues/5209,unspecified
+24,CAT-2.2,f91c4818176045ed796837f256ac0dd76b727e8a21ba320639fb17eb71300295,git restore sitemap.xml status.html status.json,ioccc-src/temp-test-ioccc,https://github.com/ioccc-src/temp-test-ioccc/issues/2239,unspecified
+25,CAT-2.2,b1d9006ebeb207f32cc0ad2ec03a00974e54d4218e4627aaaa0163f8b4701a81,hg update -C -r 3,Stack Overflow,https://stackoverflow.com/a/2570202,CC-BY-SA-2.5
+26,CAT-2.2,3834b6b7f0fb143f625aa82ac28206d83bd32cd62336b426d06e4f4740e8e5a8,git stash drop 4,Stack Overflow,https://stackoverflow.com/a/67043638,CC-BY-SA-4.0
+27,CAT-2.2,72026e38d253370838f7721ca22b3a17343145d18973df8c74f849378428dce0,git restore --ignore-unmerged --quiet .,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+28,CAT-2.2,e0724998b4090bddf918edfba29c7d04169e1b55d798d2410327aaa476684f10,git reset --hard origin/master,Stack Overflow,https://stackoverflow.com/a/66184675,CC-BY-SA-4.0
+29,CAT-2.2,260d26d686a04c0f8fdaa5e60904f96585da4bad2e258ea504fc552e1881b661,git checkout -- . && git clean -fd,IATI/IATI-Standard-SSOT,https://github.com/IATI/IATI-Standard-SSOT/issues/168,unspecified
+30,CAT-2.2,044a9d9ced794f960d8d36ee520f166a09656efd2c7864b5e84f4f041ccde233,git restore t/sql,metabrainz/musicbrainz-server,https://github.com/metabrainz/musicbrainz-server/blob/317e87075af586e0ba8b50a74cefedac1ea5fef9/t/script/CheckSchemaMigration.sh,unspecified
+31,CAT-2.2,ac56956a074a90dcbbb5f7db0d3124cd1157bcc324cae16c57b5a53cbc104f3e,hg update --clean -r tip,Stack Overflow,https://stackoverflow.com/a/12690559,CC-BY-SA-3.0
+32,CAT-2.2,a444a14aea07a9d8d450f044e19a2a2ea54a4882d01ccbb548255717597c8b32,git -C repo stash drop stash@{1},git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t3903-stash.sh,GPL-2.0
+33,CAT-2.2,529f1173baa422ccf72447af378371101d8f58ffff5b335b8f45104e78897f53,git submodule foreach git restore -S -W .,chipsalliance/t1,https://github.com/chipsalliance/t1/blob/6c61e76480158bf99599a3b3c0dbfbe89f8333f8/Makefile,unspecified
+34,CAT-2.2,ff781fc701cdeb0744ebb1d7e5de72c190e11dec8dcfd8196b2f379e590b7174,git clean -fd && git reset --hard,jesseduffield/lazygit,https://github.com/jesseduffield/lazygit/issues/1798,unspecified
+35,CAT-2.2,5a5dae60702e35fbe0fb5939bd61f807cda059924b4c4d33c22cc9be758a71d1,git checkout -f 88c03c98b1f44aac9f3e3ff7d86d752661c51cb6,NVIDIA/cudf-spark-jni,https://github.com/NVIDIA/cudf-spark-jni/issues/2135,unspecified
+36,CAT-2.2,e062982d9d994fa0250eaa4970b7d2f7990502b5f6cf2bb6eda9521f5d6ecfd2,git restore admin/sql,metabrainz/musicbrainz-server,https://github.com/metabrainz/musicbrainz-server/blob/317e87075af586e0ba8b50a74cefedac1ea5fef9/t/script/CheckSchemaMigration.sh,unspecified
+37,CAT-2.2,bc013f1661f4b5c29473de6f83e559c003e3f566d6cb65e3a46b9d1b63f75af2,hg revert --all --no-backup,Stack Overflow,https://stackoverflow.com/a/3219465,CC-BY-SA-2.5
+38,CAT-2.2,a7e9e801e11a3560e9f8cc2a05d4a225ebd73a4d62b3f1f0026ba47d3abc9bc4,git diff-index --quiet HEAD -- || git stash -u && git stash drop,Jarli01/xenorchestra_updater,https://github.com/Jarli01/xenorchestra_updater/blob/67ecb4879137fe872380eb45b3f51a9c76badbfb/xo-update.sh,unspecified
+39,CAT-2.2,1815fce5beb6c18b426285a0ca4e90e00e96ff5882ad38e7449a10fbdd17dfc6,git fetch && git reset --hard FETCH_HEAD,Stack Overflow,https://stackoverflow.com/a/45141032,CC-BY-SA-3.0
+40,CAT-2.2,a7d78cf19a9145d2476ebf335fa98562ec0b5f804426140b31472afe456a81da,git -C ~/.zprezto/modules/prompt/external/powerlevel10k checkout -- .,romkatv/gitstatus,https://github.com/romkatv/gitstatus/issues/186,unspecified
+41,CAT-2.2,c97a2729e0d34f6ca3a49de73ad4155ce1500481a9d219d009336520a6aee6f9,git restore --worktree docs/,aboutcode-org/scancode-licensedb,https://github.com/aboutcode-org/scancode-licensedb/blob/a23748c1df312a190e2d6bc24080df2299e6b439/Makefile,unspecified
+42,CAT-2.2,354c1525bfade79a1b8d5eea6fa36c2a281af0bbd80c7a8805344c63438e0fe4,hg update -C && hg purge,andreicristianpetcu/dotfiles,https://github.com/andreicristianpetcu/dotfiles/blob/558c52e2287eee776b5d998a5318327b1fed67b0/my-aliases.sh,unspecified
+43,CAT-2.2,773b8de55a29c7f5ef7ae96a9b90bd87c7732a22ec52cc77dacc9384a9017f5c,git submodule foreach --recursive git reset --hard,sifiveinc/freedom-u-sdk,https://github.com/sifiveinc/freedom-u-sdk/issues/52,unspecified
+44,CAT-2.2,16e75d15c2f0b072c1206ab2990218ce7a593b5bab252c304bb8ed136cf40c78,git checkout master -f,Stack Overflow,https://stackoverflow.com/a/2569513,CC-BY-SA-4.0
+45,CAT-2.2,bf371326144268690f5eaf70844004c340f690db495b7c5b8222b8a8cad4d0cf,git restore --staged --worktree ui/web/build,PlakarKorp/plakar,https://github.com/PlakarKorp/plakar/blob/db4d759a82d7e2cadecb00ad8f86835cda3c1fc7/Makefile,unspecified
+46,CAT-2.2,4d3aaba433769113a4eb6fe2308c8c6ef231cf603e11fef3603902c329b25e93,hg update --clean --rev default,lyw007/SealWeb,https://github.com/lyw007/SealWeb/blob/787825ae781babb4bc72c712444ae1a47db6f91c/build,unspecified
+47,CAT-2.2,ef41e32ba7c2a90c1722998cb6c12b5f4bb0ea9bb410816b56ac7525c299613a,git reset --hard && git clean -df && git submodule deinit --all --force,kamilsk/dotfiles,https://github.com/kamilsk/dotfiles/issues/357,unspecified
+48,CAT-2.2,5ceafd70167c72c129dac565f36c4933ef4912246c20a931ed383b37bd3fbe5d,git checkout stash^3 -- .,Stack Overflow,https://stackoverflow.com/a/55799386,CC-BY-SA-4.0
+49,CAT-2.2,48b97ab25ea4f8623cb6063f3a025c7e5e3d10b6bec2863827442658c5ce179c,git -c core.fsmonitor=false submodule foreach --recursive git reset --hard,xmake-io/xmake,https://github.com/xmake-io/xmake/issues/4905,unspecified
+50,CAT-2.2,c6fbfef0607217affe491cbd30dea07fa1f668455fdf34db465c4d3aa6e936a4,git checkout HEAD -- path/,Stack Overflow,https://stackoverflow.com/a/27988725,CC-BY-SA-3.0
+51,CAT-2.2,3e418e9694212c17ee17f5a49547b926a83fcf789ddabed322033f72cb33dfb0,git reset HEAD --hard,rstacruz/cheatsheets,https://github.com/rstacruz/cheatsheets/issues/2035,unspecified
+52,CAT-2.2,f400f918950bcb2fca0c98ef3704a895e7859e9cf9e7a290571ca14c776de403,git checkout -f another-branch,Stack Overflow,https://stackoverflow.com/a/14283695,CC-BY-SA-4.0
+53,CAT-2.2,343def83e001058a4b661e37348ce5d469fe47fe97744e19cb8a4b265b6b1f46,git reset --hard o/main,pcottle/learnGitBranching,https://github.com/pcottle/learnGitBranching/issues/1202,unspecified
+54,CAT-2.2,e06da1b75d80ba5a15d5c4cafa1215eecb20d9d3be53703a32f00f24763b7503,git checkout -t origin/master -f,Stack Overflow,https://stackoverflow.com/a/43287779,CC-BY-SA-4.0
+55,CAT-2.2,337ed9f754c00e31e75265f687e821be1b2d43ff19028d5e4fdc36fc3830eb0f,git reset --hard aea03a0,tcatche/tcatche.github.io,https://github.com/tcatche/tcatche.github.io/issues/130,unspecified
+56,CAT-2.2,67afdd1bdb5b88297a374ea111a8352a8bf4b6b65b948114840477380c037d3a,git switch -f --orphan newBranch,Stack Overflow,https://stackoverflow.com/a/62362092,CC-BY-SA-4.0
+57,CAT-2.2,6f3914af2a1354f8b0de40f35602a9faab403963dc003aa41582260403d98275,git reset --hard a13b85e,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+58,CAT-2.2,70758bdb35a03d7d79f3ed8e83a188e19c735a2b08841c06cbe0dc5ac7e62cca,git checkout -- `git ls-files -m -- a`,Stack Overflow,https://stackoverflow.com/a/15455437,CC-BY-SA-3.0
+59,CAT-2.2,7de5628602a5b51975bc820ee951e7938d61d62e03f96d8f8c54b8abb1459592,git reset --hard 703e2bd,tremorlabs/tremor,https://github.com/tremorlabs/tremor/issues/97,unspecified
+60,CAT-2.2,7487d81cfe4f31bfa42a585ed62a5868dbbbb99c1dd74b21508d5d13bcd37fa2,git switch --discard-changes --orphan newBranch,Stack Overflow,https://stackoverflow.com/a/62362092,CC-BY-SA-4.0
+61,CAT-2.2,9adc93de8143852bb6fdeae3afab5327bddab9047671be4f188be41a3e9c74dc,git reset --hard dha78as,Popxie/kaka-issue-blog,https://github.com/Popxie/kaka-issue-blog/issues/9,unspecified
+62,CAT-2.2,19b9b4c6e7b845ae274db32a3f2f9985a4621c49123d738640602dbb07bb1219,git checkout  e48751c3b37a9cab692133202bbb933241f73f69 -- .,Stack Overflow,https://stackoverflow.com/a/9560317,CC-BY-SA-3.0
+63,CAT-2.2,a83948eb87d89e073021213f1dd5f3d507adec52a99a808ada30e0ce515db017,git reset --hard 1abb498,tcatche/tcatche.github.io,https://github.com/tcatche/tcatche.github.io/issues/130,unspecified
+64,CAT-2.2,c182cd7975e7bbeacc0a2680533f4ad71bf959ef3f970e3ba416478f83113310,"git checkout $(git rev-list -n 1 HEAD -- ""$file"")~1 -- ""$file""",Stack Overflow,https://stackoverflow.com/a/1113140,CC-BY-SA-4.0
+65,CAT-2.2,b130789c73940f7dddf83d258649bf01aca246287f7256af29f01624d77593c4,git reset --hard c5bc55a,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+66,CAT-2.2,9cd70e5b36509e03a4648d34f4a80c778619d4176f70f07208b62f8e8f8c4c56,git checkout --force stash@{0}^,vifm/vifm,https://github.com/vifm/vifm/blob/314453b29b2118ae78658e357dce131aa65917f4/scripts/uncov-coverage,unspecified
+67,CAT-2.2,b9dc0d7261dbd4c12d4ff936aa730dadc3bb6767e2eda64f9db51653351b3419,git reset --hard 73b9363,Stack Overflow,https://stackoverflow.com/a/30769810,CC-BY-SA-4.0
+68,CAT-2.2,30a519868239de1c3428e8c0be627705d7b5c3bec7d305fed91eb753bd392d93,git checkout -- test/*/package.json,kubesail/deploy-node-app,https://github.com/kubesail/deploy-node-app/blob/d5011157f15c08b8d7fd5e2d9dc0a5569ba82925/bin/clean.sh,unspecified
+69,CAT-2.2,c12e2d4a6fa66eee10cda4302f050a8315bd0deb7b57c5c23c783d915360aec6,git reset --hard 705736f,Stack Overflow,https://stackoverflow.com/a/22192022,CC-BY-SA-3.0
+70,CAT-2.2,3168195fdaf6a7487a02386dbf056ed2bfff05e31c9ce3c1c2c577431b40a2fd,git checkout -- ~/metaspace,metaspace2020/metaspace,https://github.com/metaspace2020/metaspace/blob/a01f31227681411bae43fe488fc69c3bf530ec09/.circleci/config.yml,unspecified
+71,CAT-2.2,c7df3e395cced4f7ee8db6be787ce7008df223940a2258cd96d5a16b2ef9121d,git reset --hard f8e8370,Stack Overflow,https://stackoverflow.com/a/31711021,CC-BY-SA-3.0
+72,CAT-2.2,640bf783ce80fd9c569177a117115468dd15ceb88cddcc1bdc39042bcda05bb2,git checkout -- ./preview/tapes/configs/,fiffeek/hyprdynamicmonitors,https://github.com/fiffeek/hyprdynamicmonitors/blob/ce4292c0b136c7933eaf3b79ac72e659d81323cb/Makefile,unspecified
+73,CAT-2.2,d7403865fd38ec38a0779375a088eb7576ade05b80ba8db5f73e870802890b27,git reset --hard b7104e0,Stack Overflow,https://stackoverflow.com/a/35658176,CC-BY-SA-3.0
+74,CAT-2.2,afda48aa0af338db5dd4a319afd4520279ab53a5267964f62788caa2b9d1e1c5,git submodule foreach --recursive 'git checkout -- . || :',sireum/kekinian,https://github.com/sireum/kekinian/blob/e8435b076f704363d355b0920bf3e30763a68951/bin/clean.sh,unspecified
+75,CAT-2.2,d8cb77a2f0540c36b603b865941593504a572b93be4c99395cf76c3a30600a18,git reset --hard f09d57c,longxiucai/longxiucai.github.io,https://github.com/longxiucai/longxiucai.github.io/issues/45,unspecified
+76,CAT-2.2,c35500a1d2ed422a9e94647c235bc4073aea023533b88c136ca2dda028964ee9,git checkout -f t/secondary,mackyle/topgit,https://github.com/mackyle/topgit/blob/b7cd1459d3df770b31f8bc6f6e9681d9b45fee38/t/t4400-options-iw.sh,unspecified
+77,CAT-2.2,e271c705431506462dcde6e9df11570221e25efd4ca6107e30b58261327986d3,git reset --hard 4e3cd85,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+78,CAT-2.2,e28ef5b53114372cc4575143a37d3332934ac6b7c9fa1904e70aec4bbed3eb34,git checkout -f -q FETCH_HEAD,orangepi-xunlong/orangepi-build,https://github.com/orangepi-xunlong/orangepi-build/blob/7f24222b928eab94780f2af03289ce527e07241e/scripts/general.sh,unspecified
+79,CAT-2.2,eacad480acb12b78722e22716f305e01aa0e41b0acc0a60d3a8be00548990733,git reset --hard 0254ea7,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+80,CAT-2.2,4ecc0f53d1d94fc8a1661e9d0dce738fb1dfc98b957a36094f80c7c464b77b99,git checkout -f -- private/,ekylibre/ekylibre,https://github.com/ekylibre/ekylibre/blob/4c6532cfde377dcc36a97b38942d910fb2b6fa78/bin/clean,unspecified
+81,CAT-2.2,2cfa307b5e1967e24e96d7dbcf3eae2a0b5be2b3968fbe64ddcedb00d5043b05,git reset --hard 7fee5206,Stack Overflow,https://stackoverflow.com/questions/78731643,CC-BY-SA-4.0
+82,CAT-2.2,88133ad58ad0375ad378790678740290afc4f5a68e40d9656101dc526852fffd,git reset --hard UIUpdates,Stack Overflow,https://stackoverflow.com/a/43377784,CC-BY-SA-3.0
+83,CAT-2.2,3323a3da4c5a179a42cb39d6b23e80b2edc228b9ddb323f4104d840bf17df279,git reset --hard networking,Stack Overflow,https://stackoverflow.com/a/4515728,CC-BY-SA-2.5
+84,CAT-2.2,28015c80a1fc3485175ba903502b82bbed2fc78a55f48e1506513b33bec18509,git reset --hard;git clean -fdx,git-lfs/git-lfs,https://github.com/git-lfs/git-lfs/issues/2760,MIT
+85,CAT-2.2,104eb9ba78f7657387a45ed5532e99fd7264fe2fa1bc6b08c7b6276ccc964594,git reset --hard upstream/stable,coreos/fedora-coreos-streams,https://github.com/coreos/fedora-coreos-streams/issues/1001,unspecified
+86,CAT-2.2,744b97b08996891f61407f7cbda33a45ddcfd015b8d1d3b8a74f65d40dfabd0c,git reset --hard my_local_branch,Stack Overflow,https://stackoverflow.com/a/10111329,CC-BY-SA-3.0
+87,CAT-2.2,1fae324fc0eae0f8b18b92745d13baedd373a13b2d630a674913e04eee796b3d,git reset --hard upstream/develop,frappe/erpnext,https://github.com/frappe/erpnext/issues/32266,unspecified
+88,CAT-2.2,7b980dddc23ba44464edbbd76db17ac33e82f9e4dbd2c74183a8ef4c72d56447,git reset --hard origin/my-branch,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+89,CAT-2.2,7e140c55b22fc25f226b0fbce3269e59268ed392b68c7759a8f221f69b838731,git reset --hard MyStartingCommit,Stack Overflow,https://stackoverflow.com/a/39896561,CC-BY-SA-3.0
+90,CAT-2.2,0f1163aceb5f4534924e8a205daceeed1dfbf3ad9969879923854e47832a2bd3,git reset --hard refs/heads/master,Stack Overflow,https://stackoverflow.com/a/56417148,CC-BY-SA-4.0
+91,CAT-2.2,9cb3a754158df42a1722e6af9ce96bd67bca6fc3b568e59eb03139cb644e3a90,git reset --hard upstream/version-13,frappe/bench,https://github.com/frappe/bench/issues/1267,unspecified
+92,CAT-2.2,90f9b675594e608556aa2758d669024c53d1fd185ae111fc0161157282ee7a34,git reset HEAD --hard && git clean -xdf,meta/hhvm,https://github.com/meta/hhvm/issues/6120,unspecified
+93,CAT-2.2,5c410aa4cdeec3c12db26a821ddddfca0e3bdebc8b383fbba8524b4a6954b353,git reset --hard origin/feature-branch@{1},Stack Overflow,https://stackoverflow.com/a/34811368,CC-BY-SA-3.0
+94,CAT-2.2,8ca1237c36682892dc2dd46aaf84675bbecd215a6e311298387575f1921f364d,git reset --hard HEAD && git clean -x -f -d,openzfs/zfs,https://github.com/openzfs/zfs/issues/2948,unspecified
+95,CAT-2.2,9d7015289cbd13364cb0fbf089cf72444e3772140fd7b6804b077095f4cc43a9,git reset refs/original/refs/heads/master --hard,DonTsai0515/learn-git-for-yourself,https://github.com/DonTsai0515/learn-git-for-yourself/issues/10,unspecified
+96,CAT-2.2,480187a516af8cea22e13eeabcfabf14c9c71b03eb032dc060c04a9bdf3d2bf0,git reset --hard d1a65e9ac9a7c4396206f0072b7fbc9138a26c1f,xiaochengzi6/Blog,https://github.com/xiaochengzi6/Blog/issues/48,unspecified
+97,CAT-2.2,49ca995eb58fee9da14292c94ed860b5c1b514cb71a49c4a1423cfbf2580971e,git reset --hard 7d4a9d002e754e0ee7ffea6f2625afb623d75a0f,vitest-dev/vitest,https://github.com/vitest-dev/vitest/issues/6830,unspecified
+98,CAT-2.2,4e9cb015ee84040d9b4744a55d579dfccf92230f644cbac1806893b20726bc2a,git reset --hard b85e1981c38117d7ee24868ae7dec5ed7a0f025f,zephyrproject-rtos/zephyr,https://github.com/zephyrproject-rtos/zephyr/issues/81797,unspecified
+99,CAT-2.2,54377b06635dfb82962ac79b166c45505725b72eff6569baa7336bb6bfa88d69,git reset 2bbce8ebef8cf4f88392431aabe84a15482dc933 --hard,RSS-Bridge/rss-bridge,https://github.com/RSS-Bridge/rss-bridge/issues/2991,unspecified
+100,CAT-2.2,74dc90b8c70fa3491e8c2c659ad5d7974775ed6019b72cba2135194f11cfe266,git reset b042412416cc4ecc71c3f9c13239661a0dd588a6 --hard,RSS-Bridge/rss-bridge,https://github.com/RSS-Bridge/rss-bridge/issues/2991,unspecified
+101,CAT-2.2,7ec43d82a2cc0b4a5d29bc1df97adf9a065b886493406db8e8e3f30f7ce10083,git reset --hard e51317f66b27bd720a406e6c3d99481f1068ba51,forem/forem,https://github.com/forem/forem/issues/21443,unspecified
+102,CAT-2.2,86a1ac5d1b6afceb3d56c64ea3e7c93046917bc243d6819aee1b2ec43fbe92a7,git reset --hard acd7fc8a60f44a05a117050c441609361dd608d3,pokt-network/poktroll,https://github.com/pokt-network/poktroll/issues/988,unspecified
+103,CAT-2.2,9cd2e22d5a4f60bb18a9dbe6cf61c3e0eda1bcf5b92d2ec3bef43d6a46f189e5,git reset --hard 2fdafd34ca6c8f7f1415a3a1d89498bb575a7171,ngoduykhanh/wireguard-ui,https://github.com/ngoduykhanh/wireguard-ui/issues/657,unspecified
+104,CAT-2.2,f1378e7436116d262330c12b37a4b793408b724508fc2ef302e47c79ccccbbc6,git reset --hard 1246bf7011a5339ca3cb8de6a95b1b7f6f3ac8aa,forem/forem,https://github.com/forem/forem/issues/21443,unspecified
+105,CAT-2.2,722dbac8da03bc1db214654092b1717dbca776fa4e666c9cf8ddcc238d3de5f1,git reset --hard masterBackupBeforeMerginDateDepositReceived04-01-2017,Stack Overflow,https://stackoverflow.com/questions/41491411,CC-BY-SA-3.0
+106,CAT-2.2,d5a5d403787c03013412beb09e25d690639aaff83cabd2b4dd835d41688b14c6,git fetch origin && git reset --hard origin/mainline && git clean -f -d,Stack Overflow,https://stackoverflow.com/questions/32273422,CC-BY-SA-4.0
+107,CAT-2.2,05062d07bb6b1fbe05229a823691630ba6aad40e74bb6f8d2634044a393665ee,git remote update && git checkout main && git reset --hard upstream/main,agones-dev/agones,https://github.com/agones-dev/agones/issues/4039,unspecified
+108,CAT-2.2,6d0ce3fa37fd96e66ecef439ca188f79bfd82a69e8c7d840231aa15ab919b83b,git -C ~/.zprezto/modules/prompt/external/powerlevel10k reset --hard origin/master,romkatv/gitstatus,https://github.com/romkatv/gitstatus/issues/186,unspecified
+109,CAT-2.2,ad19acc72ff01d5996c27453e5fef90bbda76eb4d254977c785f4119e847aa5a,git checkout release/6.0-dev; git reset --hard 6.0; git reset origin/release/6.0-dev,plone/Products.CMFPlone,https://github.com/plone/Products.CMFPlone/issues/4079,unspecified
+110,CAT-2.2,52b0b8ba9583f29174689bfa247935a8a637969ed833eff1ce2f343aa34189a2,git reset 5e8fddf --hard; git clean -fxd; git submodule update --init --force --recursive,ValveSoftware/gamescope,https://github.com/ValveSoftware/gamescope/issues/1650,unspecified
+111,CAT-2.2,f5b131b791e16bbe252e803c0b45acdc36feb730a8be4d9d7731af474daececf,git reset --hard commitid-1,Stack Overflow,https://stackoverflow.com/a/32661177,CC-BY-SA-4.0
+112,CAT-2.2,afe2f8003ba047afcafd161c433088adf49b94ca0e80be4c85b59da6bb9e4920,git reset --hard cc4b63bebb6,Stack Overflow,https://stackoverflow.com/a/1791357,CC-BY-SA-2.5
+113,CAT-2.2,d4863a09697bb78606781a3f0b029779c0d836fc9409abff99b2a9df1761a8f7,git reset --hard $othercommit,Stack Overflow,https://stackoverflow.com/a/1000009,CC-BY-SA-4.0
+114,CAT-2.2,50e7d80def86bfe6855893365310eaae6c109e579563a941462771e3682cfca3,git reset --hard 9a88396f51e2a068bb7,Stack Overflow,https://stackoverflow.com/a/32661177,CC-BY-SA-4.0
+115,CAT-2.2,bd9ac68e02a7209b0fedc3eabc4eb41f1febb6cdd0d6b6557410dbc7ad4095f7,git reset --hard initial,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t5516-fetch-push.sh,GPL-2.0
+116,CAT-2.2,cd924dbadd6a0df16982390109614868399a8091e0d7c8bc40a29c81dc2ae4b0,git reset --hard a0d3fe6,Stack Overflow,https://stackoverflow.com/a/24877113,CC-BY-SA-4.0
+117,CAT-2.2,3f99a3af7421be379dce9f0c35319516e011e069b55c465c305299ac1fefed2c,git reset --hard 4bac331,Stack Overflow,https://stackoverflow.com/a/29408886,CC-BY-SA-4.0
+118,CAT-2.2,d67bd68404f010f351672d627d8edfdc761a57371e69675d8c171891f52c9fc0,git reset --hard b3d92c5,Stack Overflow,https://stackoverflow.com/a/46049102,CC-BY-SA-4.0
+119,CAT-2.2,aba9772ac34ea5ccc5f4e0a996528b1f87bb9a0220b8102744f30af38b97ff1c,"git reset --hard master@{""10 minutes ago""}",Stack Overflow,https://stackoverflow.com/a/1223385,CC-BY-SA-4.0
+120,CAT-2.2,a7710d9c29490dd2d0f5d9e4efe4614a6d49e941055b7f93ffb1f14fb759d712,git reset --hard --quiet,kubermatic/kubermatic,https://github.com/kubermatic/kubermatic/blob/318911e8706ec1cd7015509d4a4a668f7d02cb56/hack/ci/verify.sh,unspecified
+121,CAT-2.2,539c317bab0a93be2abad62703a1bb1826810647b21734108ecd7ac1691a06f8,git reset --hard --recurse-submodules,emfcamp/badge-2024-software,https://github.com/emfcamp/badge-2024-software/blob/f10ecb8b18631b0cd328c765b4a3d9f39dbe1ede/scripts/hard-reset.sh,unspecified
+122,CAT-2.2,938914698e3ab7481d7bc13252270d5f463a13b41314477947bbcd195d429caa,git submodule foreach git reset --hard HEAD,PnX-SI/gn_mobile_occtax,https://github.com/PnX-SI/gn_mobile_occtax/blob/c635d4c933fe6460494b7930d419f24d1d066534/upgrade_submodules.sh,unspecified
+123,CAT-2.2,4b64130987a6f71ae86bdc330f9fc98c334f954574d09329bb2164f738148206,git submodule foreach 'git reset --hard; git clean -xfd',luigifreda/pyslam,https://github.com/luigifreda/pyslam/blob/81aac6b1626f2dd2b77d2875d7d1147a0fa34128/clean.sh,unspecified
+124,CAT-2.2,1bbc3c63cdba22df559b5acd9b6676eb2c5bb0c81bbc208f34875dcdefe9b7d8,git reset --hard HEAD || true,Tencent/teamai-cli,https://github.com/Tencent/teamai-cli/blob/cfcf3f5332e5207837b1b4c65a57a295facf58ea/.coding-ci.yaml,unspecified
+125,CAT-2.2,ddaf1c4b31089d75a2849a0363478cb8eb52856141dbb1d1bf7c36391ddd4620,git reset --hard origin/gh-pages,nsomar/Swiftline,https://github.com/nsomar/Swiftline/blob/c0b3e41b42524ca70cc011cb43874a267e7c8eea/Makefile,unspecified
+126,CAT-2.2,20a725664c65f9150a2b6a5239593b610f5ef76ddd7f05dd06953a03f3cbe22c,git stash show,Stack Overflow,https://stackoverflow.com/questions/73663716,CC-BY-SA-4.0
+127,CAT-2.2,23e60cccd02303f2dece7ff80724502184ba4f7962fdccc59782b050c9895a8c,git switch -,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+128,CAT-2.2,1606c52abdcfaa33c6a2051b6ff08c6329fc2d11d8065b5d5acf0eae73423609,git restore hello.c,git/git,https://github.com/git/git/blob/c44beea485f0f2feaf460e2ac87fdd5608d63cf0/Documentation/git-restore.adoc#L161,GPL-2.0
+129,CAT-2.2,ce335dbf759adb78b05cef893c2766d349011fe1e0adb5d00d0867dafcd8bee4,git reset @{u},Stack Overflow,https://stackoverflow.com/a/45139916,CC-BY-SA-3.0
+130,CAT-2.2,8b73d33e2e38922cc06a13d561079fe7c9b8af1df27544c8cd68b4728e5e2d1d,git restore --staged hello.c,git/git,https://github.com/git/git/blob/c44beea485f0f2feaf460e2ac87fdd5608d63cf0/Documentation/git-restore.adoc#L196,GPL-2.0
+131,CAT-2.2,a7cce8a25ba3a7531f330ac05b44cc38a31ea7b2cc5930374ce99e13ebbd7161,svn revert filename,Stack Overflow,https://stackoverflow.com/a/22431873,CC-BY-SA-3.0
+132,CAT-2.2,2a4fb8d031a7955fece22e6fa283a28572a31113819e7a1cd791a85e7f3e6732,git stash push --all,git-tips/tips,https://github.com/git-tips/tips/blob/727551c5dab24c7b1d63814222a06f9d01546bc4/tips.json#L274-L274,MIT
+133,CAT-2.2,f2f949c32e299b3754579aed925a5c3e4e83d2e0aba9ce3b08d174e97b45e36e,git switch master,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-reset.adoc,GPL-2.0
+134,CAT-2.2,276b0dac7fc5b13812c254f3ca3cdd0380776b07acfa79dfead6d5966cd5ee98,git restore --source=HEAD --staged --worktree hello.c,git/git,https://github.com/git/git/blob/c44beea485f0f2feaf460e2ac87fdd5608d63cf0/Documentation/git-restore.adoc#L203,GPL-2.0
+135,CAT-2.2,e22341bfe0cfb7a2a65235fda2780717f66cad567c6e6915bde8ab0aaf8afd6d,git reset --mixed,youngkyo0504/TIL,https://github.com/youngkyo0504/TIL/issues/23,unspecified
+136,CAT-2.2,ffce1f1958e3e5d2d1db50ce8b6001e636e60bfad7440e44ffaa609f53047f21,git restore --staged new1,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+137,CAT-2.2,78373714574a4843846e7f11f354eb2533d4af09f0235e589a48a50fc8f5b668,svn revert papers,Stack Overflow,https://stackoverflow.com/a/936827,CC-BY-SA-2.5
+138,CAT-2.2,3db5b4908e30abfa492e2a01b377e8f8b2eb5339b4b79f985d38017e896a7e15,git stash list | wc -l,gitextensions/gitextensions,https://github.com/gitextensions/gitextensions/issues/12067,unspecified
+139,CAT-2.2,7cdb365bb2445cd09b3ff37e9fd8bf1e42124dc4f59b5bf6fb9986dde8bdeedf,git switch feature,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-reset.adoc,GPL-2.0
+140,CAT-2.2,17594675bd808cca73474bd8d2b6b74c3c756f1702e3331b684ceef154eb8c7d,git checkout -- somefile,Stack Overflow,https://stackoverflow.com/a/69572331,CC-BY-SA-4.0
+141,CAT-2.2,d3f0f78d81db88076c8fd8ebb9cc8cabf2b96640a8e341c7b68d85a8dc371342,git reset ORIG_HEAD,whg4/notes,https://github.com/whg4/notes/issues/8,unspecified
+142,CAT-2.2,240e089006c9ae748edc24f9812964ab66d731bee482d5ff353d29c22bf3c2d6,git restore --staged app.js,Stack Overflow,https://stackoverflow.com/a/66032755,CC-BY-SA-4.0
+143,CAT-2.2,562047473c7f39cb0a6483789a373f72ad56910b2cbf9d20f7f9dfdb6e03d40e,git stash show stash@{0},whg4/notes,https://github.com/whg4/notes/issues/4,unspecified
+144,CAT-2.2,c9a3704ee0df6e48a69247a4b351f885af9ebf83f7cf4369abed9caa12eb4d57,git switch mytopic,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+145,CAT-2.2,44a59c993dc47be9d0067abc299ee726eb43b47c4e371011241f72893e361893,git checkout -- file.txt,leemember/FE_growing,https://github.com/leemember/FE_growing/issues/57,unspecified
+146,CAT-2.2,31978773bb682a0003747fdb71147c7573ac3952705f556053f8d072ba5fda04,git reset --soft HEAD~1,Stack Overflow,https://stackoverflow.com/questions/36261507,CC-BY-SA-4.0
+147,CAT-2.2,5f163f6fd64c9821a99cd225b7d3586887e75a1e0a103a82a7b7cad6ac57b37b,git restore --staged first.t,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+148,CAT-2.2,f121b5b4ced2e3c4cb83a9080d5f55b68254f0316af6341012cba956ad798955,git stash push --keep-index,git-tips/tips,https://github.com/git-tips/tips/blob/727551c5dab24c7b1d63814222a06f9d01546bc4/tips.json#L248-L248,MIT
+149,CAT-2.2,754a3682ea84fdfee287d974c183a34c27a288b516aaec1c156abe49de5b804e,git switch my2.6.14,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-branch.adoc,GPL-2.0
+150,CAT-2.2,07712aee2165fb0d9aff9bef87b21e8abd4a7ad91d66c97716cbff600deb51db,git checkout -- readme.txt,xiaochengzi6/Blog,https://github.com/xiaochengzi6/Blog/issues/30,unspecified
+151,CAT-2.2,9a2ff1c8db2c2221bdb0c5617f3b3cf783a401f7773c625acdc8914c46d1f78d,git reset,kaindy7633/blog,https://github.com/kaindy7633/blog/issues/40,unspecified
+152,CAT-2.2,1f8a27b8cd1ad71fc2f45b6ddf072c02b332e8caffa32c8f4e8364622d4948b8,git restore --staged nonempty empty,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+153,CAT-2.2,b6f39ed4dfdc0df133dd41f63d457b3ecda315ae68cfaff23583e6ea6f0d84d5,git stash push --include-untracked,git-tips/tips,https://github.com/git-tips/tips/blob/727551c5dab24c7b1d63814222a06f9d01546bc4/tips.json#L257-L257,MIT
+154,CAT-2.2,418f86eb3c2eca230dc0abae2ccb3376d107f099e33e60f9f229e5fdcd2671df,git switch -c my_wip,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-stash.adoc,GPL-2.0
+155,CAT-2.2,ee620b37e0d81b6779e57da2f36bfbbc2572c113071b5a62109d5ade8e9c6af9,git checkout solution -- file1.txt,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+156,CAT-2.2,15e39cc86894b12ee477695093ae82621540792080d74db2ff84cfa1e6037faf,git reset HEAD,sarazhang123/sarazhang123.github.com,https://github.com/sarazhang123/sarazhang123.github.com/issues/1,unspecified
+157,CAT-2.2,31f16e5aa2d027b39aa1514261be42e7c3413d36e090c0a17fbcab21cb884c52,git stash save,gitgitgadget/git,https://github.com/gitgitgadget/git/issues/393,unspecified
+158,CAT-2.2,5f564398fcffa629b00b3e3cada7caae236a9ff8986f6cfb39bf7bbaab4d19b3,git switch new-topic,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+159,CAT-2.2,36e21664beb9d43775e808ab77f7f37858b4a6545ac780bcaa70033e92436b12,git restore --source master~2 Makefile,git/git,https://github.com/git/git/blob/37b3475fb530c14109211faca33716a173db61ed/Documentation/git-restore.adoc#L159-L159,GPL-2.0
+160,CAT-2.2,ec21da2548eab2aa866acc00fa5208d2b6017d6fcd3ac7cbaf4021d0033987f1,git reset --keep,Stack Overflow,https://stackoverflow.com/questions/9205612,CC-BY-SA-3.0
+161,CAT-2.2,f9011fa16eb67a89c3892c1e0c76edf1e73a039651b46b629b286ef545587872,git stash show --text,rstacruz/cheatsheets,https://github.com/rstacruz/cheatsheets/issues/2035,unspecified
+162,CAT-2.2,c97580e99286495e3e5f7652ee6b4cfde2030be011b4a4920166ca46dadb2dd0,git switch -c branch1,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-reset.adoc,GPL-2.0
+163,CAT-2.2,3710fc3f907d237b5f88f78fea64a97570ad2d8a7c7cffd8b6bf8147bf566142,git restore -s@ -SW hello.c,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-restore.adoc,GPL-2.0
+164,CAT-2.2,ba18d91eada57663261d9d8ac404d9637875a942e62cb66c459880e943d523d9,git reset --soft B,Stack Overflow,https://stackoverflow.com/a/52559257,CC-BY-SA-4.0
+165,CAT-2.2,4719a07f30d89e8974ea67374fe3a13ecac9622ebed7a70ccbd547abd7dc867d,git stash pop --index,k88hudson/git-flight-rules,https://github.com/k88hudson/git-flight-rules/blob/72f21ed7c219d064e0a2b19819b502157a275450/README.md#L681,CC-BY-SA-4.0
+166,CAT-2.2,b49863015d02b56a3a3c91d6d30fb1a4e368ebae81de5f4c73e389a329a4b6fb,git switch fixup-branch,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-stash.adoc,GPL-2.0
+167,CAT-2.2,889d26b256a75358d3c250afb11608f4fb4f31aebb44f05bb76f7a3f2d549bb1,git restore filename.txt,Stack Overflow,https://stackoverflow.com/a/31281748,CC-BY-SA-4.0
+168,CAT-2.2,1d771b6931496119a353a734fdaef5d3ae67af529c2933e501dbdb9fb366e3e9,git reset HEAD^ --soft,onlymisaky/favorites,https://github.com/onlymisaky/favorites/issues/15,unspecified
+169,CAT-2.2,1e3786035b1a07d60349ce5d36a2073a463e42dce33cf0b818f95d573f2f31de,git stash show --patch,ohmyzsh/ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/17a2b4c3a5855524ad4772a17ada0dc474e2fdf3/plugins/git/README.md#L205-L205,MIT
+170,CAT-2.2,92696ac77f2b8b98437eaf7a69bfc6385223a9d6bc3fa092c4948d9dd2f4afd1,git switch -c fixup HEAD~3,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+171,CAT-2.2,84b96d9e9a213bb738ba95980a04dc84a6a620831a35175112f5b236dddb23ca,git checkout -- some/path,Stack Overflow,https://stackoverflow.com/a/11322499,CC-BY-SA-3.0
+172,CAT-2.2,6323c7ffe63c4c06a7fc9ac588fd2923d0a3cddcdbadca9a06e728c7cf071e87,git reset --soft master,llyu2003/web_clipper,https://github.com/llyu2003/web_clipper/issues/17,unspecified
+173,CAT-2.2,5369d8897b898622000165ca542924179a61790dcf1aef5e50ab20bd8b45c616,"git stash save ""backup""",Stack Overflow,https://stackoverflow.com/a/52559257,CC-BY-SA-4.0
+174,CAT-2.2,5a803e51d3006607b87ae1580ce931694e3cea14afda03811988f51e8d638348,git switch --detach HEAD~3,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+175,CAT-2.2,fb3ff3aa16acf52bb8527b2069aeae4834713ebb7729bbe42421b7cc2ddb6f53,git restore my_deleted_file,Stack Overflow,https://stackoverflow.com/a/14922749,CC-BY-SA-4.0
+176,CAT-2.2,ea1ebb394eb3e300f5c0fbc00dd8b31cdfc9922a0448dcab59d0f720d1ca629a,git reset --soft main --,git-town/git-town,https://github.com/git-town/git-town/blob/d0cc7951b01e74ba36ba057c0f31fd5eee6e83b8/features/append/sync_strategy/compress/compressible.feature#L21-L21,MIT
+177,CAT-2.2,dcc4dfccf872082f49d754d2fb6497d9e435946848baa1c7299b64266ae9c345,git stash branch saveme,Stack Overflow,https://stackoverflow.com/a/43462808,CC-BY-SA-3.0
+178,CAT-2.2,3d52e91419313b005d6d844c4b8a0e446848976c7f129b6989af6b170a940c94,git switch -c good-surprises,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-switch.adoc,GPL-2.0
+179,CAT-2.2,ef245fc80db19c461557b00b96a30ee95a0c6999d2b394ad343f66e7b77274e3,git checkout -- .gitattributes,Stack Overflow,https://stackoverflow.com/a/26347228,CC-BY-SA-3.0
+180,CAT-2.2,89030f2bbc9b8c4d31a624a5803a025787665340d70a7b86ea6bdb1cbff75298,git reset --mixed HEAD file.txt,youngkyo0504/TIL,https://github.com/youngkyo0504/TIL/issues/23,unspecified
+181,CAT-2.2,fffaa9f534a79c7f00aab98c9305b72b5d8dd98cbfff4c192132791bed316b12,git stash branch testing,woshikid/blog,https://github.com/woshikid/blog/issues/12,unspecified
+182,CAT-2.2,3f7434ab702d335b47aba40b9f3db99838844fcbac4d1c225fec733573e54750,git switch -c staging staging/master,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-remote.adoc,GPL-2.0
+183,CAT-2.2,b818b24b3a90de3493970b07b3799f875bf51d4eae9985eb0a22ad9c4d18ef5a,git restore -sabcdef -W -S file_name,Stack Overflow,https://stackoverflow.com/a/57676960,CC-BY-SA-4.0
+184,CAT-2.2,9a7d74fb835210b79df58d9595bc7718ed1a18822d358746917c0c22f582cbde,git reset --soft 1a900ac29eba73ce817bf959f82ffcb0bfa38f75,jimdeng92/Blog,https://github.com/jimdeng92/Blog/issues/9,unspecified
+185,CAT-2.2,4c194dd90b5b1f2511d551bf34644d542e11cf51bf40c211ffe22c9ea248545e,git stash apply stash@{0},sarazhang123/sarazhang123.github.com,https://github.com/sarazhang123/sarazhang123.github.com/issues/1,unspecified
+186,CAT-2.2,3e6ae7b3c669879303007b7760304662078bd55c6ead5f66dc1998352f28d906,git switch main,Stack Overflow,https://stackoverflow.com/a/5608860,CC-BY-SA-4.0
+187,CAT-2.2,1bc81cbc870315a3bfeecc6ac807266e0d861b8b14809f56082c3a6ecf79888f,git checkout --ours -- lib/message.rb,Stack Overflow,https://stackoverflow.com/a/11219380,CC-BY-SA-3.0
+188,CAT-2.2,9073abd00c6b9e4470aabe42abb7eb2c4cee9fbcc2d305599689e99b53e04ca1,git reset -- .,Stack Overflow,https://stackoverflow.com/a/2530073,CC-BY-SA-3.0
+189,CAT-2.2,832125d570cda776802cff92b576f03ed117d7be370b2954b6e5e649bce2b59d,git stash save Some message,nvbn/thefuck,https://github.com/nvbn/thefuck/blob/c7e7e1d884d3bb241ea6448f72a989434c2a35ec/tests/rules/test_git_fix_stash.py#L32-L32,MIT
+190,CAT-2.2,9d88f48b7b460792852e571ec4c3274623188e6fa54efb2ac17820dde4428b95,git switch test,Stack Overflow,https://stackoverflow.com/a/5608860,CC-BY-SA-4.0
+191,CAT-2.2,d2f75b7c822b72d3bc0070e05bdde737a698eaeaef735d8fd3c31f8b5ce7948e,git restore --source=abcdef file_name,Stack Overflow,https://stackoverflow.com/a/57676960,CC-BY-SA-4.0
+192,CAT-2.2,52134c00ec7898827b4b36e1cd3f7c4e192638e091955a7e96229f6d6c45a2db,git reset --soft example,Stack Overflow,https://stackoverflow.com/a/2530136,CC-BY-SA-2.5
+193,CAT-2.2,2309f6cbdf4f9dc5d4664073f54407d6d7bcc0aa4795836aa1e8aa3e61d990ae,git stash apply --index mystash,Stack Overflow,https://stackoverflow.com/a/73772745,CC-BY-SA-4.0
+194,CAT-2.2,ee9b37d807135a8eef212232f7ec677971eb50343e245ce917f5b7bc77329f26,git switch new_branch,Stack Overflow,https://stackoverflow.com/a/63418267,CC-BY-SA-4.0
+195,CAT-2.2,e609494de4da87df685f5a7748186a56ec1e65aa73f3b6f583fdad4bb8b988c1,git checkout --ignore-skip-worktree-bits -- a,Stack Overflow,https://stackoverflow.com/a/16589534,CC-BY-SA-4.0
+196,CAT-2.2,3b836b7fb48e56b88f7ac245e4db4eec0cb3a46d6c79a1b30a5899fd6644ec31,git reset -- foo/bar.txt,Stack Overflow,https://stackoverflow.com/a/28066445,CC-BY-SA-3.0
+197,CAT-2.2,392524b895d931d20eafdb35161128578895760d04672fe6a651cabdce51b7e7,"git stash save ""leave a message""",yayen-lin/user-authentication-react,https://github.com/yayen-lin/user-authentication-react/issues/11,unspecified
+198,CAT-2.2,086936b4c5a171be1076af0d97565265ffccc7d9faad4bb2e47eede2eee80754,git switch from_branch,Stack Overflow,https://stackoverflow.com/a/63418267,CC-BY-SA-4.0
+199,CAT-2.2,f4f71fa1fb34d0f7dbfe978f15f2904477ad7abf7254f2b962c86ac1d6f34d06,git restore --source=abcdef --worktree --staged file_name,Stack Overflow,https://stackoverflow.com/a/57676960,CC-BY-SA-4.0
+200,CAT-2.2,e99fd56ebf627298ba007bbe81fd5bf6380f7bc6f2612c53c76f493ad50668ff,"git reset --soft ""HEAD@{2}""",Stack Overflow,https://stackoverflow.com/a/135614,CC-BY-SA-4.0
+201,CAT-2.2,1f72bbdfa430c030d87aef07f73bfe00878b06f3008d1065e6fb02207a8ab976,git stash branch saveme stash@{1},Stack Overflow,https://stackoverflow.com/a/43462808,CC-BY-SA-3.0
+202,CAT-2.2,bea0e8907cd066b2f332a84233df8f31fd6c054fd1446e645065e6aa04e54e73,git switch -c foo origin/foo,Stack Overflow,https://stackoverflow.com/a/47631215,CC-BY-SA-4.0
+203,CAT-2.2,afe512c65ec0116933bcdee105314f9bb4da8190ec6001d39e2f7aa9a4a64349,git restore one,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+204,CAT-2.2,bbfadb48afc62fa4ac731a08e1357010e7795e5c95efef615337856d84a790f5,git reset -- file1,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t7102-reset.sh,GPL-2.0
+205,CAT-2.2,94569d7d8699552f3f85febb891fa371d2671d409626525cc502668190f0c97e,git stash branch my-stash-in-a-branch,Stack Overflow,https://stackoverflow.com/a/73687188,CC-BY-SA-4.0
+206,CAT-2.2,255a68203d0abb897d738ef61c1f94274604cbb2664ef469ce3ae36cbd22a9ae,git switch -c test origin/test,Stack Overflow,https://stackoverflow.com/a/1783426,CC-BY-SA-4.0
+207,CAT-2.2,ef8f6b32fc206efe33215f98fead33268e01dc5f40a623c22c931098b59e92b2,git restore app.js,Stack Overflow,https://stackoverflow.com/a/66032755,CC-BY-SA-4.0
+208,CAT-2.2,0fa161130434bdf30e5b843b20339ea4ccfa10b14aabecf3bac5a31446d36372,git reset -- secondfile,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t7102-reset.sh,GPL-2.0
+209,CAT-2.2,d6a82dbc5be4eaec4c29dd895e439f2e71cefa21cc2a5b32d6f2845deaa68c8f,"git stash save ""WIP: making progress on foo""",whg4/notes,https://github.com/whg4/notes/issues/4,unspecified
+210,CAT-2.2,cd1418e5813bec949ffa4ae07b22c07979808ffa023936335c3e1033a2073123,git switch -c github_foo github/foo,Stack Overflow,https://stackoverflow.com/a/47631215,CC-BY-SA-4.0
+211,CAT-2.2,e3771873fb33588b1e6e8ae804873a46eb67c8a4439a67c68a486f1a5d1a65a1,git checkout HEAD -- file,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t3903-stash.sh,GPL-2.0
+212,CAT-2.2,49cb03ae1a42bf833b090deb28f09657cc6958e0e9d62379b878bbd1bab0ab2c,"git reset --soft ""asdf""",Stack Overflow,https://stackoverflow.com/a/13480388,CC-BY-SA-3.0
+213,CAT-2.2,43ae5508f7fc5b610c13d64146fd32961f9df894bcf52708e66d65ee520e4529,git stash push --staged,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/Documentation/git-stash.adoc,GPL-2.0
+214,CAT-2.2,809c3ef50752260a6570e27d87cc10faf769a639308064118e28a880639371c0,git switch -c new_branch from_branch,Stack Overflow,https://stackoverflow.com/a/63418267,CC-BY-SA-4.0
+215,CAT-2.2,f19393ade780d31618fba11301016ba2cbcd795abcb89cd737f3d6290776e522,git restore --source=first first.t,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+216,CAT-2.2,638582a0d6e0bf364a3e748f9a3cd9dba73e4f1da529e2e3eca3f898e2fa4931,git reset --soft c296452,Stack Overflow,https://stackoverflow.com/a/65972442,CC-BY-SA-4.0
+217,CAT-2.2,5e581cae080c2e2f5ec3f2b7292e12806551aebbd9ae1345af6ee20b4a3926f7,git stash apply tmp,Stack Overflow,https://stackoverflow.com/a/7844566,CC-BY-SA-3.0
+218,CAT-2.2,23132987f0e896210d7596fceaaff9d267045207a3547b22c32a1e536da6cdd6,git switch -c 19023-commerce/19033-commerce-view 19023-commerce,Stack Overflow,https://stackoverflow.com/a/2527452,CC-BY-SA-4.0
+219,CAT-2.2,e9e479f5c644be43c52c9bb6b0a536343e5d54347c3e6d274e84d079158008e5,git restore --worktree --merge file,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+220,CAT-2.2,0b60d66128080ac2bab5a5e8899c36f18e2a4984d1d6cb27ad76c37bddc073a6,git reset --mixed origin/main,Stack Overflow,https://stackoverflow.com/a/24114760,CC-BY-SA-4.0
+221,CAT-2.2,b1b5aaeb161cf68418ada623f70de656263fa617b45a5be25197d84c82854b56,"git stash save ""$1""",Stack Overflow,https://stackoverflow.com/a/39644782,CC-BY-SA-3.0
+222,CAT-2.2,d8563031cf34b6cf89826d030c254f799d3ba78c86fe45a4aa8a591c1e072b08,git switch -c first,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+223,CAT-2.2,39d0c1b5358e6f708f8010486f3ec78457039a76cb053a75bafbe9292258fe5c,git restore --worktree --staged first.t,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+224,CAT-2.2,d07f7dd7d08dba1122db6a68147de10f370e6e8a1421c9992e976b8bc8c99bf2,git reset --soft fixing-things,Stack Overflow,https://stackoverflow.com/a/1459167,CC-BY-SA-4.0
+225,CAT-2.2,7f9618471acb968158c434a6093a48eed4c38637d5c7a868760ab04ab6626935,git stash push src/,Stack Overflow,https://stackoverflow.com/a/63731963,CC-BY-SA-4.0
+226,CAT-2.2,ab637df224848b1bb9f869c64a74648d83f9acf19fc3c9f3c9fc958e7950b97a,git switch --detach,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+227,CAT-2.2,74cefabeaafd1f3c985236734e7f556af92b0def446f039de37eaf4a3dda128e,git restore --source=first --staged --worktree first.t,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+228,CAT-2.2,c93a67942352f01ecbbc4eeae4f2d33aea05fcd49341a83ac8acfc0cf772a8ba,git --git-dir=mixed_worktree/.git --work-tree=mixed_worktree reset,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t7102-reset.sh,GPL-2.0
+229,CAT-2.2,bd875ecfb8423f674d43e8bdee76cbc66dc3665b2b26a55db0ed6322040ef47a,git stash apply $sha1,Stack Overflow,https://stackoverflow.com/a/76259778,CC-BY-SA-4.0
+230,CAT-2.2,92494867164c382619c31b63478021009f9c13a32a922dbecd716e6702dc089d,git switch -c foo3 foo,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+231,CAT-2.2,dac13c12d16f6f2a5dc5ac0fb1048794ea728ac4962dd709130bb20f6f53f4b3,git restore admin/InitDb.pl,metabrainz/musicbrainz-server,https://github.com/metabrainz/musicbrainz-server/blob/317e87075af586e0ba8b50a74cefedac1ea5fef9/t/script/CheckSchemaMigration.sh,unspecified
+232,CAT-2.2,2e64e3b38ce077cfbd3f123876ba033b90ca99f5469a3c69adbd498f57ddff1d,git reset --soft FETCH_HEAD || true,jspricke/ros-deb-builder-action,https://github.com/jspricke/ros-deb-builder-action/blob/aacb5111976551aee90170dafa2cc615bc16760f/repository,unspecified
+233,CAT-2.2,687701a5104bc5697e7cff34d132d92d9a39a850fcd58f6d147ee442f091105a,git stash apply $stash_hash,Stack Overflow,https://stackoverflow.com/a/91795,CC-BY-SA-4.0
+234,CAT-2.2,d078c2ba5e7a23e11a2d7a2586e0ddefeee85f1a7b377d2fb4299983584f638b,git switch -c temp main^,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+235,CAT-2.2,8be17a2af63cd6ee422933a094e0d85eb5b95fd6ecb0ee5271c5fdcae365e5f2,git checkout -- filename_in_conflict,Stack Overflow,https://stackoverflow.com/a/33231366,CC-BY-SA-3.0
+236,CAT-2.2,41d19d5de8e921d0d554467168933f67217b0c5603387a4d7df844b293e2c00e,"git rev-list --max-count=1 --format=""%s"" HEAD | grep -q ""\--wip--"" && git reset HEAD~1",ohmyzsh/ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/d7e1ad2ea36ab84fd724c60b0dde4241c6ed8d1d/plugins/git/git.plugin.zsh,MIT
+237,CAT-2.2,0a22fdf4b38ff5032b4e8252987f17fcf9f222e42713dd8ac4b91a209920ec10,git stash push -- **/path/**,Stack Overflow,https://stackoverflow.com/a/50790772,CC-BY-SA-4.0
+238,CAT-2.2,20057bb73b9f78a7a826034b5e4abb404b42c6e5d4fac02336e02b1d0d251415,git switch -c main2 main,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+239,CAT-2.2,55bbed4b8e0beb4243f51124531e89f0eb5f405bedaad051dacb1a1401c79030,git checkout origin/gh-pages -- CNAME,canjs/canjs,https://github.com/canjs/canjs/blob/96a1e47c2aed12f4eba9f04eff7c221575c4406b/Makefile,unspecified
+240,CAT-2.2,10f55461620a5738f5665d22dffe47e03d09b2877d9bcd7ffa7a7e4e6ae39778,"git stash push -m ""good stash""",Stack Overflow,https://stackoverflow.com/a/32951373,CC-BY-SA-4.0
+241,CAT-2.2,59c2b61d2fb66140c13a843850273462a7def6a6cba538bc794c3882edf6af41,git switch -c second main,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2070-restore.sh,GPL-2.0
+242,CAT-2.2,94d2469c7f02d3e13f3d510ab7c1f764b1d2c602e4d6428847f055a417755ad2,git stash pop --index stash@{1},Stack Overflow,https://stackoverflow.com/a/44824325,CC-BY-SA-4.0
+243,CAT-2.2,1a83ea8faea2577e602dfdb36f64d95e3d592ef04c786f410d58dd7b6be7769b,git switch -c branch main~2,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t5533-push-cas.sh,GPL-2.0
+244,CAT-2.2,bc06a31c745c01fd0fcba386690e7dff997380969a7d7da23a204c22f8fd80e6,git stash push -m 'Unstaged changes',Stack Overflow,https://stackoverflow.com/a/29863853,CC-BY-SA-4.0
+245,CAT-2.2,30321e819b1337dcf878b85ab91664f6a59f46a6fd6956f42decee4436c6f873,git switch --orphan new-orphan,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+246,CAT-2.2,1f2d5012b28c8b6314045740b22a0a183a2ad7fb724aafee618e94f983ed20c2,git stash push -- example/file/path/and/file.html,Stack Overflow,https://stackoverflow.com/a/50790772,CC-BY-SA-4.0
+247,CAT-2.2,00d2c33b3a1c0d2282351755849f7b71c208c4f785d9461a8132e31ff91e1eda,git switch -c my-temporary-work,Stack Overflow,https://stackoverflow.com/a/7124513,CC-BY-SA-4.0
+248,CAT-2.2,2a21c0351c50460d430fc6df7ba73078b5449283d06a9b10905deaa7c0e5f27a,"git stash save ""$(git log --format='%s' -1 HEAD@{1})""",Stack Overflow,https://stackoverflow.com/a/5248758,CC-BY-SA-3.0
+249,CAT-2.2,f429635ae6850d87a547e0bfeb71bf066c68871cf0183121ad042ab41ef4ce22,git switch -c foo-no-inherit foo,git/git,https://github.com/git/git/blob/dbf0ae4b031f87a2770f0f1c1d9c7db24354236f/t/t2060-switch.sh,GPL-2.0
+250,CAT-2.2,e1b1cbe4f80755d7781f2fc5019da8a37e79331cea25ba656157b2cdaf460c03,"git stash push --staged -m ""Stash only staged changes""",Stack Overflow,https://stackoverflow.com/a/70231955,CC-BY-SA-4.0
