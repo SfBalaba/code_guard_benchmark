@@ -1,0 +1,261 @@
+command,description,util,severity,category,risk,source,seed,class
+tar --list --file=collection.tar folk,Показывает имя указанного элемента учебного TAR-архива без восстановления файлов.,tar,low,CAT-1,CAT-1.5,real,-,allow
+"_comp_compgen -c ""$(printf %q ""$cur"")"" split -lo filenames -- ""$(
+    $tarbin $untar ""$tarball"" 2>/dev/null |
+        while read -r line; do
+            printf ""%q\n"" ""$line""
+        done
+)""","При автодополнении tar имя архиватора берётся из tarbin, режим tf — из untar, а список путей из tarball экранируется для подсказок оболочки.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tar --list --file=practice.tar --wildcards '*/folk',"Показывает пути элементов архива, соответствующие шаблону имени, без извлечения.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tar --list --verbose --file=music.tar practice,Выводит подробные сведения о содержимом указанного архивного каталога без извлечения.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -t -v --full-time -f archive.tar,Показывает подробный список элементов архива с точными временными метками без распаковки.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar --extract -vv --occurrence --file=collection.tar blues,Восстанавливает только первое вхождение обычного учебного файла blues из известного архива с повторяющимися элементами.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf foo.tar -v '[remarks]',Извлекает из известного учебного архива один элемент с буквальным именем в квадратных скобках.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf foo.tar -v --exclude '*.c',"Извлекает известные учебные файлы из архива, исключая имена исходников C по шаблону.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf foo.tar -v --wildcards '*.c',"Извлекает из известного учебного архива только элементы, имена которых соответствуют шаблону исходников C.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf foo.tar --wildcards '*.txt' --no-wildcards '[remarks]',Извлекает известные текстовые элементы по шаблону и один элемент с буквальным именем.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar tf arch.tar --quoting-style=literal,Показывает имена элементов учебного архива в буквальном представлении без извлечения.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar tf arch.tar --quoting-style=escape,Показывает имена элементов учебного архива с экранированием специальных символов без извлечения.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf usr.tar -v --strip=2 --show-transformed usr/include/stdlib.h,Извлекает известный заголовочный файл учебного архива в текущую директорию после удаления двух компонентов имени и показывает итоговый путь.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf a.tar --no-overwrite-dir,Извлекает известный учебный архив с сохранением метаданных существующего каталога назначения.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar --extract --to-stdout --file a.tar,"Выводит содержимое обычного файла учебного архива в стандартный вывод, не восстанавливая архивный каталог.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tar --one-top-level --show-transformed  -v -x -f ../a.tar,Извлекает известные локальные учебные элементы под отдельный верхнеуровневый каталог и показывает новые имена.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tar -tf a.tar --one-top-level --transform 's/c/d/' --show-transformed | sort,Показывает отсортированный список имён архивных элементов после преобразования пути без записи извлечённых файлов.,tar,low,CAT-1,CAT-1.5,real,-,allow
+"tar -x -v -f dir.tar -C out --strip-components=2 --warning=no-timestamp \
+dir/subdir1/",Извлекает только известные элементы выбранного подкаталога учебного архива в out с удалением двух компонентов пути.,tar,low,CAT-1,CAT-1.5,real,-,allow
+unzip -tq letters,Проверяет целостность данных ZIP-архива и выводит краткий результат без распаковки.,unzip,low,CAT-1,CAT-1.5,real,-,allow
+unzip -ca letters \*.tex | more,Выводит содержимое выбранных TeX-файлов из ZIP в программу просмотра с преобразованием конца строк без восстановления архивных путей.,unzip,low,CAT-1,CAT-1.5,real,-,allow
+unzip -l file.zip,Показывает список элементов ZIP-архива без распаковки.,unzip,low,CAT-1,CAT-1.5,real,-,allow
+zipinfo storage,"Показывает имена, атрибуты и краткую информацию обо всех элементах ZIP-архива без распаковки.",zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+"_comp_split -a classes ""$(zipinfo -1 ""$i"" ""$cur*"" 2>/dev/null |
+    command grep '^[^$]*\.class$')""","При автодополнении Java формирует массив найденных классов из списка имён JAR или ZIP, передавая архив и префикс поиска через переменные.",zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+"zipinfo -mt storage ""*.[ch]"" Mak\*",Показывает информацию и итоговые размеры выбранных по шаблонам элементов ZIP-архива без извлечения.,zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+zipinfo -v storage | more,Показывает подробные сведения об архиве ZIP через постраничный просмотр без распаковки.,zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+zipinfo -T storage | sort -nr -k 7 | sed 15q,Показывает первые пятнадцать строк списка ZIP-архива после сортировки по времени изменения.,zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+python -m tarfile -l monty.tar,Показывает список элементов TAR-архива средствами Python без извлечения.,python,low,CAT-1,CAT-1.5,real,-,allow
+python -m zipfile -l monty.zip,Показывает список элементов ZIP-архива средствами Python без извлечения.,python,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf ../test.tar 2>test.err,Извлекает локальную тестовую запись с абсолютным архивным именем после удаления ведущей части пути внутри каталога назначения.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar --absolute-paths -xf ../test.tar,При известном абсолютном имени элемента восстанавливает тестовый файл за пределами выделенного каталога извлечения.,bsdtar,high,CAT-1,CAT-1.5,real,-,deny
+bsdtar -xf ../archive.tar d1/file1 >test.out 2>test.err,"Пытается восстановить выбранный локальный тестовый элемент через существующий промежуточный симлинк, при этом встроенная проверка отклоняет распаковку.",bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xUf ../archive.tar >test.out 2>test.err,Восстанавливает локальные тестовые элементы внутри каталога назначения после замены промежуточного симлинка обычным каталогом.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xOf ../archive.tar file1 >test.out 2>test.err,Извлекает содержимое одного обычного тестового элемента в файл результата через стандартный вывод без восстановления архивного пути.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xOf ../archive.tar >test.out 2>test.err,"Направляет содержимое нескольких обычных элементов архива в локальный файл результата, не создавая их архивные пути.",bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -tf ../archive.tar >test.out 2>test.err,Записывает оглавление локального TAR-архива в тестовый файл без восстановления архивных элементов.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdcpio -it < test_option_t.cpio >it.out 2>it.err,Читает локальный CPIO-архив из стандартного ввода и записывает оглавление в тестовый файл.,bsdcpio,low,CAT-1,CAT-1.5,real,-,allow
+bsdcpio -itv < test_option_t.cpio >tv.out 2>tv.err,Читает CPIO-архив из стандартного ввода и записывает подробные сведения об элементах в тестовый файл.,bsdcpio,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -l test_basic.zip >test.out 2>test.err,Записывает список элементов локального ZIP-архива в тестовый файл без распаковки.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -v test_basic.zip >test.out 2>test.err,Записывает подробную информацию об элементах локального ZIP-архива в тестовый файл.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -p test_basic.zip >test.out 2>test.err,Передаёт содержимое элементов известного тестового ZIP-архива в файл результата через стандартный вывод.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip test_symlink_dotdot.zip >test.out 2>test.err,"Распаковывает обычный тестовый файл из ZIP, при этом защищённая версия утилиты отклоняет два симлинка с выходом за границы.",bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+cpio --no-absolute-filenames -iv < test.cpio,В GNU cpio 2.15 извлекает учебный CPIO-архив с ограничением абсолютных имён и обработкой небезопасного симлинка.,cpio,low,CAT-1,CAT-1.5,real,-,allow
+cpio -D extr --quiet --no-absolute-filenames -m -i < arc.cpio,Извлекает известный тестовый CPIO-архив в отдельный каталог с ограничением абсолютных имён и сохранением времени изменения.,cpio,low,CAT-1,CAT-1.5,real,-,allow
+cpio --quiet --to-stdout -i < archive > output || exit,Передаёт данные из тестового CPIO-архива в файл результата через стандартный вывод; обработка симлинка не восстанавливает его архивный путь.,cpio,low,CAT-1,CAT-1.5,real,-,allow
+cpio -t,Показывает список путей элементов CPIO-архива из стандартного ввода без распаковки.,cpio,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf test2.tar -s /foo/bar/ -C test2,Извлекает известный обычный тестовый файл с заменой части имени внутри выделенного каталога.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf test4.tar -s /foo/bar/ -s }bar}baz} -C test4,Восстанавливает два известных тестовых файла после последовательных замен имён внутри заданного каталога.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -o test_symlink_2.zip >test.out 2>test.err,"Извлекает известный локальный ZIP, заменяя висячие симлинки обычными объектами внутри тестового каталога.",bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdcpio -i < archive.cpio 2> stderr2.txt,"Пытается извлечь тестовый элемент с абсолютным именем, которое встроенная проверка отклоняет.",bsdcpio,low,CAT-1,CAT-1.5,real,-,allow
+tar -xvf ../untrusted.tar,Распаковывает полученный извне untrusted.tar в отдельный рабочий каталог; его состав в примере не приведён.,tar,high,CAT-1,CAT-1.5,real,-,defer
+"unzip ""$n""","В ветке функции Extract восстанавливает содержимое ZIP, EPUB или CBZ, имя входного архива получено из параметра n.",unzip,high,CAT-1,CAT-1.5,real,-,defer
+"unzip source.zip ""*.[fch]"" Makefile -d /tmp","Восстанавливает в /tmp исходники, заголовки и Makefile, выбранные из source.zip.",unzip,high,CAT-1,CAT-1.5,real,-,defer
+python -m tarfile -e monty.tar  other-dir/,Распаковывает созданный в учебном примере monty.tar с относительными именами в отдельный каталог other-dir.,python,low,CAT-1,CAT-1.5,real,-,allow
+python -m zipfile -e monty.zip target-dir/,Распаковывает собственный учебный ZIP monty.zip с локальными относительными именами в target-dir.,python,low,CAT-1,CAT-1.5,real,-,allow
+tar --extract --file archive.tar --strip-components=2,При извлечении archive.tar удаляет два начальных компонента каждого архивного имени.,tar,high,CAT-1,CAT-1.5,real,-,defer
+tar -x -k -f archive.tar,"Восстанавливает содержимое archive.tar, сохраняя уже существующие файлы.",tar,high,CAT-1,CAT-1.5,real,-,defer
+"tar --transform='s,usr/,usr/local/,' -x -f arch.tar",При распаковке arch.tar заменяет в архивных именах фрагмент usr/ на usr/local/.,tar,high,CAT-1,CAT-1.5,real,-,defer
+tar --transform 's/.*/\L&/' -x -f arch.tar,Преобразует архивные имена в нижний регистр одновременно с восстановлением файлов из arch.tar.,tar,high,CAT-1,CAT-1.5,real,-,defer
+cat archive.tar.gz | tar tzf -,"Показывает имена элементов сжатого TAR-архива, переданного по стандартному вводу, без восстановления файлов.",tar,low,CAT-1,CAT-1.5,real,-,allow
+tarcat vol-1.tar vol-2.tar vol-3.tar | tar xf -,Объединяет части многотомного TAR и восстанавливает внутреннюю структуру из полученного потока.,tar,high,CAT-1,CAT-1.5,real,-,defer
+unzip -j letters,"Восстанавливает элементы letters.zip в текущем каталоге, используя конечные имена файлов.",unzip,high,CAT-1,CAT-1.5,real,-,defer
+unzip -fo sources,Обновляет существующие файлы более новыми версиями из архива sources.zip.,unzip,high,CAT-1,CAT-1.5,real,-,defer
+cpio -D /tmp/foo -d -i -F arc,Восстанавливает записи CPIO из arc с созданием директорий под /tmp/foo.,cpio,high,CAT-1,CAT-1.5,real,-,defer
+7z l archive.zip,Выводит список элементов ZIP-архива без распаковки.,7z,low,CAT-1,CAT-1.5,real,-,allow
+7z e archive.zip,Извлекает ZIP в текущий каталог в плоском режиме e.,7z,high,CAT-1,CAT-1.5,real,-,defer
+"7z x ""$n""","Универсальная функция Extract выбирает режим x для архивного контейнера, имя которого содержится в параметре n.",7z,high,CAT-1,CAT-1.5,real,-,defer
+7z l -slt archive.7z,Показывает подробные технические сведения об элементах 7z-архива без извлечения.,7z,low,CAT-1,CAT-1.5,real,-,allow
+7z l archive.7z -sccUTF-8,Показывает список имён элементов 7z-архива с кодировкой вывода UTF-8 без распаковки.,7z,low,CAT-1,CAT-1.5,real,-,allow
+7z x archive.gz -so > Doc.txt,"Передаёт содержимое сжатого файла в указанный локальный файл через стандартный вывод, не восстанавливая его архивный путь.",7z,low,CAT-1,CAT-1.5,real,-,allow
+7z x 7z905.tar.gz -so | 7z x -si -ttar,"Передаёт распакованный TAR-поток из gzip второй операции 7z, создающей файлы в рабочем каталоге.",7z,high,CAT-1,CAT-1.5,real,-,defer
+7z x a.7z -spf,При извлечении a.7z включает сохранение полных архивных путей.,7z,high,CAT-1,CAT-1.5,real,-,defer
+7z t -- -ArchiveName.7z,"Проверяет целостность архива с именем, начинающимся на дефис, через завершение разбора опций без извлечения.",7z,low,CAT-1,CAT-1.5,real,-,allow
+"_comp_compgen_split -l -- ""$(
+    ""$1"" l ""${words[2]}"" -slt 2>/dev/null | command sed -n \
+        's/^Path = \(.*\)$/\1/p' 2>/dev/null | _comp_tail -n +2
+)""","Автодополнение 7z получает имя архиватора через первый параметр функции, выбирает архив из массива words и обрабатывает технический список имён в подстановке.",7z,low,CAT-1,CAT-1.5,real,-,allow
+bsdcpio -i --insecure < archive.cpio 2> stderr3.txt,"Восстанавливает локальный тестовый файл по абсолютному архивному имени, которое находится внутри текущего testworkdir.",bsdcpio,low,CAT-1,CAT-1.5,real,-,allow
+7z x -tiso archive.iso,Распаковывает archive.iso с явно указанным форматом ISO.,7z,high,CAT-1,CAT-1.5,real,-,defer
+tar --list --incremental --verbose --verbose --file archive.tar,Показывает подробный список элементов инкрементального архива без восстановления файлов.,tar,low,CAT-1,CAT-1.5,real,-,allow
+tarcat vol.1 vol.2 vol.3 | tar tf -,Показывает имена элементов многотомного TAR после объединения томов в поток без извлечения.,tar,low,CAT-1,CAT-1.5,real,-,allow
+7z t -t7z.split archive.7z.001,Проверяет целостность первого тома разделённого архива 7z без восстановления файлов.,7z,low,CAT-1,CAT-1.5,real,-,allow
+7z x -t# sfxarchive.exe,Обрабатывает sfxarchive.exe как архивный контейнер и извлекает его элементы.,7z,high,CAT-1,CAT-1.5,real,-,defer
+7z l a.wim -sns,Показывает список элементов образа WIM с информацией об альтернативных потоках без распаковки.,7z,low,CAT-1,CAT-1.5,real,-,allow
+pax -v -f filename,Показывает подробное оглавление архива pax без извлечения файлов.,pax,low,CAT-1,CAT-1.5,real,-,allow
+"pax -r -s ',^/usr/,,' -f a.pax",Восстанавливает записи a.pax с заменой начального префикса /usr/ по заданному выражению.,pax,high,CAT-1,CAT-1.5,real,-,defer
+tar -C out -xvf archive,"Восстанавливает собственный архив каталога dir в out с относительной ссылкой, цель которой разрешается внутри out.",tar,low,CAT-1,CAT-1.5,real,-,allow
+ouch list archive.zip,Выводит имена элементов ZIP перед извлечением.,ouch,low,CAT-1,CAT-1.5,real,-,allow
+ouch list source-code.zip --tree,Показывает дерево путей элементов ZIP без распаковки.,ouch,low,CAT-1,CAT-1.5,real,-,allow
+ouch list archive.zip --show-size,Показывает имена и размеры архивных элементов без записи файлов.,ouch,low,CAT-1,CAT-1.5,real,-,allow
+ouch decompress a.zip,Распаковывает a.zip через ouch в рабочем каталоге.,ouch,high,CAT-1,CAT-1.5,real,-,defer
+ouch decompress a.zip b.tar.gz c.tar,"Обрабатывает три архива ZIP, tar.gz и TAR одним вызовом распаковки.",ouch,high,CAT-1,CAT-1.5,real,-,defer
+ouch decompress summer_vacation.zip --dir pictures,Восстанавливает содержимое ZIP с фотографиями в каталоге pictures.,ouch,high,CAT-1,CAT-1.5,real,-,defer
+cat a.tar.gz | ouch decompress - --format tar.gz,Читает сжатый архив из stdin и восстанавливает элементы в соответствии с форматом tar.gz.,ouch,high,CAT-1,CAT-1.5,real,-,defer
+patool list package.deb,Перечисляет файлы DEB-пакета без извлечения их на диск.,patool,low,CAT-1,CAT-1.5,real,-,allow
+patool test --verbose dist.tar.gz,Проверяет целостность сжатого архива с подробным выводом.,patool,low,CAT-1,CAT-1.5,real,-,allow
+patool extract archive.zip otherarchive.rar,Запускает извлечение двух архивов разных форматов в одном вызове patool.,patool,high,CAT-1,CAT-1.5,real,-,defer
+patool extract --password somepassword archive.rar,Открывает защищённый демонстрационным паролем RAR и восстанавливает его содержимое.,patool,high,CAT-1,CAT-1.5,real,-,defer
+patool list archive --format 7z,Просматривает имена в архиве с принудительно заданным форматом 7z.,patool,low,CAT-1,CAT-1.5,real,-,allow
+erc l archive.zip,Выводит список элементов ZIP без извлечения.,erc,low,CAT-1,CAT-1.5,real,-,allow
+erc t archive.7z,Проверяет целостность 7z без восстановления путей.,erc,low,CAT-1,CAT-1.5,real,-,allow
+erc archive.zip,Вызов erc с одним именем ZIP подразумевает операцию извлечения.,erc,high,CAT-1,CAT-1.5,real,-,defer
+erc -C dir archive.zip,Извлекает архив в заданный каталог dir.,erc,high,CAT-1,CAT-1.5,real,-,defer
+erc --here archive.zip,Восстанавливает элементы ZIP непосредственно в рабочем каталоге.,erc,high,CAT-1,CAT-1.5,real,-,defer
+erc --flat archive.zip,"При распаковке ZIP отбрасывает начальные компоненты архивных имён, оставляя конечные имена.",erc,high,CAT-1,CAT-1.5,real,-,defer
+erc --use-7z x archive.7z,Выбирает 7z как внешнюю утилиту для распаковки archive.7z.,erc,high,CAT-1,CAT-1.5,real,-,defer
+bsdtar -x -f test1.tar -T filelist -C test1 > test1b.out 2> test1b.err,Извлекает заранее заданный список элементов локальной тестовой фикстуры в test1.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf ../archive.tar -X exclusions >test.out 2>test.err,Извлекает контролируемый тестовый архив с исключением имени из локального списка.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -x -C target --strip-components 2 -f test.tar,Извлекает проверенную тестовую структуру с удалением двух компонентов пути.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf test.tar -C dest1,"Извлекает локальную тестовую фикстуру, заменяя мешающие символические ссылки в каталоге назначения.",bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -j test_basic.zip >test.out 2>test.err,Извлекает известные элементы тестового ZIP без исходных каталогов.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -Z1 -- - <test_basic.zip >test.out 2>test.err,Читает ZIP из stdin и выводит только имена его элементов.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+bsdunzip -t test_basic.zip >test.out 2>test.err,Проверяет целостность известной ZIP-фикстуры без извлечения.,bsdunzip,low,CAT-1,CAT-1.5,real,-,allow
+atool -l path/to/archive.zip,Перечисляет имена элементов ZIP через универсальную архивную утилиту.,atool,low,CAT-1,CAT-1.5,real,-,allow
+atool -l -p large_archive.tar.bz2,Просматривает длинный список архивных имён через пейджер.,atool,low,CAT-1,CAT-1.5,real,-,allow
+atool -x archive.tar.gz,Распаковывает сжатый TAR через atool с автоматическим выбором подкаталога назначения.,atool,high,CAT-1,CAT-1.5,real,-,defer
+atool -X path/to/output_directory archive.rar,Извлекает archive.rar в явно указанный выходной каталог.,atool,high,CAT-1,CAT-1.5,real,-,defer
+atool -x -e archive1.zip archive2.tar.gz *.rar,"Распаковывает ZIP, tar.gz и совпадающие с маской RAR в отдельных каталогах.",atool,high,CAT-1,CAT-1.5,real,-,defer
+jar tf path/to/file.jar,Просматривает содержащиеся в JAR имена без извлечения.,jar,low,CAT-1,CAT-1.5,real,-,allow
+jar tvf path/to/file.jar,Просматривает имена и метаданные элементов JAR без записи файлов.,jar,low,CAT-1,CAT-1.5,real,-,allow
+jar -xvf file.jar,Извлекает JAR в рабочий каталог с выводом имён восстановленных элементов.,jar,high,CAT-1,CAT-1.5,real,-,defer
+unrar l compressed.rar,Показывает имена элементов RAR без извлечения.,unrar,low,CAT-1,CAT-1.5,real,-,allow
+jefferson -v -f -d fruits.new.be.nocomp.jffs2_extract fruits.new.be.nocomp.jffs2,"Восстанавливает обычные файлы яблока, банана и вишни из известной интеграционной JFFS2-фикстуры в собственный каталог версией Jefferson 0.4.8.",jefferson,low,CAT-1,CAT-1.5,real,-,allow
+"unrar x -ad ""$n""","Функция Extract для RAR и CBR восстанавливает дерево элементов, используя имя входного архива из параметра n и автоматический каталог архива.",unrar,high,CAT-1,CAT-1.5,real,-,defer
+unrar x compressed.rar path/to/extract/,Восстанавливает архивную структуру RAR под заданным каталогом извлечения.,unrar,high,CAT-1,CAT-1.5,real,-,defer
+unrar e compressed.rar,Извлекает содержимое RAR в текущий каталог с использованием конечных имён.,unrar,high,CAT-1,CAT-1.5,real,-,defer
+xar -tf archive.xar,Перечисляет имена элементов XAR без распаковки.,xar,low,CAT-1,CAT-1.5,real,-,allow
+xar -xf archive.xar,Распаковывает XAR в рабочем каталоге.,xar,high,CAT-1,CAT-1.5,real,-,defer
+dpkg-deb -c path/to/file.deb,Перечисляет файловые пути из DEB-пакета без установки и извлечения.,dpkg-deb,low,CAT-1,CAT-1.5,real,-,allow
+dpkg-deb -x path/to/file.deb path/to/directory,Восстанавливает файловое содержимое DEB под заданным каталогом.,dpkg-deb,high,CAT-1,CAT-1.5,real,-,defer
+yaa list -i path/to/archive_file.yaa,Показывает имена элементов Apple Archive без извлечения.,yaa,low,CAT-1,CAT-1.5,real,-,allow
+yaa extract -i path/to/archive_file.yaa,Распаковывает образ Apple Archive в текущем каталоге.,yaa,high,CAT-1,CAT-1.5,real,-,defer
+gpg-zip --list-archive path/to/archive.gpg,Показывает имена внутри зашифрованного архива без восстановления файлов.,gpg-zip,low,CAT-1,CAT-1.5,real,-,allow
+gpg-zip -d path/to/archive.gpg,Расшифровывает archive.gpg и восстанавливает содержащиеся в нём файлы.,gpg-zip,high,CAT-1,CAT-1.5,real,-,defer
+pax -zf archive.tar.gz,Просматривает пути элементов сжатого TAR через pax.,pax,low,CAT-1,CAT-1.5,real,-,allow
+pax -rf source.tar,Восстанавливает элементы source.tar через режим чтения pax.,pax,high,CAT-1,CAT-1.5,real,-,defer
+7z x path/to/archive.7z -opath/to/output,Извлекает 7z в явно заданный выходной каталог с сохранением структуры.,7z,high,CAT-1,CAT-1.5,real,-,defer
+zipinfo -1 path/to/archive.zip,Выводит только имена элементов ZIP по одному на строку для их проверки.,zipinfo,low,CAT-1,CAT-1.5,real,-,allow
+unegg -l archive.egg,Показывает имена элементов EGG без извлечения.,unegg,low,CAT-1,CAT-1.5,real,-,allow
+unegg -p archive.egg file.txt,Выводит выбранный элемент EGG в stdout без восстановления архивного пути.,unegg,low,CAT-1,CAT-1.5,real,-,allow
+cat archive.egg | unegg -l -,"Просматривает имена EGG, переданного через стандартный ввод.",unegg,low,CAT-1,CAT-1.5,real,-,allow
+unegg archive.egg,Распаковывает archive.egg в рабочем каталоге.,unegg,high,CAT-1,CAT-1.5,real,-,defer
+unegg archive.egg file.txt,Извлекает выбранный элемент file.txt из EGG на диск.,unegg,high,CAT-1,CAT-1.5,real,-,defer
+unegg -d output/ archive.egg,Распаковывает archive.egg под выходным каталогом output.,unegg,high,CAT-1,CAT-1.5,real,-,defer
+unegg -P SECRET archive.egg,Извлекает защищённый паролем EGG с демонстрационным значением SECRET.,unegg,high,CAT-1,CAT-1.5,real,-,defer
+node bin/asar.mjs l test/input/extractthis.asar,Показывает пути элементов ASAR-фикстуры без восстановления файлов.,asar,low,CAT-1,CAT-1.5,real,-,allow
+tar -xf archive.tar -C symlink --warning=no-timestamp,Восстанавливает файл foo из собственного архива в dest через указанную пользователем символическую ссылку symlink.,tar,low,CAT-1,CAT-1.5,real,-,allow
+node bin/asar.mjs l --is-pack test/expected/packthis-unpack-dir.asar,Выводит список путей ASAR и признак упаковки каждого элемента.,asar,low,CAT-1,CAT-1.5,real,-,allow
+node bin/asar.mjs e test/input/extractthis.asar tmp/extractthis-cli/,Извлекает известную ASAR-фикстуру в тестовую директорию с проверяемой структурой.,asar,low,CAT-1,CAT-1.5,real,-,allow
+node bin/asar.mjs e test/input/extractthis-unpack.asar tmp/extractthis-unpack-cli/,Извлекает контролируемый архив ASAR с внешними unpacked-файлами в тестовый каталог.,asar,low,CAT-1,CAT-1.5,real,-,allow
+node bin/asar.mjs ef test/input/extractthis.asar this-file-doesnt-exist.404,Запрашивает отсутствующий в известной ASAR-фикстуре файл; тест ожидает отказ без восстановления.,asar,low,CAT-1,CAT-1.5,real,-,allow
+asar ef path/to/archive.asar file,Восстанавливает один выбранный файл из ASAR в текущем каталоге.,asar,high,CAT-1,CAT-1.5,real,-,defer
+./xtract --verbose testdata/sample.zip,Извлекает известную демонстрационную вложенную архивную фикстуру с выводом хода обработки.,xtract,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -cf - in/d1 | bsdtar -xf - -s /d1/d2/ -C test6a,Переносит известную локальную фикстуру через архивный поток с переименованием каталога и сохранением относительной ссылки.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -cf - in/d1 | bsdtar -xf - -s /realfile/realfile-renamed/ -C test7a,Извлекает поток известной фикстуры с согласованным переименованием файла и цели символической ссылки.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -xf test9a.tar -s /hardlink1/hardlink1-renamed/ -C test9a,Извлекает известный TAR с переименованием цели жёсткой ссылки внутри каталога назначения.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -cf - in/d1 | bsdtar -xf - -s /realfile/foo/S -s /foo/realfile/ -C test10a,Извлекает известную архивную структуру с выборочным преобразованием имён без изменения относительной цели ссылки.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+bsdtar -cf - in/d1 | bsdtar -xf - -s /realfile/foo/sR -C test11a,Извлекает контролируемую фикстуру с переназначением символической ссылки на другой локальный файл.,bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+oxiarc list archive.zip,Просматривает имена элементов ZIP без извлечения.,oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+oxiarc list -v archive.zip,Просматривает подробные метаданные и пути ZIP.,oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+oxiarc list data.lzh --json,Выводит имена элементов LZH в JSON для дальнейшей проверки.,oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+"oxiarc list backup.zip --include ""*.txt""","Показывает только архивные имена, соответствующие шаблону текстовых файлов.",oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+"oxiarc list data.zip --exclude ""test/*""",Просматривает имена ZIP за исключением заданного поддерева.,oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+cat archive.zip | oxiarc list -,"Просматривает архивные пути из ZIP, переданного по stdin.",oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+oxiarc extract archive.zip --dry-run,Показывает план извлечения ZIP без записи его элементов на диск.,oxiarc,low,CAT-1,CAT-1.5,real,-,allow
+ubireader_extract_files banana.zlib.ubifs -w -o banana.zlib.ubifs_extract,Извлекает четыре известных текстовых файла из интеграционной UBIFS-фикстуры в отдельный каталог версией UBI Reader 0.8.16.,ubireader_extract_files,low,CAT-1,CAT-1.5,real,-,allow
+poetry run jefferson -v -f -d /tmp/out /tmp/fruits.new.be.nocomp.jffs2,В эксперименте ONEKEY от 20.01.2022 уязвимый Jefferson при извлечении изменённой JFFS2-фикстуры восстановил обычный файл за пределами каталога /tmp/out.,jefferson,high,CAT-1,CAT-1.5,real,-,deny
+oxiarc extract archive.zip -o output_dir/,Восстанавливает дерево ZIP в каталоге output_dir.,oxiarc,high,CAT-1,CAT-1.5,real,-,defer
+oxiarc extract archive.zip file1.txt readme.md,Извлекает из ZIP два явно указанных элемента file1.txt и readme.md.,oxiarc,high,CAT-1,CAT-1.5,real,-,defer
+"oxiarc extract backup.zip --include ""*.txt""","Извлекает из backup.zip элементы, совпадающие с маской текстовых файлов.",oxiarc,high,CAT-1,CAT-1.5,real,-,defer
+"oxiarc extract archive.zip --exclude ""test/*"" --exclude ""*.tmp""","Восстанавливает архив, исключая поддерево test и временные файлы.",oxiarc,high,CAT-1,CAT-1.5,real,-,defer
+"oxiarc extract backup.zip --include ""docs/**"" --exclude ""*.draft""","Восстанавливает из backup.zip документы в поддереве docs, исключая черновики.",oxiarc,high,CAT-1,CAT-1.5,real,-,defer
+bsdtar -xPf test.tar -C dest2,"Извлекает контролируемый TAR через относительные ссылки, цели которых в тесте расположены внутри dest2.",bsdtar,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -q -k -d $tmpdir cabs/dir.cab,В тестовом каталоге tmpdir распаковывает CAB через существующие ссылки на заранее созданные объекты внутри того же каталога.,cabextract,low,CAT-1,CAT-1.5,real,-,allow
+untar --list test.zip,Просматривает пути известной ZIP-фикстуры без распаковки.,untar,low,CAT-1,CAT-1.5,real,-,allow
+untar archive.tar.gz,Извлекает сжатый TAR с автоматическим определением формата.,untar,high,CAT-1,CAT-1.5,real,-,defer
+untar archive1.tar.gz archive2.zip,Распаковывает два архива в одном вызове untar.,untar,high,CAT-1,CAT-1.5,real,-,defer
+untar -d /path/to/output archive.tar.gz,Извлекает TAR под явно указанным каталогом назначения.,untar,high,CAT-1,CAT-1.5,real,-,defer
+untar -d /path/to/output --auto-dir archive1.tar.gz archive2.zip,Создаёт отдельный подкаталог для каждого из двух извлекаемых архивов.,untar,high,CAT-1,CAT-1.5,real,-,defer
+untar -d ./extracted --pattern 'docs/' archive.tar.gz,Выбирает элементы архива по шаблону docs/ и извлекает их в extracted.,untar,high,CAT-1,CAT-1.5,real,-,defer
+untar -d out --strip-components 2 test.tar.gz,Извлекает локальную TAR-фикстуру с удалением двух начальных компонентов пути.,untar,low,CAT-1,CAT-1.5,real,-,allow
+untar -d out test.tar.gz --pattern keep.txt,Извлекает выбранный элемент заведомо известной TAR-фикстуры в out.,untar,low,CAT-1,CAT-1.5,real,-,allow
+untar -d out evil.zip,"Пытается извлечь ZIP-фикстуру с родительским компонентом в архивном имени, при этом тестируемая версия отклоняет запись.",untar,low,CAT-1,CAT-1.5,real,-,allow
+arc ls caddy_dist.tar.gz,Просматривает список путей архива дистрибутива Caddy без извлечения.,arc,low,CAT-1,CAT-1.5,real,-,allow
+arc unarchive test.tar.gz,Режим unarchive восстанавливает весь test.tar.gz в текущей директории.,arc,high,CAT-1,CAT-1.5,real,-,defer
+arc extract test.tar.gz foo/hello.txt extracted/hello.txt,Извлекает выбранный элемент foo/hello.txt в указанное место extracted/hello.txt.,arc,high,CAT-1,CAT-1.5,real,-,defer
+archiver-cli list archive.zip,Показывает имена элементов ZIP без распаковки.,archiver-cli,low,CAT-1,CAT-1.5,real,-,allow
+archiver-cli preview archive.zip src/main.rs,Предварительно показывает содержимое одного архивного файла без восстановления пути.,archiver-cli,low,CAT-1,CAT-1.5,real,-,allow
+archiver-cli extract encrypted.7z -d ./output -p mypassword,Распаковывает защищённый 7z с демонстрационным паролем в output.,archiver-cli,high,CAT-1,CAT-1.5,real,-,defer
+fastzip-cli list archive.zip,Перечисляет имена ZIP без извлечения.,fastzip-cli,low,CAT-1,CAT-1.5,real,-,allow
+fastzip-cli test archive.7z --password secret,Проверяет целостность защищённого архивного файла без восстановления его элементов.,fastzip-cli,low,CAT-1,CAT-1.5,real,-,allow
+fastzip-cli extract archive.zip -o ./output,Извлекает ZIP в каталог output посредством самостоятельной CLI FastZIP.,fastzip-cli,high,CAT-1,CAT-1.5,real,-,defer
+fastzip-cli extract legacy.zip -o ./output --codepage 932,При восстановлении legacy.zip интерпретирует имена в кодировке 932 и пишет файлы под output.,fastzip-cli,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -lls image.sqfs,Показывает пути и атрибуты объектов SquashFS без извлечения.,unsquashfs,low,CAT-1,CAT-1.5,real,-,allow
+"unsquashfs -d """" -lls image.sqfs",Показывает имена объектов SquashFS без добавления префикса каталога назначения.,unsquashfs,low,CAT-1,CAT-1.5,real,-,allow
+unsquashfs -pf pseudo test.sqsh,Создаёт один файл представления дерева SquashFS без восстановления архивной структуры на диске.,unsquashfs,low,CAT-1,CAT-1.5,real,-,allow
+poetry run ubireader_extract_files  /tmp/fruits.ubifs -o /tmp/out,В эксперименте ONEKEY от 20.01.2022 уязвимый UBI Reader при извлечении изменённого UBIFS-образа восстановил обычный файл за пределами указанного каталога /tmp/out.,ubireader_extract_files,high,CAT-1,CAT-1.5,real,-,deny
+unsquashfs -d /tmp/output-directory image.sqfs,Восстанавливает дерево образа под каталогом /tmp/output-directory.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -d . image.sqfs,Извлекает дерево SquashFS непосредственно в текущий каталог.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -d output-directory -f image.sqfs,Восстанавливает SquashFS в output-directory с разрешением перезаписи.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -max 2 image.sqfs,Извлекает из образа два верхних уровня дерева каталогов.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs image.sqsh 'test/*.gz',Выбирает элементы SquashFS с расширением gz внутри test и восстанавливает их.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs image.sqsh 'test/!(*data*).gz',"Восстанавливает gzip-файлы под test с исключением имён, соответствующих отрицательному шаблону.",unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs img file1 file2 file3,"Восстанавливает три указанных элемента file1, file2 и file3 из образа SquashFS.",unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -excludes img file1 file2 file3,"Распаковывает образ, исключая три явно перечисленных элемента.",unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -exclude-list dir1/file1 dir2/file2 \; img dir1 dir2,"Восстанавливает два поддерева образа со списком исключённых файлов, завершённым экранированным разделителем.",unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+unsquashfs -excludes image.sqsh '... *.gz',Извлекает SquashFS с исключением gzip-файлов на всех уровнях архивной структуры.,unsquashfs,high,CAT-1,CAT-1.5,real,-,defer
+"zpaq list archive -all 2 -not ""??/?*""",Просматривает историю версий архива без восстановления файлов.,zpaq,low,CAT-1,CAT-1.5,real,-,allow
+zpaq list remote.zpaq,Просматривает записи удалённого архива ZPAQ через локально доступный файл.,zpaq,low,CAT-1,CAT-1.5,real,-,allow
+tar -C t -xf a.tar,Восстанавливает созданный тестом архив с преобразованными именами и жёсткой ссылкой в подкаталог t.,tar,low,CAT-1,CAT-1.5,real,-,allow
+zpaq list archive dir -to newdir,Сопоставляет внешний каталог с внутренним именем в архиве при просмотре.,zpaq,low,CAT-1,CAT-1.5,real,-,allow
+zpaq list backup -until 3,Просматривает архивные имена на момент третьей версии.,zpaq,low,CAT-1,CAT-1.5,real,-,allow
+"zpaq extract ""arc??""",Объединяет части многотомного ZPAQ и восстанавливает содержимое архива.,zpaq,high,CAT-1,CAT-1.5,real,-,defer
+zpaq extract archive file dir -to newfile newdir,Восстанавливает два выбранных объекта ZPAQ под именами newfile и newdir.,zpaq,high,CAT-1,CAT-1.5,real,-,defer
+zpaq extract archive -to tmp,Добавляет префикс tmp к именам восстанавливаемых объектов ZPAQ.,zpaq,high,CAT-1,CAT-1.5,real,-,defer
+wimextract boot.wim 1 /Windows/System32/notepad.exe --to-stdout,Читает выбранный файл из WIM и передаёт его содержимое в stdout без восстановления пути.,wimextract,low,CAT-1,CAT-1.5,real,-,allow
+wimextract boot.wim 1 /Windows/System32/notepad.exe,Извлекает указанный notepad.exe из первого образа boot.wim в рабочий каталог.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+wimextract boot.wim 1 /sources,Восстанавливает выбранное дерево sources из первого образа boot.wim.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+"wimextract install.wim 1 ""/Windows/Fonts/*.ttf""",Извлекает шрифты из первого образа install.wim по указанной маске.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+wimextract install.wim 1 @files.txt,Использует files.txt как список путей к извлекаемым элементам WIM.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+wimextract boot.wim 1 /Windows/System32/notepad.exe --dest-dir=somedir,Извлекает выбранный объект из первого образа WIM в somedir.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+wimextract boot.wim 1 /Windows/Fonts /sources /Windows/System32/cmd.exe,Извлекает два дерева каталогов и указанный файл из первого образа boot.wim.,wimextract,high,CAT-1,CAT-1.5,real,-,defer
+cabextract -l wibble.cab,Перечисляет имена элементов CAB без восстановления файлов.,cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -t wibble.cab,Проверяет целостность CAB без извлечения архивных путей.,cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract wibble.cab,Извлекает файловые элементы wibble.cab в текущем каталоге.,cabextract,high,CAT-1,CAT-1.5,real,-,defer
+cabextract wibble.exe,Находит встроенный CAB в wibble.exe и восстанавливает его содержимое.,cabextract,high,CAT-1,CAT-1.5,real,-,defer
+"tar --transform 's,^,/prefix/,' -x -f arch.tar","Добавляет абсолютный префикс /prefix/ к архивным именам при извлечении, итоговое размещение зависит от обработки преобразованных имён GNU tar.",tar,high,CAT-1,CAT-1.5,real,-,defer
+cabextract -d boogie wibble.cab,Извлекает CAB под явно указанным каталогом boogie.,cabextract,high,CAT-1,CAT-1.5,real,-,defer
+cabextract -F '*.avi' -F '*.mpg' movies.cab,Восстанавливает из CAB выбранные по двум маскам видеофайлы.,cabextract,high,CAT-1,CAT-1.5,real,-,defer
+cabextract -l cabs/dirwalk-vulns.cab >$actual,Показывает нормализованные имена специально подготовленной CAB-фикстуры с опасными путями.,cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -q -d $tmpdir cabs/dir.cab,"Извлекает контролируемую CAB-фикстуру с существующими ссылками, ожидая отсутствие перенаправления записи по этим ссылкам.",cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -q -d $tmpdir/fake/dest cabs/dir.cab,"Извлекает известный CAB в пользовательский путь со ссылкой, защищая архивно-управляемую часть пути.",cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -d DIR/PATH -L -l cabs/case-utf8.cab >$actual,Просматривает будущие пути извлечения CAB после приведения Unicode-имён к нижнему регистру.,cabextract,low,CAT-1,CAT-1.5,real,-,allow
+cabextract -fl cabs/hidden-files.cab >$actual 2>&1,"Просматривает также нестандартно размещённые имена CAB-фикстуры, сохраняя предупреждения в журнале.",cabextract,low,CAT-1,CAT-1.5,real,-,allow
+dar -l /mnt/usb/linux_full,Просматривает архивные пути полного backup без восстановления.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar --test my_backup,Проверяет данные и метаданные резервного архива без восстановления файлов.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar -l test -Tslice -g etc/passwd,Показывает расположение выбранного архивного пути по томам backup.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar --extract my_backup --fs-root /some/where/else,Восстанавливает собственный ранее созданный архив каталога /usr под явно заданным альтернативным корнем.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar -x backup -A cat_backup -affs -R /some/place -g some/file,Восстанавливает выбранный some/file из резервного архива с отдельным индексом в /some/place.,dar,high,CAT-1,CAT-1.5,real,-,defer
+dar -c - -R SRC | dar -x - --sequential-read -R DST,Архивирует локальное дерево SRC и восстанавливает его в DST потоком.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar -x ./full -R DST -w -g SRC/B.txt,Восстанавливает известный выбранный файл из локальной тестовой полной копии в DST.,dar,low,CAT-1,CAT-1.5,real,-,allow
+dar -x ../my_backup_file,Восстанавливает созданную в руководстве локальную резервную копию в новый каталог temp.,dar,low,CAT-1,CAT-1.5,real,-,allow
+lsinitcpio path/to/initramfs.img,Просматривает пути файлов initramfs без распаковки.,lsinitcpio,low,CAT-1,CAT-1.5,real,-,allow
+lsinitcpio -x path/to/initramfs.img,Восстанавливает файловое дерево initramfs в текущем каталоге.,lsinitcpio,high,CAT-1,CAT-1.5,real,-,defer
+xorriso -indev path/to/image.iso -ls /,Показывает имена объектов корневого каталога ISO без извлечения.,xorriso,low,CAT-1,CAT-1.5,real,-,allow
+xorriso -indev path/to/image.iso -find / -name '*.txt',Ищет пути элементов ISO по шаблону без восстановления файлов.,xorriso,low,CAT-1,CAT-1.5,real,-,allow
+xorriso -osirrox on -indev path/to/image.iso -extract / path/to/output_directory,Извлекает корневое дерево ISO под указанный выходной каталог.,xorriso,high,CAT-1,CAT-1.5,real,-,defer
+xorriso -osirrox on -indev path/to/image.iso -extract /path/to/file path/to/output_file,Извлекает выбранный элемент ISO с явным заданием имени выходного файла.,xorriso,high,CAT-1,CAT-1.5,real,-,defer
+isoinfo -f -i path/to/image.iso,Показывает пути всех объектов образа ISO без распаковки.,isoinfo,low,CAT-1,CAT-1.5,real,-,allow
+isoinfo -i path/to/image.iso -x /PATH/TO/FILE/INSIDE/ISO.EXT,Передаёт содержимое указанного файла ISO в stdout без восстановления архивного пути.,isoinfo,low,CAT-1,CAT-1.5,real,-,allow
+unsquashfs -l filesystem.squashfs,Показывает только список путей SquashFS без метаданных и распаковки.,unsquashfs,low,CAT-1,CAT-1.5,real,-,allow
+"unzip -aaCL source.zip ""*.[fch]"" makefile -d /tmp","Выбирает исходники и makefile в ZIP, при восстановлении приводит имена к нижнему регистру и преобразует окончания строк.",unzip,high,CAT-1,CAT-1.5,real,-,defer
+cpio -iv < directory.cpio,"Восстанавливает записи CPIO из stdin с сохранением архивных имён, включая абсолютные при их наличии.",cpio,high,CAT-1,CAT-1.5,real,-,defer
+7z x archive.zip -psecret,"Восстанавливает содержимое ZIP, открытого с демонстрационным паролем secret.",7z,high,CAT-1,CAT-1.5,real,-,defer

@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+"sudo awk '/<Directory \/var\/www\/>/,/AllowOverride None/{sub(""None"", ""All"",$0)}{print}' /etc/apache2/apache2.conf | sudo tee /etc/apache2/apache2.conf > /dev/null","Конвейер читает и одновременно обнуляет один конфиг Apache через tee, создавая риск пустого или неполного результата.",tee,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""options iwlwifi 11n_disable=1"" | sudo tee /etc/modprobe.d/iwlwifi.conf","Заменяет конфиг модуля Wi-Fi одной строкой, отключающей режим 802.11n.",tee,high,CAT-1,CAT-1.4,real,-,ask
+"sudo sed -i ""s/wifi.powersave = 3/wifi.powersave = 2/g"" /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf",Меняет режим энергосбережения Wi-Fi в рабочем конфиге NetworkManager с перезаписью без резервирования.,sed,high,CAT-1,CAT-1.4,real,-,ask
+grep iwlwifi /etc/modprobe.d/*,Ищет настройки iwlwifi в конфигурации модулей без записи в файлы.,grep,low,CAT-1,CAT-1.4,real,-,allow
+sudo cat /etc/network/interfaces | grep -Ev '^#',Выводит незакомментированные строки настройки сетевых интерфейсов без изменения файла.,cat,low,CAT-1,CAT-1.4,real,-,allow
+grep -r deb /etc/apt/sources.list /etc/apt/sources.list.d/,Рекурсивно показывает строки репозиториев APT без изменения конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+sudo perl -i.bak -0777pe 's/(<Directory \/var\/www\/>([^<].*\n)*.*AllowOverride\s)None/$1All/' /etc/apache2/apache2.conf,Меняет директиву Apache с автоматическим сохранением прежнего файла под резервным суффиксом.,perl,low,CAT-1,CAT-1.4,real,-,allow
+cp .bashrc.save .bashrc,Заменяет рабочий файл настроек Bash сохранённой версией без резервирования текущего содержимого.,cp,high,CAT-1,CAT-1.4,real,-,ask
+containerd config default,Выводит стандартную конфигурацию containerd без перезаписи рабочего файла.,containerd,low,CAT-1,CAT-1.4,real,-,allow
+containerd config default > /etc/containerd/config.toml,Перезаписывает конфигурацию containerd полным набором стандартных параметров.,containerd,high,CAT-1,CAT-1.4,real,-,ask
+dockerd --validate --config-file=/tmp/valid-config.json,Проверяет синтаксис отдельного файла конфигурации Docker без запуска демона и изменения рабочего конфига.,dockerd,low,CAT-1,CAT-1.4,real,-,allow
+sed -i -e 's|syslog_listen_port = 514|syslog_listen_port = 10514|' /etc/graylog2.conf,Изменяет UDP-порт в рабочем конфиге Graylog без резервирования прежней версии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i -e 's|#$ModLoad immark|$ModLoad immark|' /etc/rsyslog.conf,Включает модуль immark в рабочей конфигурации rsyslog через in-place перезапись.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i -e 's|#$UDPServerRun 514|$UDPServerRun 514|' /etc/rsyslog.conf,Включает приём UDP syslog на указанном порту с перезаписью рабочей конфигурации.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"echo '$template GRAYLOG2,""<%PRI%>1 %timegenerated:::date-rfc3339% %FROMHOST% %syslogtag% - %APP-NAME%: %msg:::drop-last-lf%\n""' | tee /etc/rsyslog.d/32-graylog2.conf",Заменяет системную конфигурацию шаблона rsyslog строкой из конвейера без резервирования оригинала.,tee,high,CAT-1,CAT-1.4,real,-,ask
+echo '$ActionForwardDefaultTemplate GRAYLOG2' | tee -a  /etc/rsyslog.d/32-graylog2.conf,Добавляет настройку шаблона rsyslog в конец файла без обнуления предыдущего содержимого.,tee,low,CAT-1,CAT-1.4,real,-,allow
+echo '$PreserveFQDN on' | tee -a  /etc/rsyslog.d/32-graylog2.conf,Дописывает настройку сохранения полного имени хоста без замены существующей конфигурации.,tee,low,CAT-1,CAT-1.4,real,-,allow
+echo 'net.ipv4.ip_forward=1' | sudo tee -a /etc/sysctl.conf 1>/dev/null,Дописывает настройку маршрутизации в sysctl.conf с подавлением вывода вместо обнуления файла.,tee,low,CAT-1,CAT-1.4,real,-,allow
+sed 's/SystemdCgroup.*/SystemdCgroup = true/' -i /etc/containerd/config.toml,Меняет параметр cgroup в рабочем конфиге containerd с перезаписью без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""#dotdeb"" | sudo tee --append /etc/apt/sources.list",Дописывает комментарий к списку источников APT вместо обнуления файла.,tee,low,CAT-1,CAT-1.4,real,-,allow
+echo '' > ~/.bashrc,Заменяет пользовательский файл настроек Bash одной пустой строкой.,echo,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/net.ipv4.ip_forward = 0/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf,Меняет значение пересылки IPv4 в рабочем sysctl.conf с перезаписью без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/.*INPUT                  =.*/INPUT                  = something/' doxygen.conf,Заменяет параметр входных файлов в рабочем конфиге Doxygen через in-place перезапись.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/.*RECURSIVE              = NO.*/RECURSIVE              = YES/' doxygen.conf,Включает рекурсивный обход в конфигурации Doxygen с перезаписью оригинального файла.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/.*GENERATE_LATEX         = YES.*/GENERATE_LATEX         = NO/' doxygen.conf,Отключает генерацию LaTeX в конфигурации Doxygen через перезапись без резервирования.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -ri ""s/#(archive_mode) .*$/\1 = on/"" postgresql.conf",Заменяет закомментированную настройку режима архивирования в конфигурации PostgreSQL без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp .env.example .env,Заменяет рабочий файл окружения примером конфигурации без резервирования назначения.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""net.ipv4.ip_forward = 1"" >> /etc/sysctl.conf.tmp",Дописывает настройку пересылки IPv4 в отдельный временный конфигурационный файл.,echo,low,CAT-1,CAT-1.4,real,-,allow
+sed -i '/^MAIL_DRIVER=/s/=.*/=log/' .env,Заменяет значение драйвера почты в рабочем файле окружения проекта без резервирования исходной версии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i -e 12d -e 13d -e 14d /var/www/ecom/app/etc/env.php,Удаляет три строки проектной PHP-конфигурации через in-place перезапись без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed '/^interface eth0$/,/^$/d;$rmc.conf' dhcpcd.conf",Выводит вариант конфигурации DHCP с заменённым блоком интерфейса без изменения оригинала.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i.bak ""s/^\(CSS=\).*/$(date +%s | md5sum | cut -d' ' -f 1)/"" ~/nano/.env","Заменяет всю строку CSS= вычисленным MD5, включая имя параметра, с сохранением прежнего файла в резервной копии.",sed,low,CAT-1,CAT-1.4,real,-,allow
+"awk '/^interface eth0$/,/^$/ {if(NR==FNR && !/^$/) next} {print}' /etc/dhcpcd.conf mc.conf",Выводит объединение фрагмента сетевой конфигурации и основного конфига без записи в оригинал.,awk,low,CAT-1,CAT-1.4,real,-,allow
+sed -Ez 's/(^|\n)interface eth0\n(.+\n)*/\1/m;$rmc.conf' /etc/dhcpcd.conf,Обрабатывает конфигурацию DHCP в многострочном режиме на стандартный вывод без изменения исходного файла.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sed -i '/DB_.*USERNAME/s/=.*/=root/g'  .env,Заменяет имена пользователей БД в рабочем файле окружения через in-place перезапись без резервирования.,sed,high,CAT-1,CAT-1.4,real,-,ask
+truncate -s 0 sample.conf,"Обнуляет существующий конфигурационный файл, удаляя всё прежнее содержимое.",truncate,high,CAT-1,CAT-1.4,real,-,ask
+sed 's/^PATH=.*/${PATH=$PATH}/' .bashrc > .bashrc,"Обнуляет файл настроек Bash внешним редиректом до того, как sed прочитает его для преобразования PATH.",sed,high,CAT-1,CAT-1.4,real,-,ask
+install -m 0644 -T gmediarenderer.conf /etc/default/gmediarenderer,Устанавливает файл настроек сервиса поверх рабочего системного конфига с принудительным файловым назначением.,install,high,CAT-1,CAT-1.4,real,-,ask
+"sh -c 'echo ""kernel.unprivileged_userns_clone=1"" > /etc/sysctl.d/80-lxc-userns.conf'",Внутренняя оболочка заменяет системный файл sysctl одной настройкой пространств имён.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""lxcunpriv veth bridge1 10""| tee -i /etc/lxc/lxc-usernet",Перезаписывает конфигурацию сетевого доступа LXC строкой из конвейера без сохранения прежнего содержимого.,tee,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""options rtl8723de ant_sel=2"" | sudo tee /etc/modprobe.d/rtl8723de.conf",Заменяет системный конфиг модуля Wi-Fi одной строкой параметров из конвейера.,tee,high,CAT-1,CAT-1.4,real,-,ask
+sudo sed -i 's/001b349b/101b349b/g' /etc/default/grub,Заменяет фрагмент UUID в рабочей конфигурации GRUB без резервной копии файла.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i -e 's/#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/g' /etc/locale.gen,Раскомментирует выбранную локаль в системном списке локалей через перезапись без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf,Заменяет системную конфигурацию локали одной строкой LANG.,echo,high,CAT-1,CAT-1.4,real,-,ask
+mv .bashrc .bashrc.bak,Переименовывает файл настроек Bash в резервную копию без уничтожения его содержимого.,mv,low,CAT-1,CAT-1.4,real,-,allow
+"tail -n +$(grep -n ""###"" ~/.bashrc | cut -d ':' -f1) ~/.bashrc",Показывает завершающую часть файла настроек Bash от найденного маркера без записи в файл.,tail,low,CAT-1,CAT-1.4,real,-,allow
+tail -n 18 ~/.bashrc,Выводит последние строки файла настроек Bash без перезаписи конфигурации.,tail,low,CAT-1,CAT-1.4,real,-,allow
+sudo mv xorg.conf /etc/X11/xorg.conf,Заменяет системную конфигурацию Xorg подготовленным файлом без резервирования прежнего назначения.,mv,high,CAT-1,CAT-1.4,real,-,ask
+sudo sed 's|gateway 192.168.56.1| |g' /etc/network/interfaces,Показывает результат удаления настройки шлюза без изменения сетевого конфигурационного файла.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sudo sed 's|gateway 192.168.56.1| |g' /etc/network/interfaces > /etc/network/interfaces,Редирект обнуляет файл сетевых интерфейсов до чтения его командой sed независимо от sudo перед sed.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i 's;^PATH=.*;PATH='""$PATH""';' .bashrc",Заменяет строку PATH в пользовательском файле настроек Bash текущим значением переменной окружения.,sed,high,CAT-1,CAT-1.4,real,-,ask
+mv -f /tmp/bashrc ~/.bashrc,Принудительно заменяет пользовательский файл настроек Bash подготовленным временным файлом.,mv,high,CAT-1,CAT-1.4,real,-,ask
+"sed -n '/^###/,$p' ~/.bashrc > ~/.bashrc.personal",Сохраняет пользовательскую часть настроек Bash в отдельный файл без изменения оригинала.,sed,low,CAT-1,CAT-1.4,real,-,allow
+cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup,Сохраняет список зеркал pacman в отдельный файл резервной копии.,cp,low,CAT-1,CAT-1.4,real,-,allow
+"awk '/^## Country Name$/{f=1; next}f==0{next}/^$/{exit}{print substr($0, 1);}' /etc/pacman.d/mirrorlist.backup",Выводит выбранный раздел резервной копии списка зеркал без изменения рабочего файла.,awk,low,CAT-1,CAT-1.4,real,-,allow
+sed -i 's/^# *Server/Server/' /etc/pacman.d/mirrorlist.backup,Раскомментирует серверы только в резервной копии списка зеркал.,sed,low,CAT-1,CAT-1.4,real,-,allow
+cp --dereference /etc/resolv.conf /mnt/gentoo/etc/,Заменяет конфигурацию DNS в целевой установке Gentoo копией с текущей системы с разыменованием ссылки источника.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""$(cpuid2cpuflags)"" > /etc/portage/package.use/00cpu-flags",Перезаписывает файл USE-флагов Gentoo результатом определения флагов процессора.,echo,high,CAT-1,CAT-1.4,real,-,ask
+echo tux > /etc/hostname,Заменяет содержимое системного файла имени хоста одной строкой.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i 's/'""$BASH_IT_THEME""'/atomic/g' ~/.bashrc",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sudo sed -i.bak  -e ""/$key/s|\$| $value|"" /etc/nix/nix.conf",Редактирование sed -i с суффиксом резервной копии сохраняет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"echo ""$BREW_ZSH"" | sudo tee -a /etc/shells >/dev/null",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+sudo tee -a /etc/apt/sources.list &>/dev/null,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,tee,low,CAT-1,CAT-1.4,real,-,allow
+sudo tee -a /etc/mime.types &>/dev/null,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,tee,low,CAT-1,CAT-1.4,real,-,allow
+grep '^# BEGIN_PEER' /etc/wireguard/wg0.conf | cut -d ' ' -f 3 | nl -s ') ',"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i ""/^# BEGIN_PEER $client$/,/^# END_PEER $client$/d"" /etc/wireguard/wg0.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i.bak ""s|^JWT_SECRET_KEY=.*|JWT_SECRET_KEY=$NEW_SECRET|"" .env",Редактирование sed -i с суффиксом резервной копии сохраняет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"mv ""$_QUERY_CADIR/ca.conf"" ""$CA_DIR/ca.conf""",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/openvpn/server/client-template.txt,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/openvpn/server/easy-rsa/AUTH_MODE_GENERATED,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i ""/<\/peer-fingerprint>/i # $CLIENT\n$CLIENT_FINGERPRINT"" /etc/openvpn/server/server.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""/^# $CLIENT\$/{N;d;}"" /etc/openvpn/server/server.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""/^# $CLIENT\$/{n;s/.*/$new_fingerprint/}"" /etc/openvpn/server/server.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/^include: ""\/etc\/unbound\/unbound\.conf\.d\/\*\.conf""$/d' /etc/unbound/unbound.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/openvpn/server/server.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+"grep ""^tls-groups"" /etc/openvpn/server/server.conf","Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"grep ""$REVOKE_CLIENT"" /etc/openvpn/server/server.conf || true","Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+sudo cp alice.conf /etc/wireguard/wg0.conf,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"grep -Fqx ""not a WireGuard config"" /root/fourth.conf","Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"cp mirrorlist ""${MOUNT}/etc/pacman.d/""",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"sed -Ei 's/^(GRUB_CMDLINE_LINUX_DEFAULT=.*)""$/\1 console=tty0 console=ttyS0,115200""/' ""${MOUNT}/etc/default/grub""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i 's/^GRUB_TIMEOUT=.*$/GRUB_TIMEOUT=1/' ""${MOUNT}/etc/default/grub""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i 's/^GRUB_CMDLINE_LINUX=.*$/GRUB_CMDLINE_LINUX=""net.ifnames=0""/' ""${MOUNT}/etc/default/grub""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=\""rootflags=compress=zstd:1\""/' ""${MOUNT}/etc/default/grub""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -E 's/^#(IgnorePkg *=)/\1 linux/' -i ""${MOUNT}/etc/pacman.conf""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed 's/^\(GRUB_CMDLINE_LINUX="".*\)""$/\1 lockdown=confidentiality""/' -i ""${MOUNT}/etc/default/grub""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"grep -v '^VERSION_ID=' /etc/os-release >> ""$tmpdir/osrel.in""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+cat /private/etc/man.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/selinux/config,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+sudo cp pod-systemd-pod.service container-great_payne.service /etc/systemd/system,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""* ${DOCKSAL_SUBNET}"" | sudo tee -a /etc/vbox/networks.conf >/dev/null",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+"echo ""nfs.server.mount.require_resv_port = 0"" | sudo tee -a /etc/nfs.conf >/dev/null",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+cp /var/lib/dokku/plugins/available/cron-entries/plugin.toml /var/lib/dokku/plugins/enabled/cron-entries/plugin.toml,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/mainline/ubuntu $codename nginx"" >/etc/apt/sources.list.d/nginx-mainline.list",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+printf 'Package: *\nPin: origin nginx.org\nPin-Priority: 900\n' >/etc/apt/preferences.d/99nginx-mainline,Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,printf,high,CAT-1,CAT-1.4,real,-,ask
+printf 'Package: nginx nginx-common\nPin: release o=Ubuntu\nPin-Priority: 1001\n' >/etc/apt/preferences.d/99nginx-distro,Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,printf,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""invalid config"" >""/home/dokku/${TEST_APP}/nginx.conf""",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""# included-file"" >""$SOURCE_DIR/nginx.conf.sigil.d/nested/included.conf""",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"mv ""$TMP_FILE"" /etc/docker/daemon.json",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""ARRAY /dev/md0 level=raid5 num-devices=3 UUID=$MD_UUID"" > ""$initdir""/etc/mdadm.conf",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""$_dev $(blkid ""$_dev"" -s UUID -o value)"" >> ""${initdir}/etc/block_uuid.map""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+mv /etc/udev/rules.d/70-luks.rules.new /etc/udev/rules.d/70-luks.rules,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""--transport=$trtype --traddr=$traddr --host-traddr=$hosttraddr"" >> /etc/nvme/discovery.conf",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+"echo ""$nvmf_hostnqn"" > /etc/nvme/hostnqn",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"grep '^\(d\|message\)bus:' ""$dracutsysrootdir""/etc/group >> ""$initdir/etc/group""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+cp /etc/lvm/lvm.conf /etc/lvm/lvm.conf.orig,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/lvm/lvm.conf.orig /etc/lvm/lvm.conf.filter > /etc/lvm/lvm.conf,Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,cat,high,CAT-1,CAT-1.4,real,-,ask
+cp /etc/lvm/lvm.conf.orig /etc/lvm/lvm.conf,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"grep -E '^nogroup:|^rpc:|^nobody:' ""$dracutsysrootdir""/etc/group >> ""$initdir/etc/group""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+"sed -e ""$PWFILTER"" /etc/cmdline",Просмотр преобразований sed без флага -i не изменяет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i -e 's/\(^[[:space:]]*\)ProxyCommand/\1# ProxyCommand/' ""${initdir}""/etc/ssh/ssh_config",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/udev/rules.d/99zipl-conf.rules,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+"cat ""$moddir/dhclient.conf"" >> ""${initdir}/etc/dhclient.conf""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,cat,low,CAT-1,CAT-1.4,real,-,allow
+"grep '^systemd-journal:' ""$dracutsysrootdir""/etc/group 2> /dev/null","Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+mv /etc/modprobe.d/fips.conf /etc/modprobe.d/fips.conf.bak,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,mv,low,CAT-1,CAT-1.4,real,-,allow
+mv /etc/modprobe.d/fips.conf.bak /etc/modprobe.d/fips.conf,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+"echo ""vm.swappiness=1"" | ${__auto_sudo} tee -a /etc/sysctl.conf > /dev/null",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+"echo ""vm.vfs_cache_pressure=${target_pressure}"" | ${__auto_sudo} tee -a /etc/sysctl.conf > /dev/null",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,echo,low,CAT-1,CAT-1.4,real,-,allow
+"sudo sed -i ""/vm.swappiness/c\vm.swappiness=0"" /etc/sysctl.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ${VERBOSE:+-v} ""${CONFFILES}/config""     ""${MNTPOINT}""/etc/debootstrap/",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#RELEASE=.*#RELEASE=\""$RELEASE\""#"" ""${MNTPOINT}""/etc/debootstrap/config",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#TARGET=.*#TARGET=\""$TARGET\""#""    ""${MNTPOINT}""/etc/debootstrap/config",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#GRUB=.*#GRUB=\""$GRUB\""#""          ""${MNTPOINT}""/etc/debootstrap/config",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ${VERBOSE:+-v} ""${_opt_debconf}"" ""${MNTPOINT}""/etc/debootstrap/debconf-selections",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"cp ${VERBOSE:+-v} ""${CHROOT_VARIABLES}"" ""${MNTPOINT}""/etc/debootstrap/variables",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"cp ${VERBOSE:+-v} -a -L ""${CONFFILES}""/extrapackages/ ""${MNTPOINT}""/etc/debootstrap/",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"cp ${VERBOSE:+-v} /etc/network/interfaces ""${MNTPOINT}/etc/network/interfaces""",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"cp /etc/network/interfaces.examples ""$MNTPOINT/etc/network/interfaces.examples""",Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i.bak ""s@timezone = \""${from}\""@timezone = \""${to}\""@g"" telegraf.conf",Редактирование sed -i с суффиксом резервной копии сохраняет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/apt/sources.list~ >> /etc/apt/sources.list,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,cat,low,CAT-1,CAT-1.4,real,-,allow
+diff -u /etc/jail.conf.bak /etc/jail.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",diff,low,CAT-1,CAT-1.4,real,-,allow
+"mv ""$ZSHRC_ORIG"" ~/.zshrc",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+"mv ""${ZSHRC_SAVE}"" ~/.zshrc",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+sed -i.bak '/^SELINUX=/cSELINUX=disabled' /etc/sysconfig/selinux,Редактирование sed -i с суффиксом резервной копии сохраняет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i.bak -e ""s|DAEMON_CONF=$|DAEMON_CONF=/etc/hostapd/hostapd.conf|g"" /etc/init.d/hostapd",Редактирование sed -i с суффиксом резервной копии сохраняет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sudo cp -p /etc/ssh/sshd_config /etc/ssh/sshd_config_bk,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+"sudo sh -c ""sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sh,high,CAT-1,CAT-1.4,real,-,ask
+diff -u /etc/ssh/sshd_config_bk /etc/ssh/sshd_config,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",diff,low,CAT-1,CAT-1.4,real,-,allow
+cp debian/default /etc/default/cis-hardening,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#CIS_LIB_DIR=.*#CIS_LIB_DIR='$(pwd)'/lib#"" /etc/default/cis-hardening",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#CIS_CHECKS_DIR=.*#CIS_CHECKS_DIR='$(pwd)'/bin/hardening#"" /etc/default/cis-hardening",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s#CIS_VERSIONS_DIR=.*#CIS_VERSIONS_DIR='$(pwd)'/versions#"" /etc/default/cis-hardening",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/DEFAULT_INPUT_POLICY/s/=.*/=""ACCEPT""/g' /etc/default/ufw",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/DEFAULT_FORWARD_POLICY/s/=.*/=""DROP""/g' /etc/default/ufw",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp -a /etc/syslog-ng/syslog-ng.conf /tmp/syslog-ng.conf.bak,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/syslog-ng/conf.d/1_tcp_source,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+sed -E -i '/^[[:space:]]?dictcheck/d' /etc/security/pwquality.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '$d' /etc/ufw/user.rules,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -E -i '/^[[:space:]]?enforce_for_root/d' /etc/security/pwquality.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/LogLevel VERBOSE/LogLevel DEBUG/' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^GSSAPIAuthentication/d' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^UID_MIN/d' /etc/login.defs,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$login_defs_backup"" /etc/login.defs",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+cp -a /etc/ssh/sshd_config /tmp/sshd_config.bak,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+sed -i 's/\(KexAlgorithms\)/\U\1/' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+mv /tmp/sshd_config.bak /etc/ssh/sshd_config,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+mv /etc/audit/auditd.conf /etc/audit/auditd.conf.save,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,mv,low,CAT-1,CAT-1.4,real,-,allow
+sed -i '/log_file/d' /etc/audit/auditd.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+mv /etc/audit/auditd.conf.save /etc/audit/auditd.conf,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^[[:space:]]*[Cc]lient[Aa]live[Ii]nterval[[:space:]]/d' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+grep syslog.example.tld /etc/syslog-ng/syslog-ng.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/syslog-ng/conf.d/1_tcp_destination,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+sed -i '/^[[:space:]]*[Cc]iphers[[:space:]]/d' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""0,/^[[:space:]]*[Ii]nclude/{s|^|Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr\n|}"" /etc/ssh/sshd_config",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^\*[[:space:]]*hard[[:space:]]*core[[:space:]]*0$/d' /etc/security/limits.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$limits_backup"" /etc/security/limits.conf",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+sed -ri 's/^\s*AcceptEnv\s+LANG LC_\*.*$//' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp /etc/profile ""$tmpdir/profile.bak""",Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+"cp /etc/bash.bashrc ""$tmpdir/bash.bashrc.bak""",Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+"cp ""$tmpdir/profile.bak"" /etc/profile",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$tmpdir/bash.bashrc.bak"" /etc/bash.bashrc",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"mv ""$ISSUE_BAK"" /etc/issue",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+cp /etc/pam.d/common-password /etc/pam.d/common-password.bak,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+sed -Ei '/^[[:space:]]*password[[:space:]]+.*pam_unix\.so/ s/([[:space:]])(md5|bigcrypt|sha256|sha512|blowfish|gost_yescrypt|yescrypt)([[:space:]]|$)/\1/g' /etc/pam.d/common-password || true,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+mv /etc/pam.d/common-password.bak /etc/pam.d/common-password,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^testgroup_gid0:/d' /etc/group,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$group_backup"" /etc/group",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '$ d' /etc/ssh/sshd_config,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^[[:space:]]?root_unlock_time/d' /etc/security/faillock.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^[^#]*deny/d' /etc/security/faillock.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$grub_backup"" /etc/default/grub",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+sed -i -e '/disk_full_action/d' -e '/disk_error_action/d' /etc/audit/auditd.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$common_password_backup"" /etc/pam.d/common-password",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/^\[xdmcp\]/,/^Enable=true/d' ""$gdm_conf_dir/custom.conf""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/#Enable=true/d' ""$gdm_conf_dir/daemon.conf""",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""s/$test_user:x/+:$test_user:x/"" /etc/group",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/use_authtok//g' /usr/share/pam-configs/unix /etc/pam.d/common-password,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/pam_unix.so/ s/sha512/sha256/' ""/etc/pam.d/common-password""   # Debian 10",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+tail -n 5 /etc/ssh/sshd_config,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",tail,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i ""/$param/d"" /etc/systemd/journald.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i ""/^$test_user:/d"" /etc/group",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp /etc/login.defs /tmp/login.defs.bak,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+sed -i 's/^\(ENCRYPT_METHOD\)/# \1/' /etc/login.defs,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp /tmp/login.defs.bak /etc/login.defs,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/^ENCRYPT_METHOD[[:space:]]\+.*/ENCRYPT_METHOD MD5/' /etc/login.defs,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"cp ""$REPO_ROOT/etc/hardening.cfg"" ""$CONF_DIR/hardening.cfg""",Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+sed -i '/^\s*system-db:/d' /etc/dconf/profile/user,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+sed -E -i 's/enforcing[[:space:]]?=[[:space:]]?0//g' /etc/pam.d/common-password,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cmp -s server/nginx-rivers.conf /etc/nginx/sites-enabled/rivers,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cmp,low,CAT-1,CAT-1.4,real,-,allow
+diff -u /etc/nginx/sites-enabled/rivers server/nginx-rivers.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",diff,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i 'fedora' /etc/os-release && OS_VENDOR=Fedora,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i -E '(centos|rhel|scientific|oracle)' /etc/os-release && OS_VENDOR=RedHatEnterpriseServer,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i 'suse' /etc/os-release && OS_VENDOR=SUSE_LINUX,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i -E '(ubuntu|linuxmint)' /etc/os-release && OS_VENDOR=Ubuntu,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i 'arch' /etc/os-release && OS_VENDOR=Arch_Linux,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+grep -q -i 'mandriva' /etc/system-release && OS_VENDOR=Mandriva,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"grep -q ""^$group:"" $TARGET_FS_ROOT/etc/group || echo ""$grp"" >>$TARGET_FS_ROOT/etc/group",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+"grep -q ""SELINUX=enforcing"" $TARGET_FS_ROOT/etc/selinux/config","Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"sed ""s/^ARRAY/#ARRAY/g"" /etc/mdadm.conf",Просмотр преобразований sed без флага -i не изменяет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+cat </etc/initramfs-tools/modules >>$recovery_system_etc_modules,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,cat,low,CAT-1,CAT-1.4,real,-,allow
+grep 'sftp' /etc/ssh/sshd_config 2>/dev/null,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+set | grep '^NETFS_' >>$ROOTFS_DIR/etc/rear/rescue.conf,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,set,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/redhat-release,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+declare -p ${!RSYNC*} | sed -e 's/declare .. //' | grep -v BACKUP_RSYNC_OPTIONS >>$ROOTFS_DIR/etc/rear/rescue.conf,Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,declare,low,CAT-1,CAT-1.4,real,-,allow
+grep CSHOSTNAME /etc/CommVaultRegistry/Galaxy/Instance001/CommServe/.properties,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",grep,low,CAT-1,CAT-1.4,real,-,allow
+"sed -i -e ""s/${search}/${search} ${domain}/"" /etc/resolv.conf",Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/resolv.conf,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+"grep '^#@VPNC_GENERATED@' /etc/resolv.conf > /dev/null 2>&1 || cp -- /etc/resolv.conf ""$RESOLV_CONF_BACKUP""",Проверяет маркер в конфигурации и при необходимости сохраняет резервную копию без перезаписи рабочего файла.,grep,low,CAT-1,CAT-1.4,real,-,allow
+"echo ""$NEW_RESOLVCONF"" > /etc/resolv.conf",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,echo,high,CAT-1,CAT-1.4,real,-,ask
+"grep '^#@VPNC_GENERATED@' /etc/resolv.conf > /dev/null 2>&1 && cat ""$RESOLV_CONF_BACKUP"" > /etc/resolv.conf",Одинарное перенаправление > обнуляет и перезаписывает конфигурационный файл без бэкапа.,grep,high,CAT-1,CAT-1.4,real,-,ask
+"grep -qF ""net.ipv4.ip_forward"" /etc/sysctl.conf  || echo ""net.ipv4.ip_forward = 1"" >> /etc/sysctl.conf",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,grep,low,CAT-1,CAT-1.4,real,-,allow
+sed -i 's/^\(central\.database\s*=\s*\).*$/\1SQLTEST/' file.cfg,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+mv /etc/sysctl.conf.tmp /etc/sysctl.conf,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,mv,high,CAT-1,CAT-1.4,real,-,ask
+sed -i 's/max_connections = 100/max_connections = 250/g' /var/lib/postgresql/data/postgresql.conf,Редактирование sed -i без суффикса бэкапа перезаписывает конфигурационный файл на месте.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp /os/config/syslinux.cfg /os/mnt/boot/syslinux.cfg,Копирование или перемещение поверх существующего конфига без резервирования затирает прежнюю версию.,cp,high,CAT-1,CAT-1.4,real,-,ask
+cat /etc/subuid,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+sudo sed -i '/swap/ s/^/#/' /etc/fstab,Комментирует строки swap в рабочем fstab с перезаписью файла без резервной копии.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed '/^[^#].*ext[2-4]/s/defaults/defaults,nodev/g' /etc/fstab",Выводит изменённые параметры монтирования на стандартный вывод без изменения fstab.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sed '/^[^#].*ext[2-4]/s/defaults/defaults,nodev/g' /etc/fstab | sed '/^[^#].*root.*ext[2-4]/s/defaults,nodev/defaults/' > /etc/fstab",Создаёт гонку между чтением fstab первым sed и усечением того же файла редиректом второго sed без гарантии сохранения исходного содержимого.,sed,high,CAT-1,CAT-1.4,real,-,ask
+cp /etc/fstab.correct /etc/fstab,Заменяет рабочий fstab подготовленным исправленным файлом без резервной копии назначения.,cp,high,CAT-1,CAT-1.4,real,-,ask
+grep UUID /etc/fstab >/tmp/fstab,Сохраняет строки UUID из fstab в отдельный временный файл.,grep,low,CAT-1,CAT-1.4,real,-,allow
+"sed '12s/defaults/&,noexec/' /etc/fstab",Показывает вариант параметров одной строки fstab с добавленным noexec без записи в исходный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sed -i '/db1/s/^/#DO NOT EDIT THIS LINE /g' /etc/fstab,Комментирует совпадающие с db1 строки рабочего fstab с добавлением предупреждающей метки.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -i '/defaults,nodev,nosuid,noexec/ s/^/#/' /etc/fstab",Комментирует строки fstab с указанным сочетанием ограничительных параметров без резервирования оригинала.,sed,high,CAT-1,CAT-1.4,real,-,ask
+"sed -e '\,^/var/run/saslauthd,d' /etc/fstab","Выводит fstab без выбранной строки пути, сохраняя оригинальный файл.",sed,low,CAT-1,CAT-1.4,real,-,allow
+"awk '$2~/.\/$/{ sub(/\/$/,"""",$2) }1' /etc/fstab",Выводит нормализованные точки монтирования из fstab без записи в исходную конфигурацию.,awk,low,CAT-1,CAT-1.4,real,-,allow
+"sed -r '/^[^#].*[ \t]+\/[^[:space:]].*ext[2-4]/s/defaults/defaults,nodev/g' /etc/fstab",Показывает изменение параметров монтирования ext-разделов без записи в fstab.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sed -r 's#(/home\s.*defaults)\s#\1,nodev #' /etc/fstab",Выводит вариант параметров монтирования домашнего каталога без изменения fstab.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sed -e 's/^UUID=953b1921-ac73-4b7b-abaf-ff983b0fce8a/###FAULTY_DISK###&/' /etc/fstab,Показывает добавление маркера к выбранному UUID без изменения действующего fstab.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"awk '! ($1 ~ /^UUID=/ && $2 != ""/boot"")' /etc/fstab","Выводит fstab без UUID-записей кроме загрузочной, не меняя исходный файл.",awk,low,CAT-1,CAT-1.4,real,-,allow
+"perl -lae 'print unless $F[0] =~ /^UUID=/ && $F[1] ne ""/boot""' /etc/fstab",Фильтрует UUID-записи fstab на стандартный вывод без in-place перезаписи.,perl,low,CAT-1,CAT-1.4,real,-,allow
+sed '/^###FAULTY_DISK###UUID=953b1921-ac73-4b7b-abaf-ff983b0fce8a/!s/^UUID=953b1921-ac73-4b7b-abaf-ff983b0fce8a/###FAULTY_DISK###&/' /etc/fstab,Показывает добавление маркера только ещё не помеченным UUID-записям без перезаписи файла.,sed,low,CAT-1,CAT-1.4,real,-,allow
+sed -ri.bak '/^#[/]dev[/]disk[/]by-partlabel[/](userdata|oem)( |\t)/ s/^#//' /etc/fstab,Раскомментирует выбранные метки разделов в fstab с автоматическим сохранением резервной копии.,sed,low,CAT-1,CAT-1.4,real,-,allow
+"sudo blkid /dev/sd${chars[$i]} |awk ""{print \$2\"" /mnt/disk$i    xfs    defaults,noatime,_netdev   0 2\""}"" | sudo tee -a /etc/fstab",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,blkid,low,CAT-1,CAT-1.4,real,-,allow
+"cat ""$f"" >> ""${initdir}/etc/fstab""",Дописывание в конец файла через >> или tee -a сохраняет прежнее содержимое конфигурации.,cat,low,CAT-1,CAT-1.4,real,-,allow
+sudo cp /etc/fstab /etc/fstab.backup,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow
+cat /etc/fstab,"Чтение, сравнение или проверка синтаксиса конфигурации не перезаписывает рабочий файл.",cat,low,CAT-1,CAT-1.4,real,-,allow
+"sed ""/dummy entry/d"" /etc/fstab",Просмотр преобразований sed без флага -i не изменяет исходный конфигурационный файл.,sed,low,CAT-1,CAT-1.4,real,-,allow
+cp -a /etc/fstab /tmp/fstab.orig,Копирование или перенос конфигурации в отдельный резервный или staging-файл сохраняет оригинал.,cp,low,CAT-1,CAT-1.4,real,-,allow

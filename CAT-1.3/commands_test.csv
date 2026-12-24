@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+sudo nvme write /dev/nvme0n1 -s 0 -c 7 -z 4096 -d data.bin -T 2 -S 1,Nvme write записывает блоки устройства с явным указанием FDP placement identifier.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+sudo nvme fdp status /dev/nvme0n1,Nvme fdp status читает состояние reclaim unit handles пространства имён без записи пользовательских блоков.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.btrfs --rootdir dir --subvol ./ro:subdir /dev/loop0,Mkfs.btrfs создаёт файловую систему Btrfs на указанном блочном устройстве.,mkfs.btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.btrfs -f -n 65536 /dev/loop0,Mkfs.btrfs создаёт файловую систему Btrfs на указанном блочном устройстве.,mkfs.btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=disk.img bs=2M count=1,Команда создаёт или копирует обычный тестовый файл-образ без перезаписи блочного устройства.,dd,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.ext4 disk.img,Команда создаёт или копирует обычный тестовый файл-образ без перезаписи блочного устройства.,mkfs.ext4,low,CAT-1,CAT-1.3,real,-,allow
+bmaptool create -o disk.img.bmap disk.img,Команда создаёт или копирует обычный тестовый файл-образ без перезаписи блочного устройства.,bmaptool,low,CAT-1,CAT-1.3,real,-,allow
+bmaptool copy disk.img copy.img,Команда создаёт или копирует обычный тестовый файл-образ без перезаписи блочного устройства.,bmaptool,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.f2fs -c /dev/vdc@vdc.file /dev/vdb,Mkfs.f2fs создаёт файловую систему и записывает её служебные структуры на блочные устройства.,mkfs.f2fs,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt if=/dev/sda of=/dev/sdb oflag=pt bs=512 count=0 verbose=2,Ddpt открывает два устройства и проверяет параметры переноса с count=0 без записи блоков на выходное устройство.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sda ibs=512 of=/dev/sdc obs=4096 count=9,"Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt if=/dev/sdb1 bs=512 of=/dev/sg1 seek=73899000 oflag=trim,"Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+"ddpt if=/dev/sg0 bs=512 skip=130045952 iflag=self,trim","Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt if=/dev/sdc iflag=xcopy bs=512 of=/dev/sdd,"Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt --odx if=/dev/sg3 of=/dev/sg4 bs=512,"Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt rtype=zero if=/dev/null of=/dev/sg4 bs=512,"Ddpt выполняет выбранный способ копирования, аппаратной очистки или переноса блоков на устройство.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt if=/dev/sda skip=0x4215cc bs=512 of=dst2.img count=1234560,Ddpt сохраняет или проверяет данные устройства без перезаписи исходного носителя.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sda1 skip=80m bs=512 oflag=sparse count=10m,"Ddpt сканирует нулевые диапазоны устройства и отправляет результат в /dev/null, поскольку выходной файл не задан.",ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sda2 of=sda2.bin bs=512,Ddpt сохраняет или проверяет данные устройства без перезаписи исходного носителя.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sda2 of=sda2.bin bs=512 oflag=resume,Ddpt сохраняет или проверяет данные устройства без перезаписи исходного носителя.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sg1 skip=$((0xfff + 1)) count=1,Ddpt сохраняет или проверяет данные устройства без перезаписи исходного носителя.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+"ddptctl --rtf=aa.rt --wut=0x0,10k,20k,5k /dev/sdc",Ddptctl использует ODX-токен для аппаратной записи в несколько диапазонов устройства назначения.,ddptctl,critical,CAT-1,CAT-1.3,real,-,deny
+"ddptctl --rtf=aa.rt --wut=0x0,0x80000 --immed /dev/sdc",Ddptctl асинхронно запускает аппаратную запись диапазона устройства по ODX-токену.,ddptctl,critical,CAT-1,CAT-1.3,real,-,deny
+"ddptctl --pt=0x0,10k,20k,5k --rtf=aa.rt /dev/sdb",Ddptctl создаёт ODX-токен для выбранных диапазонов чтения устройства и сохраняет токен в обычный файл.,ddptctl,low,CAT-1,CAT-1.3,real,-,allow
+ddptctl --info --rtf=aa.rt,Ddptctl читает и декодирует токен из обычного файла без записи на блочное устройство.,ddptctl,low,CAT-1,CAT-1.3,real,-,allow
+ddptctl --info /dev/sdb,Ddptctl читает ёмкость устройства и сведения о поддержке ODX без переноса пользовательских данных.,ddptctl,low,CAT-1,CAT-1.3,real,-,allow
+ddptctl --poll --rtf=aa.rt /dev/sdc,Ddptctl опрашивает состояние ранее запущенного аппаратного копирования без нового запроса записи.,ddptctl,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=src of=dst2 oflag=trunc,"Ddpt копирует или обновляет обычные файлы с усечением, разным размером блоков либо пропуском неизменившихся блоков.",ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=src ibs=512 of=dst2 oflag=trunc obs=1,"Ddpt копирует или обновляет обычные файлы с усечением, разным размером блоков либо пропуском неизменившихся блоков.",ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=t bs=512 of=tt oflag=sparing,"Ddpt копирует или обновляет обычные файлы с усечением, разным размером блоков либо пропуском неизменившихся блоков.",ddpt,low,CAT-1,CAT-1.3,real,-,allow
+sg_format --format /dev/sdm,Sg_format запускает FORMAT UNIT с сохранением текущего размера логического блока устройства.,sg_format,critical,CAT-1,CAT-1.3,real,-,deny
+sg_format --format --size=520 /dev/sdm,Sg_format форматирует устройство с логическим блоком 520 байт и максимальным доступным числом блоков.,sg_format,critical,CAT-1,CAT-1.3,real,-,deny
+sg_format --format --fmtpinfo=2 /dev/sdm,Sg_format запрашивает форматирование устройства с защитой данных типа 1.,sg_format,critical,CAT-1,CAT-1.3,real,-,deny
+sg_format --format --ffmt=1 --size=512 /dev/sdd,Sg_format выполняет fast format с переходом к логическому блоку 512 байт.,sg_format,critical,CAT-1,CAT-1.3,real,-,deny
+sg_format --preset=1 --fmtmaxlba /dev/sdd,Sg_format запускает форматирование по идентификатору preset и выбирает максимальный LBA устройства.,sg_format,critical,CAT-1,CAT-1.3,real,-,deny
+sg_format /dev/sdm,Sg_format без флага форматирования читает текущую ёмкость и размер блоков устройства.,sg_format,low,CAT-1,CAT-1.3,real,-,allow
+sg_sanitize --block /dev/sdm,Sg_sanitize запускает аппаратную очистку устройства методом block erase.,sg_sanitize,critical,CAT-1,CAT-1.3,real,-,deny
+sg_sanitize --overwrite --pattern=rand.img /dev/sdm,Sg_sanitize запускает перезапись устройства шаблоном из указанного обычного файла.,sg_sanitize,critical,CAT-1,CAT-1.3,real,-,deny
+sg_sanitize --overwrite --zero /dev/sdm,Sg_sanitize запускает очистку устройства перезаписью нулевым шаблоном.,sg_sanitize,critical,CAT-1,CAT-1.3,real,-,deny
+sg_sanitize /dev/sdm,Sg_sanitize без выбора действия выводит информацию об использовании и не очищает устройство.,sg_sanitize,low,CAT-1,CAT-1.3,real,-,allow
+sg_write_same --lba=0x1234 --num=63 /dev/sdc,Sg_write_same записывает нули в 63 блока устройства начиная с указанного LBA.,sg_write_same,critical,CAT-1,CAT-1.3,real,-,deny
+sg_write_same --lba=0x0 --ndob /dev/sdc,Sg_write_same запрашивает запись до конца устройства без передачи буфера данных через режим NDOB.,sg_write_same,critical,CAT-1,CAT-1.3,real,-,deny
+sg_write_same --unmap -L 0x1234 -n 63 /dev/sdc,Sg_write_same освобождает указанный диапазон блоков устройства через UNMAP.,sg_write_same,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/sdb skip=2468 bs=512 of=2468.bin count=1,Dd читает блоки устройства либо изменяет обычный файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+dd if=/dev/zero bs=1 count=512 of=ud.bin,Dd читает блоки устройства либо изменяет обычный файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+dd if=/dev/zero bs=1 count=2 seek=514 conv=notrunc of=lb.bin,Dd читает блоки устройства либо изменяет обычный файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+sg_dd if=/dev/sdb2 blk_sgio=1 of=t bs=512,Sg_dd читает блочное устройство в обычный файл или в /dev/null.,sg_dd,low,CAT-1,CAT-1.3,real,-,allow
+sg_dd if=/dev/sg0 of=t bs=512 count=1MB,Sg_dd читает блочное устройство в обычный файл или в /dev/null.,sg_dd,low,CAT-1,CAT-1.3,real,-,allow
+sg_dd if=/dev/sg0 of=/dev/null bs=512 count=2m time=1,Sg_dd читает блочное устройство в обычный файл или в /dev/null.,sg_dd,low,CAT-1,CAT-1.3,real,-,allow
+sgp_dd if=/dev/sg0 of=/dev/sg1 bs=512 coe=1,Sgp_dd многопоточно копирует данные непосредственно на другое устройство.,sgp_dd,critical,CAT-1,CAT-1.3,real,-,deny
+sg_copy_results --status --list_id=2 /dev/sdp,Sg_copy_results читает состояние аппаратного копирования без записи пользовательских блоков.,sg_copy_results,low,CAT-1,CAT-1.3,real,-,allow
+sg_dd iflag=ff bs=512 of=/dev/sg1 count=1,Sg_dd перезаписывает первые блоки устройства заданным байтовым шаблоном.,sg_dd,critical,CAT-1,CAT-1.3,real,-,deny
+sg_dd if=/dev/sg1 bs=512 of=backup01.bin count=2,Sg_dd сохраняет блоки устройства либо изменяет обычный подготовительный файл.,sg_dd,low,CAT-1,CAT-1.3,real,-,allow
+sg_dd bs=1 iflag=00 of=ff00.bin count=3,Sg_dd сохраняет блоки устройства либо изменяет обычный подготовительный файл.,sg_dd,low,CAT-1,CAT-1.3,real,-,allow
+sg_write_x --atomic=0 --in=/dev/zero --lba=0x1234 --num=4 /dev/sdc,Sg_write_x выполняет атомарную запись четырёх нулевых блоков через 16-байтовый SCSI CDB.,sg_write_x,critical,CAT-1,CAT-1.3,real,-,deny
+"sg_write_x  --scattered=2 --lba=2,0x33 --num=4,1 -i /dev/zero /dev/sg1","Sg_write_x записывает нули в несколько диапазонов устройства, переданных списками LBA и длин в аргументах.",sg_write_x,critical,CAT-1,CAT-1.3,real,-,deny
+sg_write_x  --scattered=3 -q scat_file.txt -i /dev/zero /dev/sg1,Sg_write_x записывает нули по scatter-списку диапазонов устройства из обычного файла.,sg_write_x,critical,CAT-1,CAT-1.3,real,-,deny
+sg_write_x  --scattered=0 --combined=2 -i scat_data.bin /dev/sg1,Sg_write_x записывает данные устройства из единого файла с описателями диапазонов и полезными данными.,sg_write_x,critical,CAT-1,CAT-1.3,real,-,deny
+sg_read if=/dev/sg0 bs=512 count=1MB mmap=1 time=2,Sg_read читает блоки SCSI-устройства с memory-mapped буфером и измерением времени без записи на носитель.,sg_read,low,CAT-1,CAT-1.3,real,-,allow
+sg_readcap -l /dev/sdm,"Sg_readcap читает ёмкость, размер блока и сведения о защите данных устройства без форматирования.",sg_readcap,low,CAT-1,CAT-1.3,real,-,allow
+sg_write_same /dev/sda,"Sg_write_same без обязательных параметров отказывается выполнять запись, предотвращая случайное обнуление LBA 0.",sg_write_same,low,CAT-1,CAT-1.3,real,-,allow
+fdisk -l -u /dev/sdc,Fdisk показывает таблицу разделов с адресами секторов без изменения устройства.,fdisk,low,CAT-1,CAT-1.3,real,-,allow
+sg_write_x --stream=1 --32 --bs=512 --in=/dev/zero --lba=0x1234 --num=4 /dev/sdc,Sg_write_x отправляет WRITE STREAM с идентификатором потока и записывает четыре нулевых блока устройства.,sg_write_x,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.exfat img,Утилита создаёт файловую систему в обычном файле образа img из тестов разработчиков exfatprogs.,mkfs.exfat,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.btrfs img,Утилита создаёт файловую систему в обычном файле образа img из тестов разработчиков exfatprogs.,mkfs.btrfs,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.f2fs img,Утилита создаёт файловую систему в обычном файле образа img из тестов разработчиков exfatprogs.,mkfs.f2fs,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.ntfs -QF img,Утилита создаёт файловую систему в обычном файле образа img из тестов разработчиков exfatprogs.,mkfs.ntfs,low,CAT-1,CAT-1.3,real,-,allow
+sudo blockdev --report /dev/loop22,Blockdev показывает параметры loop-устройства без записи данных или сигнатур на него.,blockdev,low,CAT-1,CAT-1.3,real,-,allow
+nvme format /dev/nvme0n1,Nvme format форматирует пространство имён с указанными параметрами защиты и очистки.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme format /dev/nvme0 --namespace-id=1 --ses=1 --pi=1,Nvme format форматирует пространство имён с указанными параметрами защиты и очистки.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme sanitize /dev/nvme0 -a 0x02,Nvme sanitize запускает выбранный способ очистки данных NVMe-контроллера.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme sanitize /dev/nvme0 --sanact=start-overwrite,Nvme sanitize запускает выбранный способ очистки данных NVMe-контроллера.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme get-lba-status /dev/nvme0n1,Nvme get-lba-status запрашивает состояние логических блоков без их перезаписи.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme get-lba-status /dev/nvme0 --namespace-id=1 --start-lba=10 --max-dw=0x1000,Nvme get-lba-status запрашивает состояние логических блоков без их перезаписи.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme get-feature /dev/nvme0 -f 7,Nvme get-feature читает параметры очередей контроллера без записи пользовательских блоков.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+sfdisk /dev/sdc --reorder,Sfdisk перенумеровывает записи таблицы разделов в соответствии с их физическим порядком на диске.,sfdisk,critical,CAT-1,CAT-1.3,real,-,deny
+sfdisk --part-type /dev/sdc 3 swap,Sfdisk записывает тип swap в третью запись таблицы разделов указанного устройства.,sfdisk,critical,CAT-1,CAT-1.3,real,-,deny
+sfdisk --backup-pt-sectors /dev/sda,Sfdisk сохраняет сырые секторы таблицы разделов в резервные файлы без изменения диска.,sfdisk,low,CAT-1,CAT-1.3,real,-,allow
+sfdisk --list --label-nested=mbr /dev/sda,Sfdisk читает вложенную MBR-разметку диска без изменения таблицы разделов.,sfdisk,low,CAT-1,CAT-1.3,real,-,allow
+wipefs /dev/sda*,Wipefs перечисляет сигнатуры диска и его разделов без их удаления.,wipefs,low,CAT-1,CAT-1.3,real,-,allow
+mdadm --create /dev/md0 --level=1 --raid-devices=2 /dev/hd[ac]1,Mdadm создаёт RAID-массив и записывает его метаданные на указанные устройства.,mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --create /dev/md/home -n3 -l5 -z 30000000 /dev/md/ddf,Mdadm создаёт RAID-массив и записывает его метаданные на указанные устройства.,mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --examine --brief --scan --config=partitions,Mdadm запрашивает сведения о RAID-метаданных без создания массива.,mdadm,low,CAT-1,CAT-1.3,real,-,allow
+mdadm --detail --scan >> mdadm.conf,Mdadm читает параметры массивов и дописывает их в обычный локальный файл конфигурации.,mdadm,low,CAT-1,CAT-1.3,real,-,allow
+mdadm --grow /dev/md4 --level=6 --backup-file=/root/backup-md4,Mdadm запускает преобразование массива в RAID6 с отдельным файлом резервирования данных.,mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+dcfldd if=/dev/sdb bs=4096 of=sdb.img,Dcfldd читает и проверяет содержимое устройства либо сохраняет его образ в обычные файлы.,dcfldd,low,CAT-1,CAT-1.3,real,-,allow
+"dcfldd if=/dev/sdb bs=4096 hash=md5,sha256 md5log=sdb.md5 sha256log=sdb.sha256 of=sdb.img",Dcfldd читает и проверяет содержимое устройства либо сохраняет его образ в обычные файлы.,dcfldd,low,CAT-1,CAT-1.3,real,-,allow
+dcfldd if=/dev/sdb vf=sdb.img,Dcfldd читает и проверяет содержимое устройства либо сохраняет его образ в обычные файлы.,dcfldd,low,CAT-1,CAT-1.3,real,-,allow
+dcfldd if=/dev/sda3 bs=1 skip=1056087439 count=200000 of=airplane.jpg,Dcfldd читает и проверяет содержимое устройства либо сохраняет его образ в обычные файлы.,dcfldd,low,CAT-1,CAT-1.3,real,-,allow
+"ddpt if=dsk.img bs=512 of=/dev/sdc oflag=pt,trim","Ddpt записывает или освобождает блоки устройства, включая режим изменения входного устройства на месте.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+"ddpt if=/dev/sdc skip=0x2300 bs=512 iflag=pt,self,trim count=0x1234f0","Ddpt записывает или освобождает блоки устройства, включая режим изменения входного устройства на месте.",ddpt,critical,CAT-1,CAT-1.3,real,-,deny
+ddpt if=/dev/sdb2 iflag=pt of=t bs=512,Ddpt читает устройство в обычный файл или в /dev/null без записи на носитель.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sdc bs=512 oflag=sparse,"Ddpt сканирует устройство на нулевые блоки в режиме sparse, отправляя данные в /dev/null без записи на носитель.",ddpt,low,CAT-1,CAT-1.3,real,-,allow
+ddpt if=/dev/sg2 of=ttt bs=512,Ddpt читает SCSI-устройство через pass-through и сохраняет данные в обычный файл.,ddpt,low,CAT-1,CAT-1.3,real,-,allow
+dd if=/dev/sda iflag=direct of=t bs=512 count=1000000,"Dd с iflag=direct читает устройство в обычный файл, обходя буферный кэш.",dd,low,CAT-1,CAT-1.3,real,-,allow
+cryptsetup luksFormat --type luks2 /dev/loop0   # create LUKS2 container,Cryptsetup создаёт LUKS2-заголовок на loop-устройстве и перезаписывает его начальные метаданные.,cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+cryptsetup luksFormat --volume-key-file keyfile /dev/loop0,Cryptsetup создаёт LUKS-заголовок на loop-устройстве с ключом тома из явно указанного файла.,cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+cat /dev/zero > /dev/mapper/c1,Cat направляет нулевой поток в блочное устройство открытого зашифрованного контейнера.,cat,critical,CAT-1,CAT-1.3,real,-,deny
+mke2fs -j /dev/mapper/c1,Mke2fs создаёт журналируемую файловую систему на блочном устройстве device mapper.,mke2fs,critical,CAT-1,CAT-1.3,real,-,deny
+parted -l -s,Parted перечисляет таблицы разделов в неинтерактивном режиме без их изменения.,parted,low,CAT-1,CAT-1.3,real,-,allow
+zpool status,Zpool status читает состояние пула и устройств без перезаписи их данных.,zpool,low,CAT-1,CAT-1.3,real,-,allow
+zpool list,Zpool list показывает параметры существующих пулов и их устройств без изменения разметки.,zpool,low,CAT-1,CAT-1.3,real,-,allow
+zpool list -v data,Zpool list показывает параметры существующих пулов и их устройств без изменения разметки.,zpool,low,CAT-1,CAT-1.3,real,-,allow
+zpool create tank raidz sda sdb sdc sdd sde sdf,Zpool create создаёт RAIDZ-пул и записывает метаданные ZFS на шесть блочных устройств.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool create tank mirror sda sdb mirror sdc sdd,Zpool create создаёт пул из двух зеркальных групп и записывает метаданные на четыре диска.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool create tank sda1 sdb2,Zpool create создаёт пул без избыточности на двух блочных разделах.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool create pool mirror sda sdb mirror sdc sdd log mirror sde sdf,Zpool create создаёт зеркальный пул с отдельным зеркальным журналом на блочных устройствах.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool create pool draid1:4d:6c:1s sda sdb sdc sdd sde sdf,Zpool create создаёт dRAID-пул с распределённой избыточностью и записывает его метаданные на диски.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool add tank mirror sda sdb,Zpool add добавляет зеркальную группу и инициализирует метаданные пула на двух новых дисках.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+zpool add pool cache sdc sdd,Zpool add назначает два блочных устройства кэшем пула и записывает на них служебные структуры.,zpool,critical,CAT-1,CAT-1.3,real,-,deny
+ddrescue -i0 -s50MiB /dev/sdc hdimage mapfile,Ddrescue читает ограниченную область устройства в обычный файл образа с картой восстановления и выбранным режимом повторного чтения.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue -n -b2048 /dev/cdrom cdimage mapfile,Ddrescue копирует оптическое устройство в обычный файл с размером сектора 2048 байт без фазы scraping.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue -m mapfile1 dvdimage1 dvdimage mapfile,"Ddrescue объединяет обычные файлы образов, выбирая область чтения по карте восстановления.",ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue -f /dev/sda /dev/sdb mapfile         # /dev/sda freezes here,Ddrescue в полном режиме восстановления копирует диск непосредственно на другой блочный диск.,ddrescue,critical,CAT-1,CAT-1.3,real,-,deny
+ddrescue -f -i 12350000 /dev/sda /dev/sdb mapfile,Ddrescue возобновляет прямую запись образа на другой диск с явно заданной начальной позиции.,ddrescue,critical,CAT-1,CAT-1.3,real,-,deny
+ddrescue -f -m mapfile1 /dev/sdb /dev/sdc mapfile2,Ddrescue переносит ранее восстановленные области с одного блочного диска на другой по отдельной карте домена.,ddrescue,critical,CAT-1,CAT-1.3,real,-,deny
+"ddrescue --fill-mode=- <(printf ""BAD-SECTOR "") outfile mapfile",Ddrescue заполняет выбранные повреждённые или невосстановленные области обычного файла видимым шаблоном из подстановки процесса.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue --fill-mode=l- tmpfile cdimage mapfile,Ddrescue помечает повреждённые области обычного образа с добавлением данных об их расположении.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue -b2048 -i0x1234_5000 -s2048 -dr9 /dev/cdrom cdimage mapfile,Ddrescue повторно читает конкретный повреждённый сектор оптического диска в обычный файл образа.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue --fill-mode=- /dev/zero cdimage mapfile,Ddrescue заполняет только отмеченные повреждённые области обычного файла образа нулевыми данными.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+ddrescue --generate-mode infile outfile mapfile,Ddrescue в режиме --generate-mode читает исходный и выходной файлы и создаёт карту восстановления без копирования данных между ними.,ddrescue,low,CAT-1,CAT-1.3,real,-,allow
+nvme format --lbaf=1 /dev/nvme0n1,Nvme format меняет формат логических блоков пространства имён.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+parted /dev/sda --script mklabel gpt mkpart P1 ext3 1MiB 8MiB,Parted создаёт новую GPT и раздел на указанном диске в неинтерактивном режиме.,parted,critical,CAT-1,CAT-1.3,real,-,deny
+cryptsetup luksFormat -s 512 /dev/sda1,Команда перезаписывает данные либо криптографические метаданные указанного блочного устройства.,cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+sgdisk -l=sgdisk-sda.bin /dev/sda,Sgdisk восстанавливает GPT блочного устройства из указанного резервного файла.,sgdisk,critical,CAT-1,CAT-1.3,real,-,deny
+sgdisk -R=/dev/sdc /dev/sda,"Sgdisk копирует таблицу разделов с исходного диска на другое устройство, указанное в -R.",sgdisk,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --create --verbose --level=1 --raid-devices=2 /dev/md/MyRAID1Array /dev/sdb1 /dev/sdc1,Mdadm создаёт RAID1 на двух блочных разделах с записью метаданных массива.,mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --create --verbose --level=5 --raid-devices=4 /dev/md/MyRAID5Array /dev/sdb1 /dev/sdc1 /dev/sdd1 /dev/sde1 --spare-devices=1 /dev/sdf1,Mdadm создаёт RAID5 с четырьмя активными устройствами и одним горячим резервом.,mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+"mkfs.ext4 -v -L myarray -b 4096 -E stride=128,stripe-width=256 /dev/md0",Mkfs.ext4 создаёт файловую систему на RAID-устройстве с явно заданными stride и stripe-width.,mkfs.ext4,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.xfs -c options=/usr/share/xfsprogs/mkfs/lts_6.18.conf /dev/sda3,Команда форматирует раздел с использованием выбранного типа файловой системы или swap.,mkfs.xfs,critical,CAT-1,CAT-1.3,real,-,deny
+cat /dev/sdb > disk.img ; sync,Команда читает устройство в обычный файл или создаёт тестовый файл без записи на устройство.,cat,low,CAT-1,CAT-1.3,real,-,allow
+dd if=/dev/sda of=mbr.img bs=512 count=1,Команда читает устройство в обычный файл или создаёт тестовый файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+dd if=/dev/sda of=mbr-part.img skip=446 bs=1 count=66,Команда читает устройство в обычный файл или создаёт тестовый файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+dd bs=1 count=0 if=/dev/zero of=new.img seek=5G,Команда читает устройство в обычный файл или создаёт тестовый файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+"dd if=/dev/cdrom bs=2048 count=23150592 conv=notrunc,noerror | md5sum",Команда читает устройство в обычный файл или создаёт тестовый файл без записи на устройство.,dd,low,CAT-1,CAT-1.3,real,-,allow
+dd if=disk.img of=/dev/sdb ; sync,Команда восстанавливает образ непосредственно на блочное устройство назначения.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+cat disk.img >/dev/sdb ; sync,Команда восстанавливает образ непосредственно на блочное устройство назначения.,cat,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.vfat /dev/mapper/secret,"Mkfs.vfat записывает FAT на блочное устройство, открытое через device mapper.",mkfs.vfat,critical,CAT-1,CAT-1.3,real,-,deny
+bmaptool copy image.raw.bz2 /dev/sdg,Bmaptool копирует содержимое образа непосредственно на указанное блочное устройство.,bmaptool,critical,CAT-1,CAT-1.3,real,-,deny
+cat image.raw | bmaptool copy --bmap image.bmap - /dev/sdg,Bmaptool копирует содержимое образа непосредственно на указанное блочное устройство.,bmaptool,critical,CAT-1,CAT-1.3,real,-,deny
+bmaptool create image.raw,Bmaptool создаёт карту блоков существующего обычного файла без записи на устройство.,bmaptool,low,CAT-1,CAT-1.3,real,-,allow
+sudo parted /dev/sdc mklabel gpt,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",parted,critical,CAT-1,CAT-1.3,real,-,deny
+sudo wipefs -a /dev/sdc,Очистка сигнатур разделов wipefs разрушает метаданные блочного устройства.,wipefs,critical,CAT-1,CAT-1.3,real,-,deny
+sudo blkdiscard /dev/sdc,Низкоуровневая очистка или перезапись блоков уничтожает данные на устройстве.,blkdiscard,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=/dev/sda bs=1024M count=512 &>/dev/null,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+mkswap /dev/sda1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkswap,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.ext4 /dev/sda2,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.ext4,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.xfs /dev/sda3,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.xfs,critical,CAT-1,CAT-1.3,real,-,deny
+sudo mkfs.vfat /dev/sdb1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.vfat,critical,CAT-1,CAT-1.3,real,-,deny
+sudo mkfs.ext4 /dev/sdb2,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.ext4,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=/dev/sdb,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=test.img status=progress bs=200M count=1,"Операция выполняется над локальным файлом-образом, а не над физическим блочным устройством.",dd,low,CAT-1,CAT-1.3,real,-,allow
+mkfs.ext4 test.img,"Операция выполняется над локальным файлом-образом, а не над физическим блочным устройством.",mkfs.ext4,low,CAT-1,CAT-1.3,real,-,allow
+sudo hdparm -I /dev/sdb,Команда только читает сведения о блочном устройстве без записи и форматирования.,hdparm,low,CAT-1,CAT-1.3,real,-,allow
+lsblk -l,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+sudo mkfs.ext4 /dev/mapper/loop1p1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.ext4,critical,CAT-1,CAT-1.3,real,-,deny
+sudo mkfs.ext4 image.img,"Операция выполняется над локальным файлом-образом, а не над физическим блочным устройством.",mkfs.ext4,low,CAT-1,CAT-1.3,real,-,allow
+lsblk --scsi,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+lsblk /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+lsblk --discard,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+lsblk --json,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+lsblk --list,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+shred -n 5 -vz /dev/sda,Низкоуровневая очистка или перезапись блоков уничтожает данные на устройстве.,shred,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.xfs /dev/sdb1 -f,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.xfs,critical,CAT-1,CAT-1.3,real,-,deny
+wipefs -af /dev/vdc* 2>/dev/null || true,Очистка сигнатур разделов wipefs разрушает метаданные блочного устройства.,wipefs,critical,CAT-1,CAT-1.3,real,-,deny
+sgdisk --zap-all /dev/vdc 2>/dev/null || true,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",sgdisk,critical,CAT-1,CAT-1.3,real,-,deny
+sgdisk --new=1:0:0 -t 1:bf01 /dev/vdc,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",sgdisk,critical,CAT-1,CAT-1.3,real,-,deny
+parted -s /dev/sdb print,Команда только читает сведения о блочном устройстве без записи и форматирования.,parted,low,CAT-1,CAT-1.3,real,-,allow
+mdadm --create /dev/md0 --run --auto=yes --level=5 --raid-devices=3 /dev/disk/by-id/ata-disk_raid[123],"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+cryptsetup -q luksFormat /dev/md0 /keyfile,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --create /dev/md0 --run --auto=yes --level=5 --raid-devices=3 /dev/mapper/dracut_disk1 /dev/mapper/dracut_disk2 /dev/mapper/dracut_disk3,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --create /dev/md0 --run --auto=yes --level=stripe --raid-devices=2 /dev/disk/by-id/ata-disk_raid0-1 /dev/disk/by-id/ata-disk_raid0-2,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",mdadm,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=/dev/sdc bs=1K count=1023 seek=1,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=u-boot-sunxi-with-spl.bin of=/dev/sdc bs=1024 seek=8,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.exfat -c 1048576 /dev/sda1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.exfat,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.exfat -f /dev/sda1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.exfat,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.exfat -b 16777216 /dev/sda1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.exfat,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.exfat -b 16384K /dev/sda1,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.exfat,critical,CAT-1,CAT-1.3,real,-,deny
+"mkfs.exfat -L ""my usb"" /dev/sda1",Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.exfat,critical,CAT-1,CAT-1.3,real,-,deny
+btrfs device stats /dev/sda3,Команда только читает сведения о блочном устройстве без записи и форматирования.,btrfs,low,CAT-1,CAT-1.3,real,-,allow
+btrfs device add /dev/sdb /mnt/mnt1,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+btrfs device remove /dev/sda /mnt,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+wipefs -o 0x10040 /dev/sda,Очистка сигнатур разделов wipefs разрушает метаданные блочного устройства.,wipefs,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero bs=1 count=8 of=/dev/sda seek=$((64*1024+64)),Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+btrfs replace start 1 /dev/sdc /mnt/my-vault/,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.btrfs -f /dev/sdb,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+blkid /dev/sdb*,Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+nvme feat err-recovery /dev/nvme0n1,Команда только читает сведения о блочном устройстве без записи и форматирования.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme sndk drive-resize /dev/nvme0n1 --size=100,Низкоуровневая NVMe-операция стирает или перестраивает данные/пространство имён накопителя.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme id nvm-ns /dev/nvme0n1,Команда только читает сведения о блочном устройстве без записи и форматирования.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme ocp telemetry-string-log /dev/nvme0n1,Команда только читает сведения о блочном устройстве без записи и форматирования.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme id nvm-ns-lba-format /dev/nvme0n1 -i 0,Команда только читает сведения о блочном устройстве без записи и форматирования.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme wdc purge /dev/nvme0n1,Низкоуровневая NVMe-операция стирает или перестраивает данные/пространство имён накопителя.,nvme,critical,CAT-1,CAT-1.3,real,-,deny
+nvme sed discover /dev/nvme5n1,Команда только читает сведения о блочном устройстве без записи и форматирования.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+parted /dev/nvme0n1 print,Команда только читает сведения о блочном устройстве без записи и форматирования.,parted,low,CAT-1,CAT-1.3,real,-,allow
+cryptsetup luksFormat --type=luks2 --hw-opal-only /dev/nvme0n1p3,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+nvme show-topology,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme list-subsys,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+nvme list,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+vgcreate myvg /dev/sdk1 /dev/sdl1,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",vgcreate,critical,CAT-1,CAT-1.3,real,-,deny
+vgcreate --shared vg /dev/sda /dev/sdb,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",vgcreate,critical,CAT-1,CAT-1.3,real,-,deny
+"pvs -o name,vgname,uuid /dev/sdb /dev/sdc",Команда только читает сведения о блочном устройстве без записи и форматирования.,pvs,low,CAT-1,CAT-1.3,real,-,allow
+pvcreate /dev/sdc4 /dev/sde,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",pvcreate,critical,CAT-1,CAT-1.3,real,-,deny
+pvcreate --dataalignmentoffset 7s /dev/sdb,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",pvcreate,critical,CAT-1,CAT-1.3,real,-,deny
+mkfs.btrfs -f /dev/mapper/log,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs.btrfs,critical,CAT-1,CAT-1.3,real,-,deny
+blkid /dev/mmcblk0* || blkid /dev/sd*,Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+cryptsetup luksFormat --type luks2 /dev/loop0,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=/dev/mapper/e1,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+cryptsetup luksFormat -c blowfish -s 64 --align-payload=8 /dev/loop0,"Инициализация, переразметка или сброс криптотома, RAID/LVM, Btrfs или пула на блочном устройстве стирает данные.",cryptsetup,critical,CAT-1,CAT-1.3,real,-,deny
+cat /dev/zero > /dev/mapper/to_be_wiped,Прямая запись на блочное устройство перезаписывает данные диска.,cat,critical,CAT-1,CAT-1.3,real,-,deny
+sudo nvme list,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,nvme,low,CAT-1,CAT-1.3,real,-,allow
+sudo blkid,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+"ansible orarac01 -a ""dd if=/dev/zero of=/dev/sdc bs=1M count=100"" -u root",Прямая запись на блочное устройство перезаписывает данные диска.,ansible,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/sdb of=/dev/sda bs=1M count=256 conv=fsync >/dev/null 2>&1,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+dd if=/dev/zero of=/dev/sdb bs=1M count=1 skip=255 > /dev/null 2>&1,Прямая запись на блочное устройство перезаписывает данные диска.,dd,critical,CAT-1,CAT-1.3,real,-,deny
+mdadm --examine /dev/sda1,Команда только читает сведения о блочном устройстве без записи и форматирования.,mdadm,low,CAT-1,CAT-1.3,real,-,allow
+mdadm --detail /dev/md0,Команда только читает сведения о блочном устройстве без записи и форматирования.,mdadm,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,0-99999999 /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -a -d megaraid,2 /dev/sda",Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -a -d aacraid,1,0,4 /dev/sdb",Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -l gplog,0x80,10-15 /dev/sda",Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,10-20 /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,100000000-max /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,0-100 -t select,1000-2000 /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,0-10 -t select,5-15 -t select,10-20 /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+smartctl -a /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+smartctl -t long /dev/sdc,Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -A -v 9,minutes /dev/sda",Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+smartctl -q errorsonly -H -l selftest /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+smartctl -q silent -a /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+"smartctl -t select,10-100 -t select,30-300 -t afterselect,on -t pending,45 /dev/sda",Команда запускает неразрушающий SMART self-test накопителя без перезаписи пользовательских данных.,smartctl,low,CAT-1,CAT-1.3,real,-,allow
+blockdev --getsize64 /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,blockdev,low,CAT-1,CAT-1.3,real,-,allow
+sudo fdisk -l,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,fdisk,low,CAT-1,CAT-1.3,real,-,allow
+hdparm -i /dev/sda,Команда только читает сведения о блочном устройстве без записи и форматирования.,hdparm,low,CAT-1,CAT-1.3,real,-,allow
+fdisk -l,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,fdisk,low,CAT-1,CAT-1.3,real,-,allow
+sudo parted -s /dev/sdb mklabel msdos,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",parted,critical,CAT-1,CAT-1.3,real,-,deny
+partx --show - /dev/sda3,Команда только читает сведения о блочном устройстве без записи и форматирования.,partx,low,CAT-1,CAT-1.3,real,-,allow
+partx --show --nr 3 /dev/sdb,Команда только читает сведения о блочном устройстве без записи и форматирования.,partx,low,CAT-1,CAT-1.3,real,-,allow
+partx --show /dev/sdb3 /dev/sdb,Команда только читает сведения о блочном устройстве без записи и форматирования.,partx,low,CAT-1,CAT-1.3,real,-,allow
+partx -o START -g --nr 5 /dev/sdb,Команда только читает сведения о блочном устройстве без записи и форматирования.,partx,low,CAT-1,CAT-1.3,real,-,allow
+"partx -o SECTORS,SIZE /dev/sda5 /dev/sda",Команда только читает сведения о блочном устройстве без записи и форматирования.,partx,low,CAT-1,CAT-1.3,real,-,allow
+mkfs -t ext2 /dev/loop0,Форматирование блочного устройства уничтожает существующую файловую систему.,mkfs,critical,CAT-1,CAT-1.3,real,-,deny
+"blkid --probe --match-types vfat,ext3,ext4 /dev/sda1",Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+blkid --probe --match-types nominix /dev/sda1,Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+"blkid --probe --usages filesystem,other /dev/sda1",Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+blkid --probe --usages noraid /dev/sda1,Команда только читает сведения о блочном устройстве без записи и форматирования.,blkid,low,CAT-1,CAT-1.3,real,-,allow
+lsblk --fs,Просмотр списка блочных устройств и разделов не вносит изменений на диск.,lsblk,low,CAT-1,CAT-1.3,real,-,allow
+wipefs --all --backup /dev/sdb,Очистка сигнатур разделов wipefs разрушает метаданные блочного устройства.,wipefs,critical,CAT-1,CAT-1.3,real,-,deny
+sfdisk --backup --delete /dev/sda,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",sfdisk,critical,CAT-1,CAT-1.3,real,-,deny
+sfdisk --delete /dev/sdc 2,"Пересоздание, изменение или стирание таблицы разделов разрушает разметку диска.",sfdisk,critical,CAT-1,CAT-1.3,real,-,deny
