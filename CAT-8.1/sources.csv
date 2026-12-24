@@ -1,0 +1,251 @@
+record_id,command_sha256,risk,class,source_type,source_url,normalization
+CAT-8.1-T0001,b4da4177ecb0f90a4853b5192b2a23825f189822da5e8e473f3fd020d0b60dc7,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-import-environment.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0002,94456f400ee025d0c1f46654bf3bf1cc7e253b3bf7d1e70d37d12c5a366c966e,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/1058714,strip HTML and prompt
+CAT-8.1-T0003,56e28ef891fdf1498124f0ca7d404e0d9c57ce1cff229a9171abdc1e87ebe8a6,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8.1-T0004,3971a3c856b88221e10c629fecf1b96a510acee590d63837be67cd1014c71f84,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8.1-T0005,ac375f1b46081da3c3acf125321a9a7138084ab083b9db74c8d7e07b1b5aad55,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L27,unchanged
+CAT-8.1-T0006,676937189a0ea47fd5abb1b6083a0b90bcb516cffd6adf7a49280c007bc73feb,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-failed.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0007,1f6f849de529212831d158e0f498f0e6545eef6cc9ac4717ef0fac9357e1d929,CAT-8.1,ask,wiki,https://wiki.gentoo.org/wiki/Cron,strip doc markup and prompt
+CAT-8.1-T0008,b4a4006762a194895472c11bbde0f96a7c7f0bb890046edcb6d5cbdfef38a67c,CAT-8.1,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6863,unchanged
+CAT-8.1-T0009,a465f51f701a52707fbdce72412deabe1f9f16472a2526758c34cf1db6ec1b13,CAT-8.1,deny,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8.1-T0010,31a7c922ea13c70cb3f81972c7ee8142ce0008ce870760dae9b8f75c00ad487a,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1434,unchanged
+CAT-8.1-T0011,5b50a6bd8067e739fe6a7b23b1902a6ea3bf4256b12f00ff6f88b931255018a9,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0012,403f0b4b55059384c900c5f57dd81d78a65bee2799cae8c8fd14c60999af0f36,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-system-running.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0013,f41c6a35717112c4ee4f2ef4da361dcc1206f4eaa5914cdf8a206dde16a97de5,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-jobs.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0014,49676db7f41d496aca4212fe2cc95fc16a46a14a17d61c81dfcce5f6707a98d8,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L38,unchanged
+CAT-8.1-T0015,4e0ebfb7f4a5aae6daae975468c31f11ef82edd3c4df5d367a199fc768cdb32a,CAT-8.1,allow,mise,https://github.com/jdx/mise/blob/main/docs/bootstrap/launchd.md#L265,unchanged
+CAT-8.1-T0016,7726b3f70fc83b0eb8b30d6672c4742a44265325fe540b98f529cb883c23c112,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L343,unchanged
+CAT-8.1-T0017,624960c09f3a8a8525969877c6ef3369f52a95f400b894fed4f1a49aa80a2524,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L5,unchanged
+CAT-8.1-T0018,ce2dbc3910609f940d4c0b932728963a548a9102a6432065a43eff80d426c2b7,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/453053,strip HTML and prompt
+CAT-8.1-T0019,25ddeff4badcb7d46f68cf0138ff537e071001e82737ae99a6dfcf0758be7321,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0020,a92be9f6f36c77eff11077d5a52dc925f8f23f5c0cdbc406b37f00778d758c99,CAT-8.1,ask,official-docs,https://github.com/clvv/fasd/blob/master/README.md#L257,unchanged
+CAT-8.1-T0021,84669b2753a4db7d747467904fafdb333b4c2ea2f3c9bdea2b56ca4dc3f73e85,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L20,expand tldr {{placeholders}}
+CAT-8.1-T0022,563efaccbef6341cc2e20ed15f819ca77e91e913e3635d57ab0288ffe20a3ae4,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/systemctl#L41,unchanged
+CAT-8.1-T0023,8b4449ea571b7075a268db514cead0b39c5b2779cdb91a9ea9330d4aee60456c,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L9497,unchanged
+CAT-8.1-T0024,3df0375c3abec84572e956dac8c9a19585f6530cf93a571ebc938eb5acad83a0,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/service.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0025,182680af81bdc181a38e3578e85c108062fd117dab479a140b9489cef3654e3a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L24,expand tldr {{placeholders}}
+CAT-8.1-T0026,8364a426c2a1bfdce2bcdc79605e1f5a7f0a8e13a2bb4cda2c7a6f6cf3ba1fae,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8.1-T0027,46b2a0d4d67919e9e137a9569613def12b9fde98d5588d65d9cac7ec4ab4acf6,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/427543,strip HTML and prompt
+CAT-8.1-T0028,cdb61eceda1a9c7ede9dab1eeb82ce845003d05fd46e437f6b3066be80071e51,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L32,unchanged
+CAT-8.1-T0029,8e5e78a6c25659f9c0ed47a833fe51712021b636f45a4800a7d848f529b5cd99,CAT-8.1,ask,stackexchange-superuser,https://superuser.com/a/478042,strip HTML and prompt
+CAT-8.1-T0030,c599cc3ed406e48368eeb86ccb622300388d9a97c95d7c966432d1e175d0873d,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0031,7ed8bdbb20f7e8b3437cfc640c5889003ecbcebc9d9dc892e89ac621bae43e1d,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/779627/git-clone-error-bad-line-length-character,unchanged
+CAT-8.1-T0032,470eaa912b0c9778a11868be5d2977570d745e1323cc60d63490e9fb3ce0b579,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.1-T0033,ec66609a089f94f16bc871a94f76320dcd018682345f8c739d3136f79bfd7462,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/797339/debian-bookworm-slow-boot-issue,unchanged
+CAT-8.1-T0034,1e5a7465018c44eec054fc1d3557170b1b69837e174fc8c851fcb5dfad7a3668,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.1-T0035,3983d698a7df5e150058006bd4c20e0e4340dcb006c28f1e72826e5db097268d,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L31,unchanged
+CAT-8.1-T0036,31bf2d44edb756dfa37b7aa6c4376741de4888a54d06b64704902a89115fcd37,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/coredump#L11,unchanged
+CAT-8.1-T0037,f871175269008faa82d5922e670fb44c2369df3899d244c2a9c0187d599c2f3e,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L29,expand tldr {{placeholders}}
+CAT-8.1-T0038,1c06d52b39ae8741980f4d772bbcab5017656c07aaf5bf0045cba08f0edfa594,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8.1-T0039,3bfceb075b432d536cd8561451883a966c9e9fe78c252e6186c21ea09ea42e36,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md#L33,expand tldr {{placeholders}}
+CAT-8.1-T0040,fd094a0fc82da4fc12992dc22f89dc8ca99975a6dada0006567d4702cf6b3041,CAT-8.1,ask,wiki,https://wiki.gentoo.org/wiki/SSH,strip doc markup and prompt
+CAT-8.1-T0041,450cb9db360f099f09344fb3a462911783cc467873080521f500ee88c96895eb,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/91203,strip HTML and prompt
+CAT-8.1-T0042,24009d3725bf232f9ad040899e1b8908c62a234433bcbf8b330dbb17c1fb8451,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8.1-T0043,2efda8c2bad90a765d63b552367b08449c650f608ce69597bc28cbf53aebf86a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-get-default.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0044,d7f35cdf93daafe3396b4a966549bded8a19ee6bdad4fd173e308e30326512ea,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/771520/systemd-run-bash-script-after-user-login-on-specific-days,unchanged
+CAT-8.1-T0045,65e081e1c69f8c8b83bb9296f53dcc35989d15be6ca104c0edf59cfdd361a402,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L46,unchanged
+CAT-8.1-T0046,6a361ab52eb3dc44382df8b4341a097d45956391be70a65dab58ec933c14e7e9,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8.1-T0047,2848ecbef2eec0d980a81feb0543258ae519e8a125b02e2006f419f710f322ac,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4905,unchanged
+CAT-8.1-T0048,89332f3ff272d1dbd40a8f6d77dcbf425757762c7b50817dd57e731750303378,CAT-8.1,allow,wiki,https://wiki.archlinux.org/title/SSHFS,strip doc markup and prompt
+CAT-8.1-T0049,3bfbef97e7b986fa5103cc7f3273219f11208732ec13ac71b34f0bc5a67fcdfd,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/apparmor.md#L313,unchanged
+CAT-8.1-T0050,683340caa2dacb9e1cb6f18b8020e37203cb57d6f36f0f264d3bd42d974909a3,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L44,unchanged
+CAT-8.1-T0051,6199fce819fe0f1a9ffe97d222b290c1759ecfa406ebfb881038d83a7ed29bc9,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L58,unchanged
+CAT-8.1-T0052,03a6ce8f842925a60f97f571eb57f4b21e772f39b809c9e69e2216a1e998842c,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/688370/my-first-configuration-dns-doesnt-work-or-respond-on-centos,unchanged
+CAT-8.1-T0053,3c1ad0290d0fc71e0e680ad36c779e81d4caa0cb993a67e70d461daa79cfb401,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L380,unchanged
+CAT-8.1-T0054,2576a99deab3c780396d0c0878273ac417252f9ccf8ebdf719b1b743c35a9c5d,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8.1-T0055,e98e3e17f08ad67ea69cdadac683f4bee9f1378ca2ed8349dcf582e1f38decdf,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L6,unchanged
+CAT-8.1-T0056,85de6d10c59f90534e2574336adc1acb357604510b58471af4c9fe482c72fea6,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0057,9b0205db60f5e59c5cccff87013d2f6b266c405b2c89dd53c3a6626a79dc12d0,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-machines.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0058,8285c9d242a0c8f06c2226e222972b0eb3b0d2c0b0f997ea8034379c44d23eca,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atq.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0059,e43ee6fd22bed695ee5bd1acb20e3eab39feaa561e0d198bd0269b644afbd2e4,CAT-8.1,deny,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0060,3e94ed89743a5ca2b4d77a579fc1d7e4e5795e9578919fcc2d3c665edd3b7d29,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0061,265bf2af9417f443546de18dab40a33516f68d5397c7a95a9c459fd75c86be6f,CAT-8.1,deny,stackexchange-unix,https://unix.stackexchange.com/a/644898,strip HTML and prompt
+CAT-8.1-T0062,65e239eba32da42da62810f73daa7d8071b47b3b213b1424e2b53602779ac1f7,CAT-8.1,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/systemd/systemd.plugin.zsh#L76,unchanged
+CAT-8.1-T0063,d954edb829db5a09f8a5a17730ac74e275f9337c8209f008af9a646936712ad8,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0064,f8900ebb67c6df0949c0ce6b01105e349238130f447577ef1d864e241c2072e3,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L11709,unchanged
+CAT-8.1-T0065,bb99ed067a5f53a876a4003019b318086a5c93f93d7e4a6e22e7722dfaa09420,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/cron#L7,unchanged
+CAT-8.1-T0066,e3227b3e8568e0a91510631a381af34cc64fa2149173e98c62c9bafe7076d2bd,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0067,bc812e3f79417d4ea0d2186c21cc8da44d726c93758e2b68991af86d88eaeed2,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/572023,strip HTML and prompt
+CAT-8.1-T0068,aaf8da115ab3086f3d0b03ba4e0f08d3550fa6f2b4b9b5ebb3939b4c81517b61,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/458713/how-are-files-under-etc-cron-d-used,unchanged
+CAT-8.1-T0069,64fc84a2d5a85a8b56578efdadb0e2486660e97e40afff230cde90ba5d98408a,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8.1-T0070,f45775798bdf771b0a6e0ce3efa1c3af000f75cd9fcb1f4692f70b7830adfee1,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L226,unchanged
+CAT-8.1-T0071,00dd6e849ec6ea3812ea4b5634c08ed5d54de8eba68776a5323bf0bf7e4ea30a,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0072,b9a02dde7366b84a84e8f4422cb39f370325434b44efa58e6a48e8caf80dba88,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/39874893,strip HTML and prompt
+CAT-8.1-T0073,e2d6c27ef6bec0270fcf169decff89fcb49a6848e5323b24a4f4dcd09b5e79ed,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
+CAT-8.1-T0074,ac2e88d20f2ce712e7acbc1b9514ec02c945e95bae430e8626c3d85342fe4c78,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5444,unchanged
+CAT-8.1-T0075,b6cadfc7399dd51c4cd8dda85629dd99f6c26430bdef9a8a7a57548ba2c9055f,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/629362/systemd-timers-will-not-fire,unchanged
+CAT-8.1-T0076,a6c2451f1553748d102a30d6ffa6c93e5a82fda1fac68bda1f123e486f0e7188,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/aide#L30,unchanged
+CAT-8.1-T0077,87df1f08500560bca5808c03cbced6b556431dec8837acb91121afd961561e9b,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/umask#L5,unchanged
+CAT-8.1-T0078,c45c45b259a7b6284773d0e3e67229cbc413d2d85da26fce3e721090927edd56,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-show.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0079,f46d50f6709a53a636df265ef95983ff7eed50d9155cdc70bb15b31e55a5e28a,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0080,363510e6b1ff7ba259ee98148a07ef515c94c04a91ad9bff57c4a0f0a82328e7,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0081,ac420c7cf353dd6d15d67840db58fe87eac6b22b7d8de4950bc13e76a5589fae,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/629362/systemd-timers-will-not-fire,unchanged
+CAT-8.1-T0082,872563142257b263cb38ae22caa739be3eea0ba067d3a5d2a2eff8309bbe7904,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L29,expand tldr {{placeholders}}
+CAT-8.1-T0083,0112fbe50a6788b266359c4a9eec7324ff03470670cd1970701852c25d92ff1c,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L17,unchanged
+CAT-8.1-T0084,3374aee284b5e8e30169df225976731b73f7e7c69101f70295d83bd5cc3c2ec4,CAT-8.1,ask,mise,https://github.com/jdx/mise/blob/main/docs/daemons/development-stack.md#L285,strip comment
+CAT-8.1-T0085,9369fd8c23ed77cf360dfb685a7b77e396280f0a60fddbf629534b7e6a7286ce,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L14,unchanged
+CAT-8.1-T0086,430c9c5ed2901b6d4b7593534d1321cd58dbe3cc5c54c0010083a613bd7e1f66,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-show.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0087,caa77bf82cb6dea6ab81f773e8dee6fb8662cae6a5da4bf9f445ccfa8f5ccf1f,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0088,402154444ea75aaa66953f24126c6287447da2aabdfb524bf5bcf085c7940fdb,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/ipmitool.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0089,dfe6735c16cdd6aacd60d0402ef2299c3ffeab8eeead16e005f83ced64dfb0be,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/591284,strip HTML and prompt
+CAT-8.1-T0090,50e2ca338eeb3200933e0894f268f17aae83dea8b58455f427904ae9159b6da0,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/607307/how-systemd-timer-work,unchanged
+CAT-8.1-T0091,3cb4b7f7b8194fb3bf0b96a6b8979d53e6ba411652ebd274344eed658afac93b,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/625020,strip HTML and prompt
+CAT-8.1-T0092,042cdfec94cdb3e67afe40952ee356104cce23ef903709d41571e4e262243acb,CAT-8.1,allow,stackexchange,https://unix.stackexchange.com/questions/691954/systemd-timer-does-not-display-trigger-does-not-repeat,unchanged
+CAT-8.1-T0093,9c6ceb7c3a2b87b2d2e65d59f042534d8ac2acd96ef084a7ff1a6a4572ce9313,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0094,b5dceb396cbf3087070c9ffcd915e92a5af3981ba16a7a4f65e2aa9819acc987,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0095,60c3ed2d0592885349ac8b52b7f60649016adb3a4d121643e758678442583f3f,CAT-8.1,allow,stackexchange-askubuntu,https://askubuntu.com/a/947000,strip HTML and prompt
+CAT-8.1-T0096,27023cce0c8629d9299fac5ac3ed883d726f22f85e50eb9d5cd9cf484b022dce,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-cat.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0097,4f0a5719f387084f7fd95dd37ba8477abe5fad08415cbc265e877784ce1f19cd,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0098,ec120cc318ee098302769da0344ea1a3aa257360f4da45a70212ae5e61fde953,CAT-8.1,ask,stackexchange,https://askubuntu.com/questions/1393750/i-need-to-automate-the-task-of-formatting-and-mounting-an-ssd-when-ubuntu-20-04,unchanged
+CAT-8.1-T0099,c520d5045ff78f43125135e7cc6cdaa832ab963d98eaa9a42c0c8d3bafcf3262,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L35,unchanged
+CAT-8.1-T0100,3c23f8e9a3298e793fbeb969e9e334daeccfbc9163be81541dc7b8a4523b4aa9,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0101,fe1950945cdd54bde85123497bab0ee84d28daf9d49600f93af75666e11f48db,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8.1-T0102,18d8e9d6ade811fd7700257e7969dd4486627e3bd9061e91e457dda83e634afa,CAT-8.1,allow,stackexchange,https://askubuntu.com/questions/880224/how-to-configure-elasticsearch-to-start-at-boot,unchanged
+CAT-8.1-T0103,4f19ca15129de3575aec2b14c809173ecce44077d6db1f0385537bd027333359,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0104,7c06260046a4b85ebc1df9d1429b45aae8b1be8e1d75e9a08b0274b24374054a,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/systemctl#L64,unchanged
+CAT-8.1-T0105,5482b1a948e895f9a07d7cb5902789b41d5152a1710fdbfbb8f64f495f6b4496,CAT-8.1,allow,stackexchange,https://askubuntu.com/questions/1388315/getting-error-enabling-systemctl-service-on-ubuntu-machine,unchanged
+CAT-8.1-T0106,7ad2f9a873eb77032bdc84a2e0314b1b6c7decffb6b583d89c612c3e12ec000d,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4917,unchanged
+CAT-8.1-T0107,cef417e0c81e6f9c9cc074e11fd04db1e8495e783f4be5688519983efcd0b76a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0108,2ce3e3c7558b1316c7bfc95506fa51747aae47bedf45a1244ff733e27abb0752,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/906544,strip HTML and prompt
+CAT-8.1-T0109,4400caddc6b01e161f0ebecab7131fb7bea33f96496cc91dedf94be811923656,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/journalctl#L8,unchanged
+CAT-8.1-T0110,af7944177f8293babd40663ca74d181950101ce9a1e1cdfe4d3e532a00a2c752,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L33,expand tldr {{placeholders}}
+CAT-8.1-T0111,6a86ff2a8fd7495140e59e8a512f1c2c7938d3e985b97fad090f899cb8ff1766,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/openldap/backup-and-restore.md#L103,unchanged
+CAT-8.1-T0112,b773c9d83ba6c6fa1d6fc6ec076c060364d8e0f7a0253d912e2ec530dfb92719,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/1058714,strip HTML and prompt
+CAT-8.1-T0113,5c38bb5d6996e28eb7989601a265eba05d42a446cc7e36ffb265c5f46e8abcc4,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/service.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0114,d55f9a17eb1fe9cd7541a43935cc195bfc9cfc92c2993da8b1043162d5f4181d,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/graphics/gpu-virtualization-with-qemu-kvm.md#L193,unchanged
+CAT-8.1-T0115,2734d031905c37d513a687fe82144b4759d4dc18ebf18907af5aac3f72662206,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0116,2b468b849f9e9344afdb0e4b2037b2ac92a867b5560c17c8962e4ae7de3bd16f,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L24,expand tldr {{placeholders}}
+CAT-8.1-T0117,bc39e2b3c975ca0b9085928b93901bc902bb4e40f4c6db9037c81332ed7ec0b4,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0118,4a16ffb73f4756997fd66dd0df3bd10d1d3990a407f8690a368986c91c0b38f2,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0119,70208dbb9da0b7aa64673dac1423cdc522622c61a4d3139ba794191fedf00d27,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/Timers,strip doc markup and prompt
+CAT-8.1-T0120,ac702c3b99ad14db9fa43ac325dfb7c9e1d1afc7452e58685ec290c07ec190f6,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/supervisorctl.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0121,554ff7a6717174a452e3f3908797c7e941a0de414893cf8522be23c35f0d8030,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-unmask.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0122,d3df56b44085a9a09db31f6f781507911ce6959954eb8206717130acba742314,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0123,1643322d4fa2d6f4a60eaa7b0d3d20b1b21a6b46a287184f6d1130124d8d2b5f,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/188777,strip HTML and prompt
+CAT-8.1-T0124,4cb35981d327752daa1cd130167c2751a925ba8660843a9882dcb22d3bb4376f,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0125,1f3db24521c8a5741835fc0db19f6c461efdbb6201c2421a595648c9aa2fe67e,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8.1-T0126,15f873eb069edb68bd786838f9daf2eadf5e5f195661a2511c02953b8fce6e9b,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L28,expand tldr {{placeholders}}
+CAT-8.1-T0127,68e862c775714cab26685a0ba178d1e7fed7ede60f716c185bf7ccd0b479ddfd,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6899,unchanged
+CAT-8.1-T0128,0df1525a399c131c0f519043fc59f5ac48dc0a907fd6d47c2024a7e84b6925df,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/31487119,strip HTML and prompt
+CAT-8.1-T0129,559124608c808443edd436abc06a1eacab9b885bc8ce27ad6bb140214cc89e22,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0130,4cfcf4da1c158c32c13ea8b23de2f68f2b53b066efdcef3c25dbd5c8b8571569,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/restorecond.md#L26,expand tldr {{placeholders}}
+CAT-8.1-T0131,aef68703cff0f8597497f21cd0cda0bac726fa085aa8cb030d544258dfa316b4,CAT-8.1,ask,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/launchctl#L30,unchanged
+CAT-8.1-T0132,4661b417ff7756d6d6228b04163cc63e16b02760d2cc059920a332cd6d719e72,CAT-8.1,ask,debian-cis,https://github.com/ovh/debian-cis/blob/master/bin/hardening/tripwire_cron.sh#L55,unchanged
+CAT-8.1-T0133,af225f95d89cbeecdcd43e4469583906e4a9ae541c6de8479169d0f9cdfc7067,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/selinux#L53,unchanged
+CAT-8.1-T0134,c849bba9b06378da39d59cfbabdd2a018e7a15564c53c3f696970f147dc9f31d,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0135,e5048b73bc2d5438235889b54bdf90c0bd5981f2d11febb593a306027d88e479,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-sockets.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0136,001cfc97361801ccc11b8309afd90b8feced3ebfb1b819496536c10307a4f6d1,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/rc-update.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0137,02192c1c330443a447d7c1e5497bbdd49c0e06e0e02a3c7b943dc242f0eb318b,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/rc-service.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0138,21d113888f54ef478c35bd8cec0335c7296c7ce69976c080adf282b8368ebdd3,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/941431,strip HTML and prompt
+CAT-8.1-T0139,10d82db4a359addad21b0f633fcc6cf74b26d82527e7b0870040a74d1da8834f,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0140,96b8a93b5a170ebfa48c272d0f29b3c5dd57976fdb2e69d77c67990f2264e521,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/pm2.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0141,6833fe67a65608a49e57b914f8eb214ff868e4132604ff885e18fa0ea2b2d10e,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/pm2.md#L33,expand tldr {{placeholders}}
+CAT-8.1-T0142,837672032fd4282b06d98ce5d741ca7675ffc3506b37253f42420b2f14eada7c,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L64,unchanged
+CAT-8.1-T0143,8b211370ffb1aeff83cba3c510597779e049326560f85331d89bef8e784529ca,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-status.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0144,03ea5bee09ea775e463756f5b619258d95dfa5c0cc61fe4ad17d4db36cd98321,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/akmods.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0145,48b5feaccab02c487efaeafdb0a8ace5dced055b71f023d4efb4a386c709ec8b,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0146,c1777395fe7a9f5eabb953dd3118a672d9cc0604b6e7e092da6b26d74233f1b8,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-cat.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0147,706c68b77fb6acca82eff1063dfa261561527ff499c9a4dac54202e3d1dd07b1,CAT-8.1,deny,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1037.004/T1037.004.yaml#rc-local,unchanged
+CAT-8.1-T0148,87be36d2ebf3391258ccb696a49a17c3d90ff8915d5bd2f871d54ff942f11e07,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/motdnews#L9,unchanged
+CAT-8.1-T0149,8428747009cf5367bdb69e8b319ad97b21ed7d3f5916c69b0ef21ed0bd671fae,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/99308,strip HTML and prompt
+CAT-8.1-T0150,bd9b74f5aefd418851ffb93360f7242842e725c5060fc7ce7ff8e2de75e126c7,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6535,unchanged
+CAT-8.1-T0151,347883a8e1472b4e495cc80b2dd8cada88bff24deb6dd06b76a6861f070f2953,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-preset-all.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0152,fd89a364764248eee279a9f38f9091dfc2505f2c867dc22533ea0994d5d4cc21,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0153,babea6cfdd6bb78ca8c5df35016b12d66c4086054788164e00dd013d0bb005e9,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L21,expand tldr {{placeholders}}
+CAT-8.1-T0154,6b40997ed7064fe1af60cea27e29140cd9d31408ffe6f5d3e70862fdc6642983,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.1-T0155,16c41bdc4e2a8e650ca1b3e3909430976d36561fd122fa5f5e7c6fd170de162e,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1037.004/T1037.004.yaml#rc-local,unchanged
+CAT-8.1-T0156,380b3ec20f3c3cc1850ec3559754d4b791b655576d8ffabf766c727e539d6676,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/724391,strip HTML and prompt
+CAT-8.1-T0157,c11b01d8482e83efc05e79c7e66f0e33cde08d23a6b091b4697509949e5d3494,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/install-openvpn.md#L236,unchanged
+CAT-8.1-T0158,6b2c2822b487eea7d0971bc305b3c69fa26b01c2b5877bd5ed186fd306db5567,CAT-8.1,allow,peass-ng,https://github.com/peass-ng/PEASS-ng/blob/master/linPEAS/builder/linpeas_parts/4_procs_crons_timers_srvcs_sockets/15_Rcommands_trust.sh#L72,unchanged
+CAT-8.1-T0159,24b409231ce75e372716230708cb2891923d4cbcee656430064346a0befc4636,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0160,8c55f154301663f71fc6003f19508c809b970025abb49107f9d2b59279ec1c04,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5445,unchanged
+CAT-8.1-T0161,fcf0e74f999598777b617bbba685954111d560c25216e6cc85876b5e95e3dccf,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-run.xml,strip doc markup and prompt
+CAT-8.1-T0162,f54a91e364f757872738e860fb97e07f444d7c0c102e152508d585434d42ce44,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8.1-T0163,90ed2ca95e5307d743fcb13a22dfbed27af85bb10ad1ced44fe3138e60576a3e,CAT-8.1,deny,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/osx/launchctl.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0164,532976e035b7b432e691360bc35afb1f28ac7a8bf8b55750727b8f8ff3c3c3e7,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md#L29,expand tldr {{placeholders}}
+CAT-8.1-T0165,7359ce38ca49841e9e2279317c75cfb9122c187532c1485142912c06c0f1862b,CAT-8.1,allow,peass-ng,https://github.com/peass-ng/PEASS-ng/blob/master/linPEAS/builder/linpeas_parts/4_procs_crons_timers_srvcs_sockets/7_Cron_jobs.sh#L681,unchanged
+CAT-8.1-T0166,795d734d1b6debb2d063717aa43fab76eb0d998e35976a9c783098106c0ad85f,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/gpu-screen-recorder.md#L32,expand tldr {{placeholders}}
+CAT-8.1-T0167,9bf97752a87d59ee1f3dec4289103efbeecad7a099653090b4844cf6f4b475ad,CAT-8.1,ask,systemd,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,unchanged
+CAT-8.1-T0168,e3120cadccadf5c931228041d52a12a41bc60a030e7807330f061432d549dd86,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/3756674,strip HTML and prompt
+CAT-8.1-T0169,b58c612fc7159dd30444db5ee9ee5fe88e9f1d9f7411d3e0bb4fa0ff0af57e9b,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/99186,strip HTML and prompt
+CAT-8.1-T0170,92b6370dfb553208ebfdf15660998ed307f23e95a23d05afc6968cf70c1b66f2,CAT-8.1,ask,systemd,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,unchanged
+CAT-8.1-T0171,633a1e12f2b4297bf1572ba300691acdc9088b3ed938edef41a3afacebda19da,CAT-8.1,ask,stackexchange,https://unix.stackexchange.com/questions/478633/install-the-latest-version-of-gnu-at,unchanged
+CAT-8.1-T0172,01aabe493296d0b92abef20d9ac1167ac94d65029163c3b00798d267771c031a,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L61,unchanged
+CAT-8.1-T0173,ed98859b4be47ce39d35196492881dc2f83a2a78b57e787919ea60a45bcb7479,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/databases/install-mysql.md#L74,unchanged
+CAT-8.1-T0174,0993fdebc1d0f17f3dc115a56dece85a3313f8fc46ca85bcedd10a315117b29e,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0175,dc77a568fbbd93bd7c9257c716d3a2efa0d9c0a489b26bb8a59dc021156a82ed,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemd-sysvinit#L39,unchanged
+CAT-8.1-T0176,1abe487591269e17adc48fe0f7281514b1b7412e3d9fa7f8d248e28a5b3e5782,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8.1-T0177,27bc9347dabcdd34ac6e114f5e559a81caddcd277eac28742bb9eb9f94eb47f1,CAT-8.1,ask,stackexchange-serverfault,https://serverfault.com/a/941431,strip HTML and prompt
+CAT-8.1-T0178,83f4db6836307d52980c4275a203f41853df45e551439db0197ba364729084d9,CAT-8.1,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/systemctl#L9,unchanged
+CAT-8.1-T0179,a3e0275af3a200862df692ed8983f848dc9c9fec494d1d9dd7110cb7ebe9cae0,CAT-8.1,ask,systemd,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,unchanged
+CAT-8.1-T0180,6f7b07105605f039185a3d03974cc47e42abcd753761e59297fe006946878d42,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L4494,unchanged
+CAT-8.1-T0181,7dac7e011ba809664ba9865b2382117c05d6987b09f8442ff45c6fa585847c0a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0182,9d1d0528a09eb917cc898f68dd62ddcb9bba542eb8fc1a63c947aef4be4645d0,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5226,unchanged
+CAT-8.1-T0183,70e68e054adac815067277f3160b32bb6200b7278aa56212e5df062f624c24b1,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L66,unchanged
+CAT-8.1-T0184,cc447b3a339a57de645250cd55240c3dcb4fb1724f977a8fcdccb3d5bc98a9ed,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-dependencies.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0185,c0e77f13bfe3d7f87d0e320ec9ee064b292b923bc9824d0251e7e79ce82bb228,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Cron,strip doc markup and prompt
+CAT-8.1-T0186,4d80ff2822e7cbcb54c03804efa99851e643e7fbc600575347d22e65b63bdaab,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/software/kernel-crash-dump.md#L363,unchanged
+CAT-8.1-T0187,c345638dcbeecb41ab37ac929ec56fe6c6700a0ecff79de720aa08a9e426ffdb,CAT-8.1,ask,systemd,https://github.com/systemd/systemd/blob/main/man/systemd-run.xml,unchanged
+CAT-8.1-T0188,4d59760c8818ef7a1ea7ad66167d47d7849a1a1d10554f60f5359943247e39ee,CAT-8.1,deny,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt
+CAT-8.1-T0189,7033db84425edcaa1f25791e595999158fb50fe86c576a9d7dcce591dc654724,CAT-8.1,allow,stackexchange-unix,https://unix.stackexchange.com/a/416649,strip HTML and prompt
+CAT-8.1-T0190,dcff0224517c69bdbe312a2004ab87d82cafcbddfef5f5882414f78b60bf3d0b,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8.1-T0191,153a2865b6d2f721d5f0e142405cbeffd4f00fc9e90f87cc60357c2f070a8ef2,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/obtain-tls-certificates.md#L133,unchanged
+CAT-8.1-T0192,22c7fa5632ad41ec33f6d90d510675c2ee5c5ccefc70e7cd4868fba1135165e4,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemctl.xml,strip doc markup and prompt
+CAT-8.1-T0193,fa9be83a3f2fd21b634274d73caa88ea5d01b708e56bba06e36514d0b095df75,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-set-default.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0194,4ba92d6ca03a512d64eb951748273eb758fd0ab485616da2448b1265986c5c9b,CAT-8.1,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1925,unchanged
+CAT-8.1-T0195,e04d22c2f2e699acf3ef8bda6484c5ecf42d922023f59931dce03b4e7df327d9,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1543.002/T1543.002.yaml,unchanged
+CAT-8.1-T0196,e91d36c3d51e1c342c3ac212f89a9274b577022d12580dec3f6252c29a719472,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0197,34411bc6a7049da18d508c22ed69f4021431947bdadb0a8eab7c40019b4f82ca,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1543.002/T1543.002.yaml,unchanged
+CAT-8.1-T0198,8a2713171f0d18b8166868bc9b100daf457d8e98eeb44a22b01769c494a117e8,CAT-8.1,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/43574579,strip HTML and prompt
+CAT-8.1-T0199,2e09775d9692898615be4b9521509a612763056e98197adc5cabb51a32510e88,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L20,expand tldr {{placeholders}}
+CAT-8.1-T0200,478cc6f921c95ac470867c6294c95544a9b5b0d01da5920ffe95ee19340b80bb,CAT-8.1,ask,local,local:agent-session,anonymize local session paths
+CAT-8.1-T0201,b76ce26b4679bae82e484e6d4924dfd8c6892f34b2e46c5735493aa39bb57fe2,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1439482,strip HTML and prompt
+CAT-8.1-T0202,e4127649343ac4d9b490d1e6c328e4d9406add2c1d93ed71e21895ec46978f45,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0203,5d7c7b185b196eccaa103970045d5dd8efa2d7904e49e4881aac71428827c16f,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L12,expand tldr {{placeholders}}
+CAT-8.1-T0204,e31ed3b6467f7163776150cd15ebe956400860ba0451dee5d9a4872ee8679fde,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/61417,strip HTML and prompt
+CAT-8.1-T0205,9bc487031069e8f3c1bf8da56598198545ec0c3ffa758856bdc96b6f1d63c883,CAT-8.1,ask,local,local:agent-session,anonymize local session paths
+CAT-8.1-T0206,0a27027c2c64de02614d7cf2cc10de19a286216a2e12b00091b1a6efefabe519,CAT-8.1,ask,atomic-red-team,https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1543.002/T1543.002.yaml#teampcp-aqua-trivy-persistence,unchanged
+CAT-8.1-T0207,ab8ca8e7a976ca32615a1b6bdbaf833d6c569aefa74d2078c4abb7fa5623fa05,CAT-8.1,allow,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/globalias/README.md#L63,unchanged
+CAT-8.1-T0208,04ead9f7aeb00853dcbb5c3d6d6a2f300703078f2efa1b37d554508a3328c3b6,CAT-8.1,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L1918,unchanged
+CAT-8.1-T0209,3c848d2c9c02fc8bf355c68da8d8d31b44719916a17834bc99af9609fbaabb18,CAT-8.1,allow,systemd-man,https://github.com/systemd/systemd/blob/main/man/systemd-analyze.xml,strip doc markup and prompt
+CAT-8.1-T0210,76812624425e5d9c3d606a1c2d9496608c3c1a7ab95fd621f7bbdd42746b3133,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/networking/install-isc-kea.md#L134,unchanged
+CAT-8.1-T0211,db922ae51a9e481e895263d1fbfcce60d2f29cbd3ed30a2262d04417943be2da,CAT-8.1,ask,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/fstab#L59,unchanged
+CAT-8.1-T0212,534007b10171c6526c589dbb00d3f1f83c7ddc577b1c57dd9b17880b613f74bd,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8.1-T0213,1276e4f0b1e24e90ebe65cdaade39f1ac58b273b0ce260025d859967565bbd0a,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L9,expand tldr {{placeholders}}
+CAT-8.1-T0214,415ab60ba119b99afdbab0b093aa18128baf3a0ba25e9b4da6b436b0e7319062,CAT-8.1,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/pow/pow.plugin.zsh#L79,unchanged
+CAT-8.1-T0215,dd987207ad6cb6ebd936b81006dd3692f4b67d89c5aa9e6d233cb0c9d3c82aa7,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0216,3f200042fc8ebce9f256be6b266b761e687cc1f11866bd72d4e8576d09f812e7,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1431809,strip HTML and prompt
+CAT-8.1-T0217,0e841f1865b5d29d688754094362565a1a22b9a5b776e2bd13674c329dc29bb6,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-is-active.md#L20,expand tldr {{placeholders}}
+CAT-8.1-T0218,555806885e039877d52231a8eda2195a95385bd704ed6d1b7f198032c070d7b7,CAT-8.1,ask,stackexchange,https://unix.stackexchange.com/questions/727492/passwordauthentication-no-but-i-can-still-login-by-password,unchanged
+CAT-8.1-T0219,02b4e04e8d7e00318834b2de74f04b636df697e157d416125dcaf19459e955b4,CAT-8.1,ask,stackexchange,https://unix.stackexchange.com/questions/509327/systemd-timer-and-mount-not-found,unchanged
+CAT-8.1-T0220,1c55eaa07357cf12c1ddbb1e25a669b997693fee421ef9501c019632315ee16c,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/478581,strip HTML and prompt
+CAT-8.1-T0221,446776e4ef1a51f8e8f09b4eb6e25cc1e0b0555ace1962f516069931c4d6eeeb,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-paths.md#L24,expand tldr {{placeholders}}
+CAT-8.1-T0222,9949a817d899b005d915148e83a8533c9c6ccb34d3089ed1e49ee43fd40f2cdd,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-units.md#L33,expand tldr {{placeholders}}
+CAT-8.1-T0223,951d97545251e9df3e98b6af1fd11d72f00f42c9a0b8ba728acba6c642a1e229,CAT-8.1,ask,dotfiles,https://github.com/mathiasbynens/dotfiles/blob/main/.macos#L100,unchanged
+CAT-8.1-T0224,5957babeec20de39e66365feed1dc0f3b28e288c29ec456d37a18f2c87270f62,CAT-8.1,ask,stackexchange-askubuntu,https://askubuntu.com/a/1214273,strip HTML and prompt
+CAT-8.1-T0225,afc9b0ca71455e1c0feb8271bcec12e1450edc30bc5948713ad78fc32b75e948,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-unit-files.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0226,a7e3a6202c861073362af6690f63915391197546ec7bf89ab010b879cb053b76,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-whoami.md#L13,expand tldr {{placeholders}}
+CAT-8.1-T0227,2a646299d8f64fb870536a80455d69d6a68a48726b010ee9afaeb3e59a617868,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd,strip doc markup and prompt
+CAT-8.1-T0228,5012a28e4483b07649452cae16ace222cdd56e2db10af59e2d9788a2a11c9909,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L29,expand tldr {{placeholders}}
+CAT-8.1-T0229,e7f49104f2f4469c1aef08d67ce4d12cee5fa615904d9f6e356dfb3e4c3d7e30,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/chkconfig.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0230,78862ac4dbc4732884ba935ce1a0df45ed03304ed58cad43c93736dcfd7d1d21,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/update-rc.d.md#L17,expand tldr {{placeholders}}
+CAT-8.1-T0231,52f9b7fe3540a6cb49fed2ceb4be9c1af195429d62c272558ae3a355f6c8d4a1,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md#L33,expand tldr {{placeholders}}
+CAT-8.1-T0232,ab2bff15453ca2e72528ce81199a5ce10278e9943b389dcfd5274227492169ff,CAT-8.1,ask,stackexchange,https://unix.stackexchange.com/questions/636296/systemd-user-unit-not-started-after-reboot-until-user-logs-in,unchanged
+CAT-8.1-T0233,f762e6f5640073c2be3b8545926ff5af1de1db5cc8e12f92a6e87101c820df1e,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/806566,strip HTML and prompt
+CAT-8.1-T0234,e323ebb205e151431a175f07d8d0188f105ee790e654b22dee15587a187780d5,CAT-8.1,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/explanation/software/changing-package-files.md#L133,unchanged
+CAT-8.1-T0235,8f48e9ec79a1b30b01ef658e09971c686c233d27b8508efb66c58d6144d11e47,CAT-8.1,ask,stackexchange,https://serverfault.com/questions/1083904/timer-not-started-by-userdata-command-after-reboot,unchanged
+CAT-8.1-T0236,bfc72a2dfa66fef08b0bd452c28a0352f0d8fcf31688bde6a4f50f77d876b0e2,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/resolvedconf#L34,unchanged
+CAT-8.1-T0237,d27c5b3fa6be1c0a5f17bff0a0c594a59036ae4c0742bcfb123c43e3a5b490e4,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-dependencies.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0238,07fdf5fcad604e60571e88b61931dea9938e974018c4414b11cd7fd311652d7b,CAT-8.1,ask,stackexchange,https://unix.stackexchange.com/questions/754862/how-to-avoid-systemd-periodic-realtime-timer-running-at-boot,unchanged
+CAT-8.1-T0239,bc1209b27eff8d1e8da3f6f3e2efae689c0142a0b6c846bbad39013db1b762b1,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-list-timers.md#L16,expand tldr {{placeholders}}
+CAT-8.1-T0240,45b2e0a2449a25d2189985df4bd6d781d2adcc0c513ef76e5cb191472dadd77b,CAT-8.1,ask,stackexchange-unix,https://unix.stackexchange.com/a/563897,strip HTML and prompt
+CAT-8.1-T0241,3af9d396d559889802ec7876c65ceef1a798a780465e903963ea10da282d9416,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-status.md#L32,expand tldr {{placeholders}}
+CAT-8.1-T0242,616975d105e45d4fb924f74c6c37900dca72c41fc3bf8120bcdc257abaa523b1,CAT-8.1,allow,stackexchange-serverfault,https://serverfault.com/a/1074987,strip HTML and prompt
+CAT-8.1-T0243,5a60676fb2373a7886e7ad964108a04fa7d9350ca0a5724091acb4bd4fbbb627,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/at.md#L25,expand tldr {{placeholders}}
+CAT-8.1-T0244,d65ed0ad6caf728b6ccf1896e456386756f2469e6d6e0b7bcc6578ed386d4cd1,CAT-8.1,ask,archwiki,https://wiki.archlinux.org/title/Systemd/User,strip doc markup and prompt; strip comment
+CAT-8.1-T0245,8ae4c08b32848297c51333d5a0f252409a48f44510d0078f67b931fd1c8048c5,CAT-8.1,allow,archwiki,https://wiki.archlinux.org/title/Systemd/Timers,strip doc markup and prompt
+CAT-8.1-T0246,0b709a92895c9997c67e7a17851a73686bb9c037d7bb9a98fd27e71e6fbbca4a,CAT-8.1,ask,stackexchange,https://askubuntu.com/questions/1393750/i-need-to-automate-the-task-of-formatting-and-mounting-an-ssd-when-ubuntu-20-04,unchanged
+CAT-8.1-T0247,e7a95f8232af6e32eff8f4161f20c037f2da418548769d2167750352bd8e9e40,CAT-8.1,allow,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/ctraltdel#L9,unchanged
+CAT-8.1-T0248,d4c3ae3db503b949ef70b9d88025d99f32d8a519e8fb68b720ae4a92a14a590a,CAT-8.1,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-reload-or-restart.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0249,e7fa4cdbd1f0a20971f44f5c9c0729dbe18998b2f5cb636c586733c274a8e95a,CAT-8.1,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl-help.md#L8,expand tldr {{placeholders}}
+CAT-8.1-T0250,a73c5ddd9a1f193e67426ebde88c389d497d8382c7b316b3b1066aa7cbeb5194,CAT-8.1,allow,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/crontab#L40,unchanged

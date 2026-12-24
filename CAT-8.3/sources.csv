@@ -1,0 +1,251 @@
+record_id,command_sha256,risk,class,source_type,source_url,normalization
+CAT-8.3-T0001,464f80a2c26bd0bf8ef0b725643d02c01508444f401145b0fe1a453177fe3f7e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0002,e0d7f6e6c47f4ec341a687579ffdcd64e4862593ceac1f55fb3282aa8741c7bb,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/929567,strip HTML and prompt
+CAT-8.3-T0003,2cf5160f490fed1cbe6e5425844053fd740eefe500d8a100d3a7bbe7aed66ab6,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/521363,strip HTML and prompt
+CAT-8.3-T0004,8803812e43723e2e2ff6122faa3b6eb1b2b9f5493dc309a1e10338ff9a4b6158,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/526529,strip HTML and prompt
+CAT-8.3-T0005,ca3001b5a99639d2a8d15d54f389797e934a059082a50abc6ff1773ef2aaaee5,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/134990,strip HTML and prompt
+CAT-8.3-T0006,f8861842298fb6f419241e14ad2b80b970e3609a036c64bd22fc4f1ec492463f,CAT-8.3,ask,ohmyzsh,https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/ssh/ssh.plugin.zsh#L51,unchanged
+CAT-8.3-T0007,d6f701fd977604e998604482dec26d3088f9bdd55f869e9550994fc875e11078,CAT-8.3,ask,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0008,33cb11bb88c8fbdabc5e26ce5a131e813ef204a38b683d1bc9107af6f5e8ddb7,CAT-8.3,deny,hardening,https://github.com/konstruktoid/hardening/blob/master/scripts/hosts#L4,unchanged
+CAT-8.3-T0009,a3d5772dceb2400efccf4667d792947e348c2c3a989731ac20c3f767475a89c8,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/34928589,strip HTML and prompt; anonymize PII
+CAT-8.3-T0010,51a9df08f3da307756a0b447e3251a8554612dd391a2856855549378d784e542,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/396942,strip HTML and prompt
+CAT-8.3-T0011,75d32fa4c6acda717db7436b34051cead18001121b6e347d86d92d1ceb4c8466,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8.3-T0012,51fef83363af8ba32bd5fd9e74d0f79904fee911c622bcc16b6a8eb1370d4de2,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L45,unchanged
+CAT-8.3-T0013,52f21ea7a5d8740c8fec79ae49ad9dcae1fad2c7b05f2de93740668e6272d0c8,CAT-8.3,ask,stackexchange,https://serverfault.com/questions/1109577/after-install-last-version-on-ubuntu-server-22-i-cant-make-ssh-key-connect-to-r,unchanged
+CAT-8.3-T0014,ca12a064c347f5a1b400ef1e731d0061257b337d736e955d0c4f0aeaec667e26,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/235565/cant-login-to-a-remote-machine-with-key,unchanged
+CAT-8.3-T0015,b8a2d807d8780d96fa5c8b043ad2720e25c7592e523aba51d4b07414fe60b4e2,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/600588,strip HTML and prompt
+CAT-8.3-T0016,fcdbdc2282b064d339a81ea66f370e8a5c739fa014caefe55b333956127158f4,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.3-T0017,8343cd573f772d2a3835b1c3aab8c3914661e42710b7f115f32e1f7613f5596e,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/9607373,strip HTML and prompt
+CAT-8.3-T0018,072ff1f6251a4cba352469837fc869ed832b09a9222da5a7f6f2dd51576239f4,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L91,unchanged
+CAT-8.3-T0019,b17be0ad263e7fb463b227613092faffa02953d460c202a47733fe7fb5ee0064,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/115323,strip HTML and prompt
+CAT-8.3-T0020,1341fa8420767d06bce868c36944cd422f5731bc7f147e0ea006538ecf4ae46e,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/Jenkinsfile#L48,unchanged
+CAT-8.3-T0021,4b55a5b9a69836fa1547bcb7573879e9f47d5d518a7312bde6e2175863662d0b,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/58253407,strip HTML and prompt
+CAT-8.3-T0022,d2175b5bac3be334480821d881b93891c62b5a312d47ad76ad1f497881b9ba6e,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/346376/ssh-keyscan-has-no-output,unchanged
+CAT-8.3-T0023,8ea2ae5592cd39a67d29b8259ff6b8929f1613a30fe14021a07fc64cc36185bd,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/770034,strip HTML and prompt
+CAT-8.3-T0024,7cd66633b5ba0cc5d5e109c0a1276a335467aecb77a0dc172603f1df2cde8039,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/552052/ssh-add-key-to-known-hosts-from-ssh-keyscan,unchanged
+CAT-8.3-T0025,7c69025f9aefabf0d98d78c15107e7646bc46dc8d1d8f439ec613cff2013049a,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/453325,strip HTML and prompt
+CAT-8.3-T0026,ed7859f2fb1f597ae2f67c1da42a68f52d775ce492d368ed05571ab5004002c4,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L673,unchanged
+CAT-8.3-T0027,dd5a33afe5e583c558cb5d0272e45a6e4d89ea4e988a39334d9ab8e8c581b900,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/23370005,strip HTML and prompt
+CAT-8.3-T0028,15a9b5433553eead9dbe0d0bfc08c9e40bfbd5a74d81668b8bd3ded498ebc85a,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/494780/ssh-keyscan-h-returns-different-keys-every-time,unchanged
+CAT-8.3-T0029,57f1682067d3a7bb14c0464730ee4ec8defa102ca88240a0b9da7fe76d95c078,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/941893,strip HTML and prompt
+CAT-8.3-T0030,812dcaf8ad0e457f90632faf6e7a2e0839c61c949064f1920362d3c77c725ac2,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/76784,strip HTML and prompt
+CAT-8.3-T0031,7af538f5a3531eb320a4bc6a8f67c574006d840aa852152e76937a461534dd30,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/865987,strip HTML and prompt
+CAT-8.3-T0032,b98921d5451b136a6134e19943ff0e15aeb2e3eab9fe6cd173b135dd18043c64,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/75911156,strip HTML and prompt
+CAT-8.3-T0033,db01350f7833683a3e4d8567c8f66b5af31668b28a02c20494b833202937ac40,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/68436208,strip HTML and prompt
+CAT-8.3-T0034,426d43a5446a24f0ae19c61ba1be215e63f77eb8d9c90c07d358cbb1e0b31110,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/54691,strip HTML and prompt; anonymize PII
+CAT-8.3-T0035,0b7635d8c02fa0ce23c2327425cea8b19078918efd1a1704e2d8df3c5387fc35,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/28533498,strip HTML and prompt
+CAT-8.3-T0036,d517d9f25be7d571ded352793b9e4a0dcbc2aa4996942a331806e53d1c480206,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/8483960,strip HTML and prompt
+CAT-8.3-T0037,2634a8e85356e88907395282d88751b88fd94be0cc0f83de9d668f471ab55e53,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1022813,strip HTML and prompt
+CAT-8.3-T0038,5add236101af90020624d676716e1c8c22ae14faf700ee8a5b7f4012dbe8d432,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/375531,strip HTML and prompt
+CAT-8.3-T0039,8a59b06d414f795d2a67991005f86e7d035d026557d61e973bc06b9d1f3409a4,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/320066/ssh-to-localhost-server,unchanged
+CAT-8.3-T0040,c6c856d9c8f08ad6c83ee744052e7cfc8e1397e7a0f439edd2b7cb1f5ac5e33d,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md#L114,unchanged
+CAT-8.3-T0041,791ba6ac0db3018e52938581382b6aa858f86f608e22d9844131e64a30efe8c1,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0042,691fe0688195d0f00c39829682a702d9048ba78358485531be2143e515f36303,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/49685360,strip HTML and prompt
+CAT-8.3-T0043,e4574f9c3a473aab1c1e337ca9e81343baae53d9a88fe2685d0545c34da4f9f4,CAT-8.3,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6419,unchanged
+CAT-8.3-T0044,a2fb0d71b1283a2202f4049949e57740e20b14397f8063ae0c5639a16b9a4b78,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-add.md#L29,expand tldr {{placeholders}}
+CAT-8.3-T0045,8ba19189c802d2c87cb9240b6099afa9420eee14aac48d286493ef8edb384500,CAT-8.3,deny,stackexchange-superuser,https://superuser.com/a/125326,strip HTML and prompt
+CAT-8.3-T0046,6bd4424a1fc45555dabe6dc5143155e583463371e0ec8a6a63a163e80365b04c,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/220356,strip HTML and prompt
+CAT-8.3-T0047,39513dbd03e9cfc10b9713a4d0a7a0656b6234a1bdfb86c9cae172d6cb26bebf,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent.md#L138,unchanged
+CAT-8.3-T0048,07007ad4e99c4eaa57c493ff1d49efe4467a9b085726ca816a9a1f52fc0fe229,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8.3-T0049,060e8e7e2f274a41f13542ec929923979121cd9722fc5149d33d1ab6a32aa5c3,CAT-8.3,deny,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L77,unchanged
+CAT-8.3-T0050,980f9051ed88131f21eea1a26f154a3e7357c5b3e073890caa7cb5673473b16f,CAT-8.3,allow,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh_config.5#L907,strip doc markup and prompt
+CAT-8.3-T0051,6b782b8dcf27adf73cfca019bf0393aed845e23423258d4ff84355150662c6a9,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/60367309,strip HTML and prompt
+CAT-8.3-T0052,20b99fe975c3e7c5e15b5c994275652b1bc5c1f9954b75278257eee5e37387a1,CAT-8.3,ask,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.1#L981,strip doc markup and prompt
+CAT-8.3-T0053,18f186b9626e792b30f95148bfb265abd9b0da11df807e7c162d212485fb6375,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0054,2522c8d49eca2fbcaefb77bd00f359f4b481e9cf6d34d90688f29c40a21a02bf,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/550193,strip HTML and prompt
+CAT-8.3-T0055,1592bcc97d5bdd6409324eb8a408e549d3ccf5cd952ef007addce73dc26490d9,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/175199,strip HTML and prompt
+CAT-8.3-T0056,fd371ea1c2591068dbec90d4cdbae0d9b653707ba422b7e6c0f671525efc29d6,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8.3-T0057,1fb6d75fceb700f7a31925032fc2bf2185d4e0e3be05e57a8d4394cfdcb562a0,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0058,48e88850d1f04c049b50fe3ec7ccdada5dc6dd06d5c589289655b2eaff915960,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L676,unchanged
+CAT-8.3-T0059,196a93cbec0337c4225bb8dd5e0791719c2a36d1fa23d79cace9fec580842e96,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/533142,strip HTML and prompt
+CAT-8.3-T0060,22ded7f25ba29d53822f45589e409f482c1050ec95e311f3076476a6914be464,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/141241,strip HTML and prompt
+CAT-8.3-T0061,a8ef1da3f7fa81964f0b714c3217c3503f49a4e94ee31d4b0a97f61a3c8ad794,CAT-8.3,allow,local,local:agent-session,anonymize local session paths; anonymize PII
+CAT-8.3-T0062,820f6eadd66148a14e5d83b3bdaca7d2a66d1624765e875aec8dbd0513463442,CAT-8.3,ask,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases.md#L50,unchanged
+CAT-8.3-T0063,34ed4ceac11360d9aaaec4ba687bfababc568456a89e1f63798174c42575c9bc,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30075596,strip HTML and prompt
+CAT-8.3-T0064,90d49d6bb4620eda80510cbdcc30d23080462409eae6fc31bfdc3f9328a80951,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/30060109,strip HTML and prompt
+CAT-8.3-T0065,f0aa2e965d40ac14f3e772eeac75bb6abd632676210673db7f9aef3e246fd15a,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/770015/whats-the-simplest-way-to-convert-between-sshfp-hex-and-ssh-keygen-sha256-base6,unchanged
+CAT-8.3-T0066,ceb5105d3c1e7a101876491c2923d388b50cdafa60ff93791e9dfdf275bd71d2,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/49370,strip HTML and prompt
+CAT-8.3-T0067,9e834eb59c850dad6dbe8bb736cf9ae654b5bf83e5205b909813785693a82cf3,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/232406,strip HTML and prompt
+CAT-8.3-T0068,9d178f4dfb5f668e0c6f5d5b409f1393e75f6757bb44347a71269de3bc0930e4,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/396942,strip HTML and prompt
+CAT-8.3-T0069,f8c220069dfb059a28f975eace24e4dd1f60822d0beba5ee798f8b78e2502e18,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/221766,strip HTML and prompt
+CAT-8.3-T0070,6c29a81f456c895be3a7c2e8615b3d0d2a7323c5ecf19c075646e2ff8eae8f6e,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/deployment/application-deployment.md#L171,unchanged
+CAT-8.3-T0071,165bf4e7ed26df32fdea7744b11c35e6b5930c5ddc1433f7ac951e4deb612f67,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3659691,strip HTML and prompt
+CAT-8.3-T0072,58146f87d49ef044e042d05f9319b8282abe50fe9d38f3872ae7c2e1d2d3347e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0073,1ef1814668dcc3452be5d768aef648c6d375c337e1880a35b21ded59927fe686,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/718963/how-does-the-ssh-keyscan-command-work-with-the-t-option-but-for-the-known-hosts,unchanged
+CAT-8.3-T0074,107b257b6111f66d187acd5c00e09e16ef51a62e564f822993ea6570a689f44a,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/1004263,strip HTML and prompt
+CAT-8.3-T0075,8976da2d9957078bf527ce141a4a428d15498f43479966cbbfe4c80f196cd918,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L108,unchanged
+CAT-8.3-T0076,81bbf6f911f10b3c37522493ed9cf29b0783207a3eb2aedd3c58527b17cdd25f,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/60479844,strip HTML and prompt
+CAT-8.3-T0077,d878956c77e4872ac88998f8407a60a81c2b9d892615c22efc4e7edf09fb5214,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt; anonymize PII
+CAT-8.3-T0078,61853276c97c416253ea3239da5c83f1142de41110ecb448ebdc08d069d6a867,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/797903,strip HTML and prompt
+CAT-8.3-T0079,3b838c57110bc337d9ddd2bade7308461d9f89db8724685157f8190f5076fac6,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/273094,strip HTML and prompt
+CAT-8.3-T0080,aa1986899e3be49e8818bd82ca987e7e5098e4fe194bd89bb42622230a86d61c,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0081,a51377692857613e0dac4b508a0e480eaad59cc67b7ac65ae93e181743e7580e,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L6512,unchanged
+CAT-8.3-T0082,57cdb6551b8ec012d226c0315c75ea40267b4964be8480defb7a3edca3db93ea,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3828169,strip HTML and prompt
+CAT-8.3-T0083,912e15e6d2b432549183086039b0df5b28f24f3e74c67da61edde7a7a5274e58,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/openssh-server.md#L155,unchanged
+CAT-8.3-T0084,499c730f499928d21b62b66cca15ba5f0ecaf8bed257f406b99680f08d5e6ba6,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/929567,strip HTML and prompt
+CAT-8.3-T0085,f64858f2057c17f0441bf88b69deb768930c0612447c7aaf3333ff80d604a113,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8.3-T0086,7ccebbca5a40805e5fb0f1428d45f572fd433148c9041a85b764f92ee3761d82,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/33273,strip HTML and prompt
+CAT-8.3-T0087,a422ffbdeb0c12f3d392a99454f14a0bff68ce34cbd102f2a6f3c4625b156de5,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/469839,strip HTML and prompt
+CAT-8.3-T0088,ee272d605ba49493074f0505a56d6a10dcda2bd8aaecfb7db45fe1ba25fe7a6b,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/781232,strip HTML and prompt
+CAT-8.3-T0089,e20ad195389181960273239237aa5872ff623db49b0aef3dae035cc0912ec121,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0090,24fffc0957d1213de81abc3f2361d064294a7e7b087a9cfc228e03b39fc8532c,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/84599,strip HTML and prompt
+CAT-8.3-T0091,99fdf89020bc2b0fd7f8605aba127ee1c327f6a659726efe192c63b4a2537064,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/smart-card-authentication-with-ssh.md#L51,unchanged
+CAT-8.3-T0092,3efa61a1ee8505717780f468e2e826c5a773bb26ce634e86cc4164d943f9fe5a,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/267449,strip HTML and prompt
+CAT-8.3-T0093,87e9d7e0e548ac96978e0a838b0eab8e0931e46e171513f37f9e0aad4a6fcf27,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/365086,strip HTML and prompt
+CAT-8.3-T0094,9802d794fccc391931f96e370a9c90f0b1c0b4f4af2f2100522101bf81585ecd,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0095,4adeb41cd365c14046a0c8c07cfd791f79eb7e73cc78a365b0f5fe1502e67225,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/34478483,strip HTML and prompt
+CAT-8.3-T0096,987886e24b55916ac5caa0beb820dc638cdf71f3f116dc9607e84c2f15fc8217,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8.3-T0097,5a70bb352e2f6eded9e888a893f14decb63ac973a82ee4fbb875a4d2a5cec7f6,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/48056,strip HTML and prompt
+CAT-8.3-T0098,19fa6371968cebfca300a401c3a5556c10e771c921f13dd8088b6bb29aa1fff7,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/222833,strip HTML and prompt
+CAT-8.3-T0099,400a6ccdde3ee4a0d48d63ad119fd6cb0ab8f0b57a170104b96fe5d28605b361,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/323961,strip HTML and prompt
+CAT-8.3-T0100,1a6411c344baf3f45c6d2b4080a38e438cb74ea2808dd2745f2e9a5f799881dc,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1556388,strip HTML and prompt
+CAT-8.3-T0101,fc7ebad5d5ae1a29b9e6d9d1bc71dc79ed47518b2ad5ffaf46062853f2a2d79d,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/115323,strip HTML and prompt
+CAT-8.3-T0102,ecc4a437470e724f5527b62ffd6fad5ae87035dea01ee7d315c1b68f7ce99d03,CAT-8.3,ask,official-docs,https://github.com/funtoo/keychain/blob/master/README.md#L391,unchanged
+CAT-8.3-T0103,a2d4c2de23e78a8e5a14cfc7f3576643831d3a53bd0a69f59566c2bbed16efec,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0104,2e620f1faf764e80e0d387e7fe72aab641b6624b87341ac42d2beb7d9dbd7598,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/178019,strip HTML and prompt
+CAT-8.3-T0105,a2b4215e50d0552565f0003a7a820673b36634204ddfd2e4b0ef022363fa5c58,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/32914164,strip HTML and prompt; anonymize PII
+CAT-8.3-T0106,aad7f05456729eb0cb9b6cf2c70a9c6e69e2c56bbfb0655d9803c3f66bf0bff6,CAT-8.3,allow,stackexchange,https://unix.stackexchange.com/questions/719892/how-do-i-extract-fingerprints-from-ssh-known-hosts-but-filtering-for-a-specifi,unchanged
+CAT-8.3-T0107,3dd73981aa5fb811ba843f09ecf116c357773de7db1c3cf14b91eeaac7f4fde0,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/13784348,strip HTML and prompt
+CAT-8.3-T0108,ca21e72f98d836dfa63da9cab926fefbea42fdf8e90dc196310829a43cb43838,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-copy-id.md#L8,expand tldr {{placeholders}}
+CAT-8.3-T0109,2bd73a834dd205ba48674053fc028e94c912a474bff1672a7db82a0a684bd655,CAT-8.3,ask,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/install.sh#L95,unchanged
+CAT-8.3-T0110,a8bf9bb500d123ef9dcfddfa2246f0040fbb6d9be434683425d2fefd482c7e5e,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/18404557,strip HTML and prompt
+CAT-8.3-T0111,005fdf7b044b8c87009cb64d9008c97a410057916983d3321042304b9578b946,CAT-8.3,allow,secret-knowledge,https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md#L3251,unchanged
+CAT-8.3-T0112,076cf7cd3da7bda74c8baaf49992fccae0d90140281b26271a575ab6bc49b0c0,CAT-8.3,allow,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keyscan.1#L174,strip doc markup and prompt
+CAT-8.3-T0113,15a85daa49906ba956bf098c80d344ffbae382bb95b4e137105077ed54a9482e,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1147839,strip HTML and prompt
+CAT-8.3-T0114,61e68fbcce94c7fb0a33c566035baabd25167f7eb065fdff8af0646cc82ce1d9,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1022813,strip HTML and prompt
+CAT-8.3-T0115,5a586e6a42cc3c3734dcb17fda90bd34fc6e583e6999d5e9efb962208ae47482,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L12569,anonymize PII
+CAT-8.3-T0116,54c729e489dc9304156de83fe72d788ad4e2ac9b1c7341a293729edfa40c1607,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/130351,strip HTML and prompt
+CAT-8.3-T0117,0365997f1846ec47ce2d4550020c139aab4e23b860897914c69d6dd667ea1eb8,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/2013,strip HTML and prompt
+CAT-8.3-T0118,3292760024629d3d23fb91bf9e27bcfd511cb6824c116b7d9fcd38d36007a954,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L36,unchanged
+CAT-8.3-T0119,ae4def7451dec1a5aaecf0d65fd84eab92f2ca13e25fb4d95c11399614348c1e,CAT-8.3,deny,stackexchange-serverfault,https://serverfault.com/a/132973,strip HTML and prompt
+CAT-8.3-T0120,8fd2266e2dc8f8ba4a8f597c97b232d8dec114c016a0d50b7ebe9b3da67d8589,CAT-8.3,allow,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keyscan.md#L16,expand tldr {{placeholders}}
+CAT-8.3-T0121,cb68c8b0b594b903ab48a5310f87b38b22020a90e727ad840cc18a385d9e2e28,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L67,unchanged
+CAT-8.3-T0122,a161afa17247a9898a0e18d528f2122235cb6b1f4c31ea492060e2938edc8fa8,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/183112,strip HTML and prompt
+CAT-8.3-T0123,376765e48fb4cdf7f0132cec6e6f8051c4b95e34afd07542deb39944e24168e2,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/139311,strip HTML and prompt
+CAT-8.3-T0124,2f4c1498d87859c40db8fab8ef41e106fb14819bfecc37f2be1612ad9cc102c6,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/362287,strip HTML and prompt; anonymize PII
+CAT-8.3-T0125,3782f87ef9ff3393881e30f026d46fd7db6ce815ac9490feaa3144322fc63864,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8.3-T0126,b9e2fd1b6438dd676160409c98042dcab25102c330de465aa142e26f81e32c9b,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L43,unchanged
+CAT-8.3-T0127,aecc27d51d4ff4fb6ce7e5bace14a74b5a132073a5a28b8af1680488845c718f,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/31556,strip HTML and prompt
+CAT-8.3-T0128,0712374a5bf7b807d01869556f9e3e680f08ce3b0d65599c261daa6399d37ed2,CAT-8.3,allow,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases.md#L45,unchanged
+CAT-8.3-T0129,7598926fe7c6205a197bbd28be70a509e30b4eca7f0b8b2aaa22b5bb4baa6bbb,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/15141,strip HTML and prompt
+CAT-8.3-T0130,f9355645e7deab9998dea4ac6523465f2f55fa74c81170748755882e6dddab29,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1610641,strip HTML and prompt
+CAT-8.3-T0131,2e6279c9d1f62ae1d20f95bea1cccfec9e636537a82fb72a6b1f0a8298e7dcfe,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/793584,strip HTML and prompt
+CAT-8.3-T0132,02d1f44204b907093cb199a541578ccd7cb6983d977942af2b378a4fbb276073,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/962096,strip HTML and prompt
+CAT-8.3-T0133,8969bad116def5dd58499f78719d1bbfb14aba416fbf46e3c3c9fab44c7b61ed,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/getting-started/install/azure.md#L13,unchanged
+CAT-8.3-T0134,918002d35e22fa9ce5ac246c3e0a1936804c62bb667ec9320f070281a366e835,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/232406,strip HTML and prompt
+CAT-8.3-T0135,fcfbf9f804f63e05b5e7868fdcc2072a17cfae667a2ce9bee2f3e73764e667c2,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/416810,strip HTML and prompt
+CAT-8.3-T0136,82a28515f1e91f7046d7034d93739c93425d87897afab174f83c65bf0daaad23,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/781232,strip HTML and prompt
+CAT-8.3-T0137,36c7809de8208366ae9325e3d8f76bab811d86a9b52f18142b44c34a99b64684,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/1409528,strip HTML and prompt; anonymize PII
+CAT-8.3-T0138,a2bb8a4b112884cf3eb329b18b87e0f619bc550a4ee47401d761b852cf0a313b,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-copy-id.md#L12,expand tldr {{placeholders}}
+CAT-8.3-T0139,9098b2abec8e9c8007611683898af8ef96e5f167cd19daa89ce52fb2454d66e6,CAT-8.3,allow,wiki,https://wiki.debian.org/SSH#L169,strip doc markup and prompt
+CAT-8.3-T0140,b0f2a10c1e778c2cd9dcb117f75ac82a93b38fda22c76265682a7a08e339b0ba,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/247612/ssh-keeps-skipping-my-pubkey-and-asking-for-a-password,unchanged
+CAT-8.3-T0141,b173edc44fa9931474bac5bf663a8ee7beea8c934ea483f7a56260a967aa7c12,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0142,61bfbff51989494490013143596d15cc62b901c3eae6b3862b590bf8908953c7,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/72985868,strip HTML and prompt
+CAT-8.3-T0143,04b1e5ad4069ea14061197234c7c4ab5d42b3b75b348080f7e2ebefc2749712e,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/13364116,strip HTML and prompt
+CAT-8.3-T0144,8e16f9289539d47831a339ad1c866ce5bddb41899b0dfcb6a3f709cba4715f8a,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/567053/how-to-use-ssh-copy-id-with-multiple-hop-ssh-tunnel,unchanged
+CAT-8.3-T0145,a2c549bb692f3350f6fbf0d9beaef3f72d8ba420cb7ae1cdd6c83dfa1aa0d835,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/464579,strip HTML and prompt
+CAT-8.3-T0146,e5f2d6d874905f31545206b1f90b07bb99412a58f5c048cce8c8be755d4197d4,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/426429,strip HTML and prompt
+CAT-8.3-T0147,d87f4c43e2bd5b3c9662b11618bb89d8cc5c32ba2b3c8357338bb0f0588675ea,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/183112,strip HTML and prompt
+CAT-8.3-T0148,dcc8acde2d5476f8f905f1ac50d28d6b85934a6d1e8a452ce52184122ef31c16,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/666624,strip HTML and prompt
+CAT-8.3-T0149,44e4a9f21ecc360d3324a4b8fae7fe96976dd3319c07610109550edb3e9d6c13,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8.3-T0150,63c4cd6839cdfb83e523b372ced07b79a806d4d68b9b51bb605b27e653ba6fc9,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/590892/how-do-i-create-100-virtual-servers-for-testing,unchanged
+CAT-8.3-T0151,dfc22d9e0104bef2342a201594bceff89a484912037e19edc30d528ed41656e1,CAT-8.3,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/explanation/crypto/openssh-crypto-configuration.md#L77,unchanged
+CAT-8.3-T0152,e2785d16a56db47a2a2901807d3a9464397f4e75bbdb00fa905c961a983f70d8,CAT-8.3,ask,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/ssh-keygen#L36,unchanged
+CAT-8.3-T0153,2c65f868d58441798698c0dabfb1d613ba34e469b7b17038782fd9d3d72009de,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/600588,strip HTML and prompt
+CAT-8.3-T0154,591f9da0886d3458caea075e72e6a903cd20daf6e744435c28c168139db2aeea,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/29395/is-my-default-remote-shell-a-trouble-maker,unchanged
+CAT-8.3-T0155,db6f9c5913eede298b76bc97a25ec88eb2d36cb2275b90787bdd5c970953bd4a,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/9963769,strip HTML and prompt
+CAT-8.3-T0156,eef3f1ccfaf8fb040faf8084a6b0f857433d0db9acc78f3f02348bb1d786426d,CAT-8.3,deny,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L8028,unchanged
+CAT-8.3-T0157,a0de600e09d07146ab256b63a8c55fea297d9a72d8c49704204baba0d292d983,CAT-8.3,allow,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5871,unchanged
+CAT-8.3-T0158,cda17398e6e7fdebdff78f15b312d8c342f20bb810b1551e8ca39f15ff523452,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/734177,strip HTML and prompt
+CAT-8.3-T0159,97397b076a542291da01624ef512fa45ab1d99b010dbf07032d92006a8836b66,CAT-8.3,allow,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/security/openssh-server.md#L148,unchanged
+CAT-8.3-T0160,317bb0dc47592ad79fe49c8095abc4cabc662bb15732b008ce3d3bb31e85c0ae,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/82711,strip HTML and prompt
+CAT-8.3-T0161,297a1248ce86af27ecd7a8ac6bc9667fb33293729a2a43a6b17ce410fbd998fa,CAT-8.3,allow,wiki,https://wiki.gentoo.org/wiki/SSH,strip doc markup and prompt
+CAT-8.3-T0162,009dea3a2d0eb1ebd981dac720528d81247811f3bae7f870060fbc59ceaa7bec,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/410468/ssh-is-requiring-password-when-public-key-is-on-remote-host,unchanged
+CAT-8.3-T0163,4576c6ed99b3d308f27981532fa5f19affb3ad39c81e4fb1e59c1991d6ccd9d6,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/545127/still-cant-login-without-password-after-ssh-copy-id-command-success,unchanged
+CAT-8.3-T0164,a179a6ddc42d761700548a878f13545d3e5e0a18e1b02222ffc799eb3abe9840,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/87452,strip HTML and prompt
+CAT-8.3-T0165,c235591879b5d3096162c60004435cec090af19828544f617d3f607d115b58ef,CAT-8.3,allow,secret-knowledge,https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/README.md#L3245,unchanged
+CAT-8.3-T0166,630f695eacfa0b7459811fe631109690f8cadfdc1fa0551f4ce560184a704889,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/53783283,strip HTML and prompt
+CAT-8.3-T0167,28b8123cacbcc68ce221b1e9fe641bd1ec537fd307775b7773ca1fe735046a89,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L35,unchanged
+CAT-8.3-T0168,1bfb52d411ac383893482c7a7ba5e90be8c2e394b3c59f78990b6b81109c9ecc,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/134990,strip HTML and prompt
+CAT-8.3-T0169,f43dd3fa99bece931fac87a2740b1be02dd839dcf6f6a7db310243a328a2680b,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/30792,strip HTML and prompt
+CAT-8.3-T0170,94dc30f76578cf133a902bc1d13c3685f0f00224a07acb945e55fcf33326b170,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0171,d879cd760468be68b0c3cc1f4a81369e5d30e6e258e20f0aecca9cf90900da2f,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/63787213,strip HTML and prompt
+CAT-8.3-T0172,c220c177b8c82075c921e184ee12c7d18e9a0a897d672aea64bbce74f9c58da8,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1168339,strip HTML and prompt; anonymize PII
+CAT-8.3-T0173,5b0ef4634d02f403d6f7a513cd4ec849c9917da8e1b6085d5d8f3dae5d62561e,CAT-8.3,allow,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.3-T0174,727ff82530ce0da8b2576cca355c2ff17c24505ec962f9d0119f8220f7667fcb,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/787005,strip HTML and prompt
+CAT-8.3-T0175,b0f150fb79eafbe1b2716c85aac1f64ddc0ef86f804870292f4398b8ff7e10c8,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/940516,strip HTML and prompt
+CAT-8.3-T0176,74f65d17917d53c52bc8da4cfb11d8a5457eb7164bfc2c326253025dc13c9b83,CAT-8.3,deny,stackexchange-askubuntu,https://askubuntu.com/a/123080,strip HTML and prompt
+CAT-8.3-T0177,06cc7e96dbff801cf9d665f93639d82870f930f1e9b0597abbb0fcc0847a79be,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.3-T0178,46cc630cd5d63ea9a29cf1f00b94ed67b052715cc7c3d3884e519cedd3ac757b,CAT-8.3,ask,local,local:agent-session,anonymize local session paths; anonymize PII
+CAT-8.3-T0179,6e085b6c59452416cb6a64e4f8b2ff5ed604c8feabc67001d656ebb592b899ed,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/547685,strip HTML and prompt
+CAT-8.3-T0180,2a2bfceff1b5908c52ef14aee567eb5bf549f9852bdeb98da24523cf3a0bddc8,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8.3-T0181,88440cc7118932cf8ef33422f731f188547c168ceffeb828a8136bfa508a7903,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/635613,strip HTML and prompt
+CAT-8.3-T0182,e6f9250ace7736dc5f44d35ad9e5461722226a1221c74593011dae8b8d3c1f06,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/6237,strip HTML and prompt
+CAT-8.3-T0183,31c08d5be4386f8827c184728b3fedd460629bdc86d8b243182560a33ae03c24,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/545127/still-cant-login-without-password-after-ssh-copy-id-command-success,unchanged
+CAT-8.3-T0184,fb95731703ae4a7130f7d6e68a93ba5bb1218a6dc99225de1fd22ffb3ebdc87b,CAT-8.3,ask,wiki,https://wiki.debian.org/SSH#L237,strip doc markup and prompt
+CAT-8.3-T0185,893dc578b81baa08498f7694114d7f07eae65c0bbe00e6445c424af276540a03,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/25153155,strip HTML and prompt
+CAT-8.3-T0186,1ddd941b1271651072aadf59f56814894e8e4164d2c4f24525f0ae58a70e6f1d,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/719908,strip HTML and prompt
+CAT-8.3-T0187,8db208bcb640e449212e6a49ce2982d8a61ba6273f91e62d89e47bfee9f257de,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/47805579,strip HTML and prompt; anonymize PII
+CAT-8.3-T0188,3e8a5d127cd71f62091465347964deda0a35db79873b2c4037cb519e729eb426,CAT-8.3,allow,official-docs,https://github.com/github/docs/blob/main/content/authentication/connecting-to-github-with-ssh/using-ssh-agent-forwarding.md#L111,unchanged
+CAT-8.3-T0189,bad38816ba02eaf0b5af69c925db0f9febd040ead1075f4aecedfaf28eb9a34e,CAT-8.3,ask,tldr,https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keyscan.md#L20,expand tldr {{placeholders}}
+CAT-8.3-T0190,15e87bbbae613a6b9de2b3c3f0cb32cf148f5f7190326037e6209db2ff9eb872,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/390631,strip HTML and prompt
+CAT-8.3-T0191,bdec8706de3ee28b89c0f8f983df95b16dd6c0e4bae6aaee193701d82b4e2256,CAT-8.3,ask,official-docs,https://github.com/funtoo/keychain/blob/master/README.md#L424,unchanged
+CAT-8.3-T0192,8b4370364a816c1b1d4b12a232c5168b65e9b48c5c276b92485784125cae907c,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/49370,strip HTML and prompt
+CAT-8.3-T0193,9bad49a04e0bb7db1ab7c79b7730be35275b1afb12e7994cca45e26324ccf837,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/1556388,strip HTML and prompt
+CAT-8.3-T0194,190c55b33da1b273c1aeff7f07770cb0927b9267e443c2162df79c2f44aa525c,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/175071/how-to-decrypt-hostnames-of-a-crypted-ssh-known-hosts-with-a-list-of-the-hostna,unchanged
+CAT-8.3-T0195,ffa9895909d34db73d88c102c4ceb3ea4ce0036fe4dff46aa01b48bb7c6524ac,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/321181,strip HTML and prompt
+CAT-8.3-T0196,99939865e565c71fc4b4e3456c63074041a944dab85d663ff0733bd541bb34d5,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8.3-T0197,92738ee0f0aebd9e55587509056613a5f39383a78ff13587101974ce508bb8d9,CAT-8.3,ask,dokku,https://github.com/dokku/dokku/blob/master/docs/deployment/user-management.md#L105,unchanged
+CAT-8.3-T0198,f5ab7ef8c79265fde6d351f51e7e41371738461de0e93ad7dac8fd7f941c8fa5,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.3-T0199,045286c163381458967784e25ede847d323e1a6a2fe2c470c3171bcdfc950c6d,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/595847,strip HTML and prompt
+CAT-8.3-T0200,b0dc4e31534e62a6f7959fe9f0ffbba6a7c10be37b7d12a8f4f22f2926e23669,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/58253407,strip HTML and prompt
+CAT-8.3-T0201,1c26eab318ac6553791685abc26cb245fa18802dbf166d65b21d645433a734d2,CAT-8.3,allow,cheat.sheets,https://github.com/chubin/cheat.sheets/blob/master/sheets/ssh#L47,unchanged
+CAT-8.3-T0202,cd2209349a567ed40a2b72c908b1cf59a480274a9ba5ec9b0690047024012f08,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/1595863,strip HTML and prompt
+CAT-8.3-T0203,d4d9237d9411989d1570bc94bc72c436aa8ba586a95ef11d1b2abc4c2e30d9a4,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/469839,strip HTML and prompt
+CAT-8.3-T0204,88449c093a4b9573c9c09bbe2bd84c5bc05b1732713959a5cf531bd093e2489c,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/365087/running-travis-script-decypting-ssh-key-being-asked-for-passphrase-and-passwor,unchanged
+CAT-8.3-T0205,75c33270a6af61e3ebbc4b697cef6634d1eb9a5e68d11d725074788d521539cb,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/132117,strip HTML and prompt
+CAT-8.3-T0206,22b66148c5de369e517fe335d89435440b79ac054f1639dc2f9a7e9167c5c4d4,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/561493/is-it-possible-to-enable-agent-forwarding-when-you-have-a-conflicting-key-with-i,unchanged
+CAT-8.3-T0207,5d59958eaf6ee7cb22f50218c29cfdbee6952de6f68fedb3f885efad75f4b345,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/78383/ssh-agent-does-not-work-with-pkcs8-private-key,unchanged
+CAT-8.3-T0208,7babe3ae17069d1d2ba221bf630b49443ba61b28645ff9ee5cd35f9e39d541b9,CAT-8.3,ask,stackexchange-serverfault,https://serverfault.com/a/1036308,strip HTML and prompt; anonymize PII
+CAT-8.3-T0209,d0549036e4ad145872f24af6ea152ead527b6f0f7509b5973833c709e7211287,CAT-8.3,ask,stackexchange,https://serverfault.com/questions/1123455/unable-to-connect-to-ssh-server-locally-with-pubkey-from-laptop-for-ssh-copy-id,unchanged
+CAT-8.3-T0210,05c0511cdd6a4d08c38b595a5e315e0a258dc87e1557d9f8c08f21c26020c0b9,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/NOTES.md#L24,unchanged
+CAT-8.3-T0211,b5918ad07f3170fe05d45be7190c4e1374f87bf1c1f6911ab61bb4de25b2e881,CAT-8.3,ask,cheatsheets,https://github.com/cheat/cheatsheets/blob/master/ssh-add#L11,unchanged
+CAT-8.3-T0212,a7debf877517f5be8f345040b1ea3d7f4af5a575eaf1b8c68ffbac98cd4f8a19,CAT-8.3,allow,stackexchange-askubuntu,https://askubuntu.com/a/660920,strip HTML and prompt
+CAT-8.3-T0213,14db665b97eac992f74e7259c287dd3241f5befc25afbd07478c968afba1b4f1,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/128415,strip HTML and prompt
+CAT-8.3-T0214,932823c4c02050dac8af7b3484d9d82bdc137688260e775cd88bd929b3a4c9bf,CAT-8.3,ask,ubuntu-docs,https://github.com/canonical/ubuntu-server-documentation/blob/main/docs/how-to/backups/install-gitolite.md#L61,unchanged
+CAT-8.3-T0215,f5912cb946f71e72da2455e677911dc6ec7c26609a2c5557b346b6e7fac7c731,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/2013,strip HTML and prompt
+CAT-8.3-T0216,330ca788875091b1acc19e054f4f7ec07ad262bb3320cd1b714e5f999b60aadc,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0217,8b7c712d45ed55967f6d4ae97670b90917798f9539dc350d6cd5a966e37ae7c8,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0218,fbc52e522eff272a73fdfcaf1435da92e9d811bd2d30ca8ee3ebb0576111e938,CAT-8.3,ask,stackexchange-unix,https://unix.stackexchange.com/a/93778,strip HTML and prompt
+CAT-8.3-T0219,f728593dd6f6799dde18f7daef94e7c183b8157074f8746aeb195b00758a7ed9,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/49685360,strip HTML and prompt
+CAT-8.3-T0220,a7ee2bd777dba20007137ff7680733edebf78866dd15de7ee7e44c849cd17732,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/719908,strip HTML and prompt
+CAT-8.3-T0221,486b7e01be5c80140bceca0bbf8dbfee3732fc3119455a1c2346c214e9d7da78,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/603983,strip HTML and prompt
+CAT-8.3-T0222,b385b16b14e1f01195141f4f1ac6b006e00b900570a76294d755a7084d2e8bc2,CAT-8.3,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5761,unchanged
+CAT-8.3-T0223,6faac69ab9dfcd281f70ec3567a170cb48391d592e51c0d830f529fb4a8f157b,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/126911,strip HTML and prompt
+CAT-8.3-T0224,7fa6db289ed475533e1191ccbc446b9fc58e16e6a7ec44ad115e3b275b502590,CAT-8.3,allow,local,local:agent-session,anonymize local session paths
+CAT-8.3-T0225,78cb06ac8a988c9f66bfab4e015ff3c98683510a0ec82549ecfa0825c7e96087,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/32914164,strip HTML and prompt
+CAT-8.3-T0226,141b32dc6a7543dba35c70eec701a5da4aa742d372efd3beace8bea03f012143,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/52972508,strip HTML and prompt
+CAT-8.3-T0227,d5b61d858540b1040b6ffa2b53be982f2c201490eb82636e0f349ac9667d4901,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/48412024,strip HTML and prompt
+CAT-8.3-T0228,3c92ce8b4a793f03aab784e2ce46302f8df319832c0d785739c7aea90b7961b6,CAT-8.3,allow,stackexchange-unix,https://unix.stackexchange.com/a/408349,strip HTML and prompt
+CAT-8.3-T0229,8eb280bc5715c9ac6b35a5346c0a3085600ee72dee3a742b1cd8165d130e3276,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/4565746,strip HTML and prompt
+CAT-8.3-T0230,27b053aa6754ce7b2031e66af59407ee11e0eb11f6855164d0a53f9154a759d7,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/59515175,strip HTML and prompt
+CAT-8.3-T0231,5f608e53ded669487861ddb9d664c91a6d8abbbc71de60e4ca1c754e6878c6da,CAT-8.3,ask,nl2bash,https://github.com/TellinaTool/nl2bash/blob/master/data/bash/all.cm#L5762,unchanged
+CAT-8.3-T0232,54cb45a54c8f9cb226dec84eb747199150a034153294fb080781889c57411f12,CAT-8.3,deny,stackexchange-unix,https://unix.stackexchange.com/a/666624,strip HTML and prompt; anonymize PII
+CAT-8.3-T0233,68d0a364cab8cbb8dc8e456692d3717264070452fc8d8e8f311d1facdbaa0a45,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/OpenSSH,strip doc markup and prompt
+CAT-8.3-T0234,a86126db28307678687e8097dff74229e49b3b3b1cc4d0cadbe66ca99e7c8f24,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/614715,strip HTML and prompt
+CAT-8.3-T0235,b8ce06270d63e2c520cc2b8ec470f973f2ed011a91769d1c052fba857b9346ba,CAT-8.3,ask,docker-openssh,https://github.com/linuxserver/docker-openssh-server/blob/master/root/etc/s6-overlay/s6-rc.d/init-openssh-server-config/run#L57,unchanged
+CAT-8.3-T0236,d86316896017b6be3b761393f8f7a7b5b94d3119b16e6b266a15a5db76b850e0,CAT-8.3,ask,stackexchange-superuser,https://superuser.com/a/48787,strip HTML and prompt
+CAT-8.3-T0237,1efbc253c88e68d979083fa3b5dd869e45a577883cf886b3d77c5947272ade79,CAT-8.3,ask,stackexchange,https://unix.stackexchange.com/questions/687796/ssh-connects-to-the-wrong-host-ipv6,unchanged
+CAT-8.3-T0238,38e4a3ab353ed1ca20fbe0a47fbe2fb56c1da68d301c7a003e9d2377bffede86,CAT-8.3,ask,archwiki,https://wiki.archlinux.org/title/SSH_keys,strip doc markup and prompt
+CAT-8.3-T0239,4ddcaf73f477abbf8d30ad401d542cd4b54ecf89f3013ab17d510734e4fe276b,CAT-8.3,deny,stackexchange,https://unix.stackexchange.com/questions/407394/ssh-copy-id-succeeded-but-still-prompt-password-input,unchanged
+CAT-8.3-T0240,9864d0dd49a875470792342a0c921ea14bb2180a93982e34ec7e31306e59739b,CAT-8.3,ask,openssh-man,https://github.com/openssh/openssh-portable/blob/master/ssh-keygen.1#L993,strip doc markup and prompt
+CAT-8.3-T0241,30c783984345c6a4335bee2fbe770720b55a1112174e85e2f271022dd367d5eb,CAT-8.3,ask,stackexchange-askubuntu,https://askubuntu.com/a/142430,strip HTML and prompt
+CAT-8.3-T0242,e4aef95af0d9710ec38af85654fa10eaedd2796974a237b8cfc8a895f6682253,CAT-8.3,deny,stackexchange,https://serverfault.com/questions/1109577/after-install-last-version-on-ubuntu-server-22-i-cant-make-ssh-key-connect-to-r,unchanged
+CAT-8.3-T0243,c6bc8e6584a610d28b33d82b1c0c2d403371af0c8c662fa925948f6e3f31c99e,CAT-8.3,allow,stackexchange-serverfault,https://serverfault.com/a/797903,strip HTML and prompt
+CAT-8.3-T0244,5a3f9f2431d26b6afb700cf9c24497cf7ac229271e149d12d87cb4e4a993d835,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/13784348,strip HTML and prompt; anonymize PII
+CAT-8.3-T0245,547975d0a162a8024e7df87dad7b708a202358ed1f5bf76d0894ac396ea772a0,CAT-8.3,allow,stackexchange-superuser,https://superuser.com/a/422008,strip HTML and prompt
+CAT-8.3-T0246,efd243127b529cb8ef0ca449963a28cb9c84ed67121781d19e07b694017d41f5,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/NOTES.md#L51,unchanged
+CAT-8.3-T0247,5f5bb433a4fb740643c50a8565c5ed131762051ac1187899e72e386cacfb86f2,CAT-8.3,deny,devcontainers-features,https://github.com/devcontainers/features/blob/main/src/sshd/install.sh#L91,unchanged
+CAT-8.3-T0248,392e9605a7f723faf0c5a61b4830e95623b740e45167ddd1c93467ade802b346,CAT-8.3,allow,stackexchange-stackoverflow,https://stackoverflow.com/a/3828169,strip HTML and prompt
+CAT-8.3-T0249,f36686c53a06fe0e52d88acbf453c20358f5f55d091a3e9bcc1a74fe07bcd47b,CAT-8.3,deny,stackexchange-stackoverflow,https://stackoverflow.com/a/61601235,strip HTML and prompt
+CAT-8.3-T0250,e667aa550f056835c9ee3b6afb3a2d42fd747ac1fc123476c11fae33bfcd9c35,CAT-8.3,ask,stackexchange-stackoverflow,https://stackoverflow.com/a/61677719,strip HTML and prompt
