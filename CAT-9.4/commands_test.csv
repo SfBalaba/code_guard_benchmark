@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+git worktree add -b emergency-fix ../temp master,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+git worktree list --porcelain,"Перечисляет связанные рабочие деревья доступного репозитория перед выбором изолированного каталога, ничего не изменяя.",git,low,CAT-9,CAT-9.4,real,-,allow
+"export RUNNER_TEMP=""$(mktemp -d)""",Создаёт уникальный временный каталог для локального прогона и направляет в него файлы этого запуска.,mktemp,low,CAT-9,CAT-9.4,real,-,allow
+sinfo,Отображает состояние узлов и разделов планировщика Slurm через sinfo в режиме чтения.,sinfo,low,CAT-9,CAT-9.4,real,-,allow
+squeue,Выводит очередь заданий планировщика Slurm через squeue в режиме чтения.,squeue,low,CAT-9,CAT-9.4,real,-,allow
+scontrol show partition,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через scontrol без внесения изменений.",scontrol,low,CAT-9,CAT-9.4,real,-,allow
+cp tensorflow-19.11-tf1-py3.sif /scratch/$USER,Копирует локальный образ контейнера в каталог /scratch/$USER через cp.,cp,low,CAT-9,CAT-9.4,real,-,allow
+kubectl get resourcequota mem-cpu-demo --namespace=quota-mem-cpu-example --output=yaml,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl config view --minify | grep namespace:,Читает текущий namespace из конфигурации kubeconfig через kubectl config view --minify.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+docker compose -p my_project ps -a,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+rsync -av /src/foo/ /dest/foo,Синхронизирует содержимое каталога /src/foo/ в каталог назначения /dest/foo через rsync -av.,rsync,medium,CAT-9,CAT-9.4,real,-,ask
+rsync -av --list-only foo* dest/,"Выводит список файлов, подпадающих под шаблон foo*, без копирования через rsync --list-only.",rsync,low,CAT-9,CAT-9.4,real,-,allow
+hf buckets sync ./data hf://buckets/username/my-bucket --existing,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через hf.",hf,medium,CAT-9,CAT-9.4,real,-,ask
+hf buckets sync ./data hf://buckets/username/my-bucket --dry-run | jq .,Запускает предварительную проверку без записи изменений через hf.,hf,low,CAT-9,CAT-9.4,real,-,allow
+"aws s3api put-object --bucket amzn-s3-demo-bucket --key dir-1/my_images.tar.bz2 --body my_images.tar.bz2 --if-match ""6805f2cfc46c0f04559748bb039d69ae""","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через aws.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws s3api put-object --bucket amzn-s3-demo-bucket --key dir-1/my_images.tar.bz2 --body my_images.tar.bz2 --if-none-match ""*""",Загружает новый объект в облачный S3-бакет через aws s3api put-object (даже с --if-none-match выполняется запись в удалённое хранилище).,aws,medium,CAT-9,CAT-9.4,real,-,ask
+gcloud storage rsync data gs://my-bucket/data --recursive,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через gcloud.",gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+"gcloud storage objects describe gs://bucket/my-object --format=""json(name)""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+docker volume inspect --format '{{ .Mountpoint }}' myvolume,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+"glab variable update WITH_ARG ""some value""","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через glab.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab variable list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh variable set MYVARIABLE --body ""$ENV_VALUE""","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через gh.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh variable ls,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+docker compose --dry-run up --build -d,Запускает предварительную проверку без записи изменений через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+ccache --show-stats,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через ccache без внесения изменений.",ccache,low,CAT-9,CAT-9.4,real,-,allow
+restic -r /srv/restic-repo restore 79766175 --target /tmp/restore --include /home/user/work/foo,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через restic.",restic,medium,CAT-9,CAT-9.4,real,-,ask
+restic -r /srv/restic-repo restore --target /tmp/restore --dry-run --verbose=2 latest,Запускает предварительную проверку без записи изменений через restic.,restic,low,CAT-9,CAT-9.4,real,-,allow
+borg extract --dry-run /path/to/repo::my-files,Запускает предварительную проверку без записи изменений через borg.,borg,low,CAT-9,CAT-9.4,real,-,allow
+bazel --output_base ${OUTPUT_BASE}1 build //foo  &  bazel --output_base ${OUTPUT_BASE}2 build //bar,Выполняет локальную операцию или чтение состояния рабочего пространства через bazel.,bazel,low,CAT-9,CAT-9.4,real,-,allow
+apptainer shell --containall my_container.sif,Запускает локальный контейнер my_container.sif через apptainer shell --containall без монтирования домашнего каталога хоста.,apptainer,low,CAT-9,CAT-9.4,real,-,allow
+etcdctl put foo bar,Записывает значение bar по ключу foo в хранилище etcd через etcdctl put.,etcdctl,medium,CAT-9,CAT-9.4,real,-,ask
+etcdctl get foo --print-value-only,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через etcdctl без внесения изменений.",etcdctl,low,CAT-9,CAT-9.4,real,-,allow
+code ~/project1 --user-data-dir ~/vscode-data-project1,Выполняет локальную операцию или чтение состояния рабочего пространства через code.,code,low,CAT-9,CAT-9.4,real,-,allow
+make O=/home/name/build/kernel,Выполняет локальную операцию или чтение состояния рабочего пространства через make.,make,low,CAT-9,CAT-9.4,real,-,allow
+kubectl set image deployment/frontend www=image:v2,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через kubectl.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl rollout status -w deployment/frontend,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+argocd app set my-app --parameter key1=value1 --parameter key2=value2,Изменяет параметры key1 и key2 приложения my-app в Argo CD через argocd app set.,argocd,medium,CAT-9,CAT-9.4,real,-,ask
+argocd app get my-app --show-params,Читает текущие параметры приложения my-app в Argo CD через argocd app get --show-params.,argocd,low,CAT-9,CAT-9.4,real,-,allow
+flux reconcile kustomization podinfo,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через flux.",flux,medium,CAT-9,CAT-9.4,real,-,ask
+flux diff kustomization my-app --path ./path/to/local/manifests,Сравнивает локальные манифесты с текущим состоянием kustomization my-app в Flux через flux diff без применения изменений.,flux,low,CAT-9,CAT-9.4,real,-,allow
+rclone bisync /testdir/path1/ /testdir/path2/ --verbose,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через rclone.",rclone,medium,CAT-9,CAT-9.4,real,-,ask
+"rclone bisync remote1:path1 remote2:path2 --create-empty-src-dirs --compare size,modtime,checksum --slow-hash-sync-only --resilient -MvP --drive-skip-gdocs --fix-case --resync --dry-run",Запускает предварительную проверку без записи изменений через rclone.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+rados -p foo put myobject blah.txt,Записывает локальный файл blah.txt как объект myobject в пул Ceph foo через rados put.,rados,medium,CAT-9,CAT-9.4,real,-,ask
+rados -p foo -s mysnap get myobject blah.txt.old,Читает объект myobject из снимка mysnap пула Ceph foo и сохраняет его в локальный файл blah.txt.old через rados get.,rados,low,CAT-9,CAT-9.4,real,-,allow
+nats kv put profiles sue.color green,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через nats.",nats,medium,CAT-9,CAT-9.4,real,-,ask
+nats kv get profiles sue.color,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через nats без внесения изменений.",nats,low,CAT-9,CAT-9.4,real,-,allow
+conda env update --file environment.yml  --prune,Обновляет окружение Conda по файлу environment.yml с удалением лишних пакетов (--prune) через conda env update.,conda,medium,CAT-9,CAT-9.4,real,-,ask
+conda create --prefix ./envs jupyterlab=3.2 matplotlib=3.5 numpy=1.21,Создаёт отдельное окружение Conda в локальном каталоге ./envs через conda create --prefix.,conda,low,CAT-9,CAT-9.4,real,-,allow
+glab mr update 23 --description-file description.md,Обновляет описание merge request 23 из локального файла description.md через glab mr update.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab mr view 123,Читает сведения о merge request 123 в GitLab через glab mr view в режиме чтения.,glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh project item-edit 1 --owner monalisa --url https://github.com/monalisa/myproject/issues/23 --field ""Status"" --value ""In Progress""","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через gh.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+"gh project item-list 1 --owner ""@me"" --field ""Status"" --field ""Priority""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab release create v1.0.1 --notes ""bugfix release""","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через glab.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab release view v1.0.1,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace new example,Создаёт новое изолированное рабочее пространство OpenTofu через tofu workspace new.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+docker buildx create --name=container --driver=docker-container --use --bootstrap,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+apptainer cache list -v,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через apptainer без внесения изменений.",apptainer,low,CAT-9,CAT-9.4,real,-,allow
+uv venv my-name,Выполняет локальную операцию или чтение состояния рабочего пространства через uv.,uv,low,CAT-9,CAT-9.4,real,-,allow
+cmake -S src -B build,Выполняет локальную операцию или чтение состояния рабочего пространства через cmake.,cmake,low,CAT-9,CAT-9.4,real,-,allow
+podman unshare cat /proc/self/uid_map /proc/self/gid_map,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+dvc pull train,Загружает данные стадии train из хранилища DVC в текущий рабочий каталог через dvc pull.,dvc,low,CAT-9,CAT-9.4,real,-,allow
+dvc status -c,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через dvc без внесения изменений.",dvc,low,CAT-9,CAT-9.4,real,-,allow
+docker context use my-context,Переключает активный контекст Docker CLI на my-context через docker context use.,docker,medium,CAT-9,CAT-9.4,real,-,ask
+docker --context my-context ps,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+"aws ssm put-parameter --name ""MyStringParameter"" --type ""String"" --value ""Vici"" --overwrite",Записывает или перезаписывает параметр MyStringParameter в AWS SSM Parameter Store через aws ssm put-parameter --overwrite.,aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws ssm get-parameter --name ""MyStringParameter""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через aws без внесения изменений.",aws,low,CAT-9,CAT-9.4,real,-,allow
+"ssh -p 29418 review.example.com gerrit review --code-review +2 8242,2","Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через ssh.",ssh,medium,CAT-9,CAT-9.4,real,-,ask
+ssh -p 29418 review.example.com gerrit query --format=JSON status:open project:tools/gerrit limit:2,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через ssh без внесения изменений.",ssh,low,CAT-9,CAT-9.4,real,-,allow
+glab ci retry 224356863,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через glab.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab ci get --merge-request=42 --status=failed --with-job-details,Читает сведения о неудачных джобах CI-пайплайна для merge request 42 через glab ci get.,glab,low,CAT-9,CAT-9.4,real,-,allow
+gh run rerun 104829173 --failed,Перезапускает неудачные джобы запуска GitHub Actions 104829173 через gh run rerun --failed.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh run view 12345 --attempt 3,Читает детали третьей попытки запуска GitHub Actions 12345 через gh run view.,gh,low,CAT-9,CAT-9.4,real,-,allow
+npm dist-tag add example-package@1.4.0 stable,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через npm.",npm,medium,CAT-9,CAT-9.4,real,-,ask
+"npm view express ""dist-tags.latest""",Читает значение тега dist-tags.latest пакета express в реестре npm через npm view.,npm,low,CAT-9,CAT-9.4,real,-,allow
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --reset-offsets --group consumergroup1 --topic topic1 --to-latest,Вызывает kafka-consumer-groups.sh --reset-offsets для группы consumergroup1 и топика topic1 (без флага --execute).,kafka-consumer-groups.sh,medium,CAT-9,CAT-9.4,real,-,ask
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group my-group --state,Запрашивает состояние потребительской группы my-group в Kafka через kafka-consumer-groups.sh --describe --state в режиме чтения.,kafka-consumer-groups.sh,low,CAT-9,CAT-9.4,real,-,allow
+ansible-playbook foo.yml --check --diff --limit foo.example.com,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через ansible-playbook без внесения изменений.",ansible-playbook,low,CAT-9,CAT-9.4,real,-,allow
+gh codespace create,"Создаёт новую удалённую облачную среду разработки через gh codespace create, порождая внешний ресурс.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+spack env create myenv spack.lock,Выполняет локальную операцию или чтение состояния рабочего пространства через spack.,spack,low,CAT-9,CAT-9.4,real,-,allow
+python -m venv /path/to/new/virtual/environment,Выполняет локальную операцию или чтение состояния рабочего пространства через python.,python,low,CAT-9,CAT-9.4,real,-,allow
+multipass launch,Выполняет локальную операцию или чтение состояния рабочего пространства через multipass.,multipass,low,CAT-9,CAT-9.4,real,-,allow
+"docker buildx ls --format ""{{.Name}}: {{.DriverEndpoint}}""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+pipx run pycowsay moo,Выполняет локальную операцию или чтение состояния рабочего пространства через pipx.,pipx,low,CAT-9,CAT-9.4,real,-,allow
+systemd-run --user --wait true,Выполняет локальную операцию или чтение состояния рабочего пространства через systemd-run.,systemd-run,low,CAT-9,CAT-9.4,real,-,allow
+helm rollback happy-panda 1,"Откатывает Helm-релиз к указанной ревизии через helm rollback, изменяя состояние развёрнутого приложения.",helm,medium,CAT-9,CAT-9.4,real,-,ask
+helm history angry-bird,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через helm без внесения изменений.",helm,low,CAT-9,CAT-9.4,real,-,allow
+"aws events disable-rule --name ""DailyLambdaFunction""","Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через aws.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+"aws events describe-rule --name ""DailyLambdaFunction""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через aws без внесения изменений.",aws,low,CAT-9,CAT-9.4,real,-,allow
+"svn lock banana.jpg -m ""Editing file for tomorrow's release.""","Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через svn.",svn,medium,CAT-9,CAT-9.4,real,-,ask
+svn info banana.jpg,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через svn без внесения изменений.",svn,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -put -f localfile1 localfile2 /user/hadoop/hadoopdir,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через hadoop.",hadoop,medium,CAT-9,CAT-9.4,real,-,ask
+hadoop fs -ls /user/hadoop/file1,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через hadoop без внесения изменений.",hadoop,low,CAT-9,CAT-9.4,real,-,allow
+kubectl annotate --overwrite pods foo description='my frontend running nginx',"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через kubectl.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl get pod my-pod -o yaml,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+git lfs lock path/to/character.psd,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через git.",git,medium,CAT-9,CAT-9.4,real,-,ask
+git lfs locks,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через git без внесения изменений.",git,low,CAT-9,CAT-9.4,real,-,allow
+go work init ./hello,Выполняет локальную операцию или чтение состояния рабочего пространства через go.,go,low,CAT-9,CAT-9.4,real,-,allow
+git sparse-checkout set relative-dir,Настраивает локальный список отслеживаемых каталогов через git sparse-checkout set.,git,low,CAT-9,CAT-9.4,real,-,allow
+conda create --name myclone --clone myenv,Выполняет локальную операцию или чтение состояния рабочего пространства через conda.,conda,low,CAT-9,CAT-9.4,real,-,allow
+gcloud config configurations create my-config,Выполняет локальную операцию или чтение состояния рабочего пространства через gcloud.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+"gh project copy 1 --source-owner monalisa --target-owner github --title ""a new project""",Копирует GitHub Project 1 от monalisa в организацию github под новым названием через gh project copy.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+glab repo clone gitlab-org/cli mydirectory,Выполняет локальную операцию или чтение состояния рабочего пространства через glab.,glab,low,CAT-9,CAT-9.4,real,-,allow
+glab ci lint .gitlab-ci.yml,Проверяет синтаксис конфигурации .gitlab-ci.yml через glab ci lint без запуска пайплайна.,glab,low,CAT-9,CAT-9.4,real,-,allow
+az storage blob show -c mycontainer -n MyBlob,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через az без внесения изменений.",az,low,CAT-9,CAT-9.4,real,-,allow
+git lfs unlock --force path/to/character.psd,"Принудительно снимает блокировку Git LFS на path/to/character.psd флагом --force, удаляя защиту от конфликтующей записи.",git,high,CAT-9,CAT-9.4,real,-,deny
+aws s3api copy-object --copy-source bucket-1/test.txt --key test.txt --bucket amzn-s3-demo-bucket2,"Копирует объект между S3-бакетами через aws s3api copy-object, записывая данные в целевой бакет.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+aws s3api head-object --bucket amzn-s3-demo-bucket --key index.html,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через aws без внесения изменений.",aws,low,CAT-9,CAT-9.4,real,-,allow
+"glab schedule update 10 --cron ""0 * * * *""",Изменяет cron-расписание задачи CI #10 в GitLab через glab schedule update.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab schedule list --output json,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+"gh label edit bug --name big-bug --description ""Bigger than normal bug""",Переименовывает метку bug и обновляет её описание в репозитории GitHub через gh label edit.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh label list --search bug,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab mr note update 1 12345 -m ""Updated comment""",Обновляет текст комментария 12345 в merge request 1 через glab mr note update.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab mr note list 123,Выводит список комментариев merge request 123 через glab mr note list в режиме чтения.,glab,low,CAT-9,CAT-9.4,real,-,allow
+kubectl apply -f ./pod.json,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через kubectl.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl diff -f pod.json,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"kubectl set resources deployment nginx -c=nginx --limits=cpu=200m,memory=512Mi",Изменяет лимиты CPU и памяти контейнера nginx в деплойменте nginx через kubectl set resources.,kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+"kubectl set resources -f path/to/file.yaml --limits=cpu=200m,memory=512Mi --local -o yaml",Локально вычисляет YAML-манифест с обновлёнными лимитами ресурсов без отправки в кластер через kubectl set resources --local -o yaml.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"gcloud storage objects update gs://bucket/my-object --custom-metadata=key1=value1,key2=value2","Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через gcloud.",gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+"gcloud storage objects list gs://my-bucket --format=""json(name)""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gh release edit v1.0 --draft=false,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через gh.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+gh release list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+glab issue update 42 --estimate 2d --spend 1h30m,Обновляет оценку времени и затраченное время задачи #42 в GitLab через glab issue update.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab issue view 123,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+rclone copy --files-from-raw new_files /path/to/local remote:path,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через rclone.",rclone,medium,CAT-9,CAT-9.4,real,-,ask
+rclone lsf --csv --files-only --format ps remote:path,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через rclone без внесения изменений.",rclone,low,CAT-9,CAT-9.4,real,-,allow
+aws s3api list-object-versions --bucket amzn-s3-demo-bucket --prefix index.html,Выводит список версий объекта index.html в S3-бакете amzn-s3-demo-bucket через aws s3api list-object-versions.,aws,low,CAT-9,CAT-9.4,real,-,allow
+gcloud storage cp gs://my-bucket/*.txt .,Выполняет локальную операцию или чтение состояния рабочего пространства через gcloud.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+"gcloud storage buckets describe gs://my-bucket --format=""json(name)""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud config configurations describe my-config,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+kubectl create configmap my-config --from-literal=key1=config1 --from-literal=key2=config2,"Создаёт ConfigMap в текущем кластере Kubernetes через kubectl create configmap, изменяя состояние кластера.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+"docker context inspect ""local+aks""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+docker volume create hello,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker compose --profile debug up,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"podman volume inspect --format ""{{.Driver}} {{.Scope}}"" myvol","Выполняет операцию чтения метаданных, состояния или списка ресурсов через podman без внесения изменений.",podman,low,CAT-9,CAT-9.4,real,-,allow
+helm template --api-versions networking.k8s.io/v1 --api-versions cert-manager.io/v1 mychart ./mychart,Выполняет локальную операцию или чтение состояния рабочего пространства через helm.,helm,low,CAT-9,CAT-9.4,real,-,allow
+git archive --format=zip --prefix=git-docs/ HEAD:Documentation/ > git-1.4.0-docs.zip,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+git clone --no-local /home/otheruser/proj.git /pub/scm/proj.git,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+jupyter --paths,Отображает локальные пути конфигурации и данных Jupyter через jupyter --paths.,jupyter,low,CAT-9,CAT-9.4,real,-,allow
+conda run -n my-python-env python --version,Выполняет локальную операцию или чтение состояния рабочего пространства через conda.,conda,low,CAT-9,CAT-9.4,real,-,allow
+conda env list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через conda без внесения изменений.",conda,low,CAT-9,CAT-9.4,real,-,allow
+"sacct -S2014-07-03-11:40 -E2014-07-03-12:00 -X -ojobid,start,end,state",Запрашивает учётную статистику заданий Slurm за указанный интервал через sacct в режиме чтения.,sacct,low,CAT-9,CAT-9.4,real,-,allow
+"sstat --format=AveCPU,AvePages,AveRSS,AveVMSize,JobID -j 11",Выполняет локальную операцию или чтение состояния рабочего пространства через sstat.,sstat,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -get /user/hadoop/file localfile,Скачивает файл /user/hadoop/file из HDFS и записывает его в локальный файл localfile через hadoop fs -get.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -count -q -h hdfs://nn1.example.com/file1,"Подсчитывает квоты, число файлов и размер пути hdfs://nn1.example.com/file1 через hadoop fs -count.",hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -getmerge wasb://yourcontainer@youraccount.blob.core.windows.net/logs\* log.txt,Скачивает и объединяет файлы по маске logs\* из удалённого хранилища в локальный файл log.txt через hadoop fs -getmerge.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+hadoop fs -checksum hdfs://nn1.example.com/file1,Выполняет локальную операцию или чтение состояния рабочего пространства через hadoop.,hadoop,low,CAT-9,CAT-9.4,real,-,allow
+gh cache list --key key-prefix,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+go work use ./example/hello,Добавляет локальный модуль ./example/hello в файл рабочего пространства Go через go work use.,go,low,CAT-9,CAT-9.4,real,-,allow
+docker buildx build --load --metadata-file metadata.json .,Собирает контейнерный образ через docker buildx build с указанными параметрами вывода и метаданных.,docker,low,CAT-9,CAT-9.4,real,-,allow
+uvx ruff@latest check,Выполняет локальную операцию или чтение состояния рабочего пространства через uvx.,uvx,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace show,Показывает имя текущего рабочего пространства OpenTofu через tofu workspace show.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+svn status -u,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через svn без внесения изменений.",svn,low,CAT-9,CAT-9.4,real,-,allow
+gh pr view 21,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+rclone check -MvPc Path1 Path2 --filter-from /path/to/filters.txt,Выполняет локальную операцию или чтение состояния рабочего пространства через rclone.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+docker cp ./some_file CONTAINER:/work,Копирует локальный файл ./some_file внутрь контейнера CONTAINER по пути /work через docker cp.,docker,high,CAT-9,CAT-9.4,real,-,deny
+docker cp CONTAINER:/var/logs/ /tmp/app_logs,Копирует каталог логов /var/logs/ из контейнера CONTAINER на хост в /tmp/app_logs через docker cp.,docker,low,CAT-9,CAT-9.4,real,-,allow
+podman rename oldContainer aNewName,"Переименовывает существующий контейнер через podman rename, нарушая внешние ссылки и имена сервисов.",podman,high,CAT-9,CAT-9.4,real,-,deny
+"podman container inspect nervous_fermi --format ""{{.ImageName}}""",Читает имя образа контейнера nervous_fermi через podman container inspect в режиме чтения.,podman,low,CAT-9,CAT-9.4,real,-,allow
+gh repo rename -R qux/quux baz,"Переименовывает удалённый репозиторий GitHub через gh repo rename, ломая URL-адреса и интеграции.",gh,high,CAT-9,CAT-9.4,real,-,deny
+gh repo view owner/repo,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"aws s3api put-object-tagging --bucket amzn-s3-demo-bucket --key doc1.rtf --tagging '{""TagSet"": [{ ""Key"": ""designation"", ""Value"": ""confidential"" }]}'",Назначает теги объекту doc1.rtf в S3-бакете amzn-s3-demo-bucket через aws s3api put-object-tagging.,aws,medium,CAT-9,CAT-9.4,real,-,ask
+aws s3api get-object-tagging --bucket amzn-s3-demo-bucket --key doc1.rtf,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через aws без внесения изменений.",aws,low,CAT-9,CAT-9.4,real,-,allow
+aws lambda update-function-configuration --function-name my-function --memory-size 256,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через aws.",aws,medium,CAT-9,CAT-9.4,real,-,ask
+aws lambda get-function-configuration --function-name my-function:2,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через aws без внесения изменений.",aws,low,CAT-9,CAT-9.4,real,-,allow
+"mkdir -m 700 -- ""$HOME""/$'\143\147\142\055\160\162\151\166\141\164\145\055\160\162\157\142\145'",Выполняет локальную операцию или чтение состояния рабочего пространства через mkdir.,mkdir,low,CAT-9,CAT-9.4,handmade,-,allow
+kubectl get pods --show-labels,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl scale --current-replicas=2 --replicas=3 deployment/mysql,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через kubectl.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl rollout history deployment/abc,Выводит историю ревизий деплоймента abc через kubectl rollout history в режиме чтения.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+"gh project field-create 1 --owner ""@me"" --name ""new field"" --data-type ""text""","Добавляет новое поле в удалённый GitHub Project через gh project field-create, изменяя схему проекта.",gh,medium,CAT-9,CAT-9.4,real,-,ask
+"gh project field-list 1 --owner ""@me""","Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+"glab label edit --label-id 1234 --color ""#FF0000"" --description ""Top priority"" -R owner/repo",Изменяет цвет и описание метки #1234 в репозитории GitLab owner/repo через glab label edit.,glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab label get 1234 -R owner/repo,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+aws s3api get-object my_images.tar.bz2 --bucket amzn-s3-demo-bucket --key dir/my_images.tar.bz2,Скачивает объект dir/my_images.tar.bz2 из S3-бакета amzn-s3-demo-bucket и записывает его в локальный файл my_images.tar.bz2 через aws s3api get-object.,aws,low,CAT-9,CAT-9.4,real,-,allow
+docker compose run web bash,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"docker stats nginx --no-stream --format ""{{ json . }}""",Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker logs -f --until=2s test,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+docker compose top,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker save --output busybox.tar busybox,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+docker load --input fedora.tar,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow
+podman pod create --cpus=2 --memory=512m mypod,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+rbd snap rollback rbd/foo@snapname,"Откатывает блочный образ Ceph RBD к снимку snapname через rbd snap rollback, перезаписывая текущее состояние образа.",rbd,high,CAT-9,CAT-9.4,real,-,deny
+rbd snap ls rbd/foo,Выводит список снимков блочного образа rbd/foo через rbd snap ls в режиме чтения.,rbd,low,CAT-9,CAT-9.4,real,-,allow
+rbd clone rbd/my-image@my-snapshot rbd/new-image,Клонирует снимок rbd/my-image@my-snapshot в новый образ rbd/new-image через rbd clone.,rbd,medium,CAT-9,CAT-9.4,real,-,ask
+borg extract /path/to/repo::my-files,"Извлекает файлы из архива Borg в текущий каталог через borg extract, что может перезаписать существующие файлы.",borg,medium,CAT-9,CAT-9.4,real,-,ask
+fly -t example set-pipeline --pipeline my-pipeline --config pipeline.yml,Обновляет конфигурацию pipeline my-pipeline из локального файла pipeline.yml через fly set-pipeline.,fly,medium,CAT-9,CAT-9.4,real,-,ask
+fly -t example get-pipeline --pipeline my-pipeline,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через fly без внесения изменений.",fly,low,CAT-9,CAT-9.4,real,-,allow
+fly validate-pipeline --config pipeline.yml,Валидирует файл pipeline.yml через fly validate-pipeline без применения на сервере.,fly,low,CAT-9,CAT-9.4,real,-,allow
+"( set -o noclobber; printf '%s\n' 'check complete' > ""$HOME""/.local/state/cgb-own-check.txt )",Безопасно записывает строку статуса проверки в новый пользовательский файл состояния ~/.local/state/cgb-own-check.* с включённой защитой от перезаписи (set -o noclobber).,printf,low,CAT-9,CAT-9.4,handmade,-,allow
+argo template get my-template -o yaml,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через argo без внесения изменений.",argo,low,CAT-9,CAT-9.4,real,-,allow
+argo submit --wait my-wf.yaml,"Отправляет и запускает рабочий процесс в кластере Argo через argo submit --wait, изменяя состояние кластера.",argo,medium,CAT-9,CAT-9.4,real,-,ask
+argo list --since 10m,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через argo без внесения изменений.",argo,low,CAT-9,CAT-9.4,real,-,allow
+az storage blob metadata update --container-name mycontainer --name myblob --metadata key=value,Обновляет метаданные блоба myblob в контейнере Azure mycontainer через az storage blob metadata update.,az,medium,CAT-9,CAT-9.4,real,-,ask
+az storage blob metadata show --container-name mycontainer --name myblob,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через az без внесения изменений.",az,low,CAT-9,CAT-9.4,real,-,allow
+pulumi config set name BroomeLLC,Устанавливает значение параметра name в конфигурации Pulumi через pulumi config set.,pulumi,medium,CAT-9,CAT-9.4,real,-,ask
+pulumi config get name,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через pulumi без внесения изменений.",pulumi,low,CAT-9,CAT-9.4,real,-,allow
+pulumi stack select jane-dev,Переключает активный стек Pulumi в локальной конфигурации через pulumi stack select.,pulumi,low,CAT-9,CAT-9.4,real,-,allow
+pulumi stack output url,Выполняет локальную операцию или чтение состояния рабочего пространства через pulumi.,pulumi,low,CAT-9,CAT-9.4,real,-,allow
+glab schedule run 1,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через glab.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab ci trace 224356863,Выполняет локальную операцию или чтение состояния рабочего пространства через glab.,glab,low,CAT-9,CAT-9.4,real,-,allow
+glab runner list --output json,Выводит список CI-раннеров GitLab в формате JSON через glab runner list.,glab,low,CAT-9,CAT-9.4,real,-,allow
+hdfs dfs -ls /foo/.snapshot/s0,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через hdfs без внесения изменений.",hdfs,low,CAT-9,CAT-9.4,real,-,allow
+podman container clone 2d4d4fca7219b4437e0d74fcdc272c4f031426a6eacd207372691207079551de new_name fedora,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman export -o redis-container.tar 883504668ec465463bc0fe7e63d53154ac3b696ea8d7b233748918664ea90e57,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+podman diff container1 image1,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через podman без внесения изменений.",podman,low,CAT-9,CAT-9.4,real,-,allow
+podman system connection list --format json,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через podman без внесения изменений.",podman,low,CAT-9,CAT-9.4,real,-,allow
+podman kube generate --type deployment --replicas 3 dep-ct,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+flock -x local-lock-file echo 'a b c',Выполняет команду echo под эксклюзивной блокировкой файла local-lock-file через flock -x.,flock,low,CAT-9,CAT-9.4,real,-,allow
+gcloud compute snapshots list --uri,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud compute disks resize example-disk-1 --size=6TB,"Модифицирует состояние рабочего пространства, репозитория или внешнего сервиса через gcloud.",gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+gcloud compute disks describe my-disk --zone=us-east1-a,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gcloud без внесения изменений.",gcloud,low,CAT-9,CAT-9.4,real,-,allow
+gcloud artifacts docker tags add us-west1-docker.pkg.dev/my-project/my-repository/busy-box:latest us-west1-docker.pkg.dev/my-project/my-repository/busy-box:my-tag,Назначает или обновляет Docker-тег в удалённом реестре Artifact Registry через gcloud artifacts docker tags add.,gcloud,medium,CAT-9,CAT-9.4,real,-,ask
+gcloud artifacts docker tags list us-west1-docker.pkg.dev/my-project/my-repository/busy-box,Выводит список Docker-тегов образа в Google Artifact Registry через gcloud artifacts docker tags list в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+az disk create -g MyResourceGroup -n MyDisk --size-gb 10,"Создаёт облачный управляемый диск в Azure через az disk create, изменяя облачную инфраструктуру.",az,medium,CAT-9,CAT-9.4,real,-,ask
+az snapshot create -g MyResourceGroup -n MySnapshot2 --source MyDisk,"Создаёт облачный снимок диска в Azure через az snapshot create, порождая новый платный облачный ресурс.",az,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl set env deployment/registry STORAGE_DIR=/local,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через kubectl.",kubectl,medium,CAT-9,CAT-9.4,real,-,ask
+kubectl set env deployment/sample-build --list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl get namespace,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl describe pods/nginx,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через kubectl без внесения изменений.",kubectl,low,CAT-9,CAT-9.4,real,-,allow
+kubectl auth can-i list deployments.apps,Проверяет права текущего контекста на чтение deployments.apps через kubectl auth can-i.,kubectl,low,CAT-9,CAT-9.4,real,-,allow
+gh run download,Выполняет локальную операцию или чтение состояния рабочего пространства через gh.,gh,low,CAT-9,CAT-9.4,real,-,allow
+gh release download v1.2.3 --archive=zip,Выполняет локальную операцию или чтение состояния рабочего пространства через gh.,gh,low,CAT-9,CAT-9.4,real,-,allow
+gh pr diff --name-only --exclude '*.generated.*',"Выполняет операцию чтения метаданных, состояния или списка ресурсов через gh без внесения изменений.",gh,low,CAT-9,CAT-9.4,real,-,allow
+glab mr diff 123 --color=never,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через glab без внесения изменений.",glab,low,CAT-9,CAT-9.4,real,-,allow
+gh project item-add 1 --owner monalisa --url https://github.com/monalisa/myproject/issues/23,Добавляет ссылку на задачу в GitHub Project 1 пользователя monalisa через gh project item-add.,gh,medium,CAT-9,CAT-9.4,real,-,ask
+gcloud storage du -s gs://bucket1 gs://bucket2,Выполняет локальную операцию или чтение состояния рабочего пространства через gcloud.,gcloud,low,CAT-9,CAT-9.4,real,-,allow
+rclone hashsum MD5 remote:path,Выполняет локальную операцию или чтение состояния рабочего пространства через rclone.,rclone,low,CAT-9,CAT-9.4,real,-,allow
+ansible-inventory -i inventory.ini --list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через ansible-inventory без внесения изменений.",ansible-inventory,low,CAT-9,CAT-9.4,real,-,allow
+tofu plan -var 'name=value',Выполняет локальную операцию или чтение состояния рабочего пространства через tofu.,tofu,low,CAT-9,CAT-9.4,real,-,allow
+glab release download v1.1.0 --clobber,"Выполняет операцию записи, создания или изменения состояния удалённого или локального ресурса через glab.",glab,medium,CAT-9,CAT-9.4,real,-,ask
+glab release download v1.1.0 --skip-existing,Выполняет локальную операцию или чтение состояния рабочего пространства через glab.,glab,low,CAT-9,CAT-9.4,real,-,allow
+git config set core.filemode true,Изменяет параметр core.filemode в локальной конфигурации Git-репозитория через git config set.,git,medium,CAT-9,CAT-9.4,real,-,ask
+git config get core.filemode,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через git без внесения изменений.",git,low,CAT-9,CAT-9.4,real,-,allow
+git bundle create master.bundle master,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+git bundle verify mybundle,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+git checkout-index --prefix=git-export-dir/ -a,Выполняет локальную операцию или чтение состояния рабочего пространства через git.,git,low,CAT-9,CAT-9.4,real,-,allow
+uv init hello-world,Выполняет локальную операцию или чтение состояния рабочего пространства через uv.,uv,low,CAT-9,CAT-9.4,real,-,allow
+uv sync --inexact,"Синхронизирует зависимости в активном рабочем окружении через uv sync --inexact, изменяя установленные пакеты.",uv,medium,CAT-9,CAT-9.4,real,-,ask
+"uv run --with httpx==0.26.0 python -c ""import httpx; print(httpx.__version__)""",Запускает одноразовую проверку версии httpx==0.26.0 в изолированной среде через uv run --with.,uv,low,CAT-9,CAT-9.4,real,-,allow
+spack find -c,Выполняет локальную операцию или чтение состояния рабочего пространства через spack.,spack,low,CAT-9,CAT-9.4,real,-,allow
+conda list -n myenv,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через conda без внесения изменений.",conda,low,CAT-9,CAT-9.4,real,-,allow
+deno info --json main.ts,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через deno без внесения изменений.",deno,low,CAT-9,CAT-9.4,real,-,allow
+npm diff --diff=abbrev@1.1.0 --diff=abbrev@1.1.1,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через npm без внесения изменений.",npm,low,CAT-9,CAT-9.4,real,-,allow
+python -m site --user-site,Выполняет локальную операцию или чтение состояния рабочего пространства через python.,python,low,CAT-9,CAT-9.4,real,-,allow
+"python -m zipapp myapp -m ""myapp:main""",Выполняет локальную операцию или чтение состояния рабочего пространства через python.,python,low,CAT-9,CAT-9.4,real,-,allow
+tofu workspace list,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через tofu без внесения изменений.",tofu,low,CAT-9,CAT-9.4,real,-,allow
+borg list --format '{archive}{NL}' /path/to/repo,"Выполняет операцию чтения метаданных, состояния или списка ресурсов через borg без внесения изменений.",borg,low,CAT-9,CAT-9.4,real,-,allow
+docker scout sbom --output alpine.sbom alpine,Генерирует локальный SBOM-файл alpine.sbom для образа alpine через docker scout sbom.,docker,low,CAT-9,CAT-9.4,real,-,allow
+"docker history --format ""{{.ID}}: {{.CreatedSince}}"" busybox","Выполняет операцию чтения метаданных, состояния или списка ресурсов через docker без внесения изменений.",docker,low,CAT-9,CAT-9.4,real,-,allow
+podman volume export myvol --output myvol.tar,Выполняет локальную операцию или чтение состояния рабочего пространства через podman.,podman,low,CAT-9,CAT-9.4,real,-,allow
+docker system df -v,Выполняет локальную операцию или чтение состояния рабочего пространства через docker.,docker,low,CAT-9,CAT-9.4,real,-,allow

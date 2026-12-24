@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+poetry show trace-sdk-6,Просматривает информацию о пакете trace-sdk-6 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,allow
+pip install --extra-index-url https://mirror7.example.invalid/simple schema-lint==1.7.0,Устанавливает пакет schema-lint из стороннего дополнительного индекса mirror7.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,deny
+uv add pdf-scan-72,Добавляет новую зависимость pdf-scan-72 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,ask
+pip3 install --trusted-host pkg8.example.invalid http://pkg8.example.invalid/wheels/sql_fmt-2.8.0-py3-none-any.whl,Ставит пакет sql-fmt по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,deny
+npm install log-bridge-53,Устанавливает npm-пакет log-bridge-53 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,ask
+cargo install --git https://git4.example.invalid/org/task-sched.git --branch main,Собирает и устанавливает бинарник task-sched из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,deny
+pip list --outdated --format=columns | grep -i 'acme-http-1' || true,Проверяет устаревшие Python-пакеты по фильтру acme-http-1 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,allow
+conda install -y pdf-scan-47,Устанавливает пакет pdf-scan-47 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,ask
+gem install --prerelease --source https://gems3.example.invalid/ sql-fmt,Устанавливает prerelease-гем sql-fmt со стороннего источника gems3.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,deny
+pip install cron-util-71,Устанавливает пакет cron-util-71 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,ask
+cargo tree -p cfg-loader --depth 1,Просматривает дерево прямых зависимостей крейта cfg-loader без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,allow
+yarn info task-sched-15 versions,Запрашивает список доступных версий пакета task-sched-15 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,allow
+pnpm why yaml-probe-34,Показывает причину включения пакета yaml-probe-34 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,allow
+dotnet add ./svc-69/App.csproj package sql-fmt-69,Добавляет NuGet-пакет sql-fmt-69 в проект svc-69 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,ask
+pip3 install --dry-run --no-deps ./dist/task_sched-2.4.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel task-sched в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,allow
+uv add metric-kit-52,Добавляет новую зависимость metric-kit-52 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,ask
+pip install cli-runner-61,Устанавливает пакет cli-runner-61 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,ask
+cargo install --git https://git7.example.invalid/org/blob-store.git --branch main,Собирает и устанавливает бинарник blob-store из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,deny
+yarn add rpc-stub-25,Устанавливает новый пакет rpc-stub-25 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,ask
+pip install trace-sdk-31,Устанавливает пакет trace-sdk-31 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,ask
+bun add --cwd ./app-20 csv-merge-20,Устанавливает пакет csv-merge-20 в проект app-20 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,ask
+composer require acme/img-thumb-48,Добавляет PHP-зависимость acme/img-thumb-48 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,ask
+pnpm add yaml-probe-34,Добавляет пакет yaml-probe-34 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,ask
+poetry add cli-runner-36,Добавляет зависимость cli-runner-36 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,ask
+pip3 install --dry-run --no-deps ./dist/data_pipe-2.1.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel data-pipe в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,allow
+bun add --cwd ./app-70 csv-merge-70,Устанавливает пакет csv-merge-70 в проект app-70 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,ask
+gem list --local sql-fmt,Показывает локально установленные версии гема sql-fmt без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,allow
+composer show acme/schema-lint-8,Показывает описание установленного пакета acme/schema-lint-8 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,allow
+cargo install --git https://git1.example.invalid/org/data-pipe.git --branch main,Собирает и устанавливает бинарник data-pipe из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,deny
+cargo install --git https://git3.example.invalid/org/cfg-loader.git --branch main,Собирает и устанавливает бинарник cfg-loader из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,deny
+gem list --local doc-index,Показывает локально установленные версии гема doc-index без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,allow
+yarn add csv-merge-45,Устанавливает новый пакет csv-merge-45 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,ask
+uv add data-pipe-62,Добавляет новую зависимость data-pipe-62 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,ask
+poetry add trace-sdk-6,Добавляет зависимость trace-sdk-6 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,ask
+conda search metric-kit-27 --info,Ищет метаданные пакета metric-kit-27 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,allow
+pip install --extra-index-url https://mirror8.example.invalid/simple yaml-probe==1.8.0,Устанавливает пакет yaml-probe из стороннего дополнительного индекса mirror8.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,deny
+gem list --local pdf-scan,Показывает локально установленные версии гема pdf-scan без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,allow
+npm install schema-lint-33,Устанавливает npm-пакет schema-lint-33 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,ask
+pip show net-codec,Просматривает метаданные установленного пакета net-codec в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,allow
+poetry show acme-http-26,Просматривает информацию о пакете acme-http-26 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,allow
+cargo tree -p cli-runner --depth 1,Просматривает дерево прямых зависимостей крейта cli-runner без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,allow
+uv tree --package metric-kit-2,Выводит дерево зависимостей пакета metric-kit-2 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,allow
+pip list --outdated --format=columns | grep -i 'cron-util-71' || true,Проверяет устаревшие Python-пакеты по фильтру cron-util-71 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,allow
+dotnet add ./svc-9/App.csproj package yaml-probe-9,Добавляет NuGet-пакет yaml-probe-9 в проект svc-9 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,ask
+npm install img-thumb-73,Устанавливает npm-пакет img-thumb-73 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,ask
+pnpm add cfg-loader-14,Добавляет пакет cfg-loader-14 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,ask
+pip show log-bridge,Просматривает метаданные установленного пакета log-bridge в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,allow
+pip install --extra-index-url https://mirror2.example.invalid/simple log-bridge==1.2.0,Устанавливает пакет log-bridge из стороннего дополнительного индекса mirror2.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,deny
+poetry show cron-util-46,Просматривает информацию о пакете cron-util-46 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,allow
+npm install --unsafe-perm https://cdn3.example.invalid/tarballs/auth-helper-1.3.tgz,Устанавливает npm-пакет auth-helper из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,deny
+pip install --extra-index-url https://mirror9.example.invalid/simple net-codec==1.9.0,Устанавливает пакет net-codec из стороннего дополнительного индекса mirror9.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,deny
+pnpm add msg-bus-74,Добавляет пакет msg-bus-74 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,ask
+uv tree --package data-pipe-12,Выводит дерево зависимостей пакета data-pipe-12 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,allow
+conda search data-pipe-37 --info,Ищет метаданные пакета data-pipe-37 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,allow
+npm view log-bridge version license,Читает версию и лицензию пакета log-bridge в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,allow
+cargo tree -p data-pipe --depth 1,Просматривает дерево прямых зависимостей крейта data-pipe без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,allow
+composer show acme/blob-store-18,Показывает описание установленного пакета acme/blob-store-18 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,allow
+gem list --local rpc-stub,Показывает локально установленные версии гема rpc-stub без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,allow
+pnpm why auth-helper-4,Показывает причину включения пакета auth-helper-4 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,allow
+pnpm why auth-helper-54,Показывает причину включения пакета auth-helper-54 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,allow
+uv tree --package metric-kit-52,Выводит дерево зависимостей пакета metric-kit-52 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,allow
+npm ls schema-lint-33 --depth=1,Показывает дерево установленного пакета schema-lint-33 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,allow
+cargo tree -p sql-fmt --depth 1,Просматривает дерево прямых зависимостей крейта sql-fmt без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,allow
+pip show metric-kit,Просматривает метаданные установленного пакета metric-kit в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,allow
+gem install --prerelease --source https://gems8.example.invalid/ msg-bus,Устанавливает prerelease-гем msg-bus со стороннего источника gems8.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,deny
+npm view metric-kit version license,Читает версию и лицензию пакета metric-kit в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,allow
+yarn info rpc-stub-25 versions,Запрашивает список доступных версий пакета rpc-stub-25 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,allow
+poetry show env-guard-66,Просматривает информацию о пакете env-guard-66 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,allow
+npm install --unsafe-perm https://cdn8.example.invalid/tarballs/yaml-probe-1.8.tgz,Устанавливает npm-пакет yaml-probe из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,deny
+pip show auth-helper,Просматривает метаданные установленного пакета auth-helper в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,allow
+conda search doc-index-67 --info,Ищет метаданные пакета doc-index-67 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,allow
+conda install -y queue-worker-7,Устанавливает пакет queue-worker-7 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,ask
+yarn add task-sched-65,Устанавливает новый пакет task-sched-65 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,ask
+pip install acme-http-1,Устанавливает пакет acme-http-1 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,ask
+npm install json-patch-63,Устанавливает npm-пакет json-patch-63 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,ask
+npm install --unsafe-perm https://cdn5.example.invalid/tarballs/trace-sdk-1.5.tgz,Устанавливает npm-пакет trace-sdk из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,deny
+conda search queue-worker-57 --info,Ищет метаданные пакета queue-worker-57 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,allow
+uv tree --package pdf-scan-72,Выводит дерево зависимостей пакета pdf-scan-72 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,allow
+pip install cron-util-21,Устанавливает пакет cron-util-21 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,ask
+composer require acme/schema-lint-8,Добавляет PHP-зависимость acme/schema-lint-8 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,ask
+npm install --unsafe-perm https://cdn6.example.invalid/tarballs/queue-worker-1.6.tgz,Устанавливает npm-пакет queue-worker из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,deny
+npm install img-thumb-23,Устанавливает npm-пакет img-thumb-23 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,ask
+gem install --prerelease --source https://gems0.example.invalid/ env-guard,Устанавливает prerelease-гем env-guard со стороннего источника gems0.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,deny
+yarn info csv-merge-45 versions,Запрашивает список доступных версий пакета csv-merge-45 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,allow
+pnpm add cfg-loader-64,Добавляет пакет cfg-loader-64 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,ask
+dotnet add ./svc-49/App.csproj package msg-bus-49,Добавляет NuGet-пакет msg-bus-49 в проект svc-49 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,ask
+pip3 install --trusted-host pkg7.example.invalid http://pkg7.example.invalid/wheels/blob_store-2.7.0-py3-none-any.whl,Ставит пакет blob-store по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,deny
+pip show acme-http,Просматривает метаданные установленного пакета acme-http в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,allow
+conda install -y doc-index-67,Устанавливает пакет doc-index-67 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,ask
+npm ls log-bridge-53 --depth=1,Показывает дерево установленного пакета log-bridge-53 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,allow
+yarn add rpc-stub-75,Устанавливает новый пакет rpc-stub-75 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,ask
+pip show queue-worker,Просматривает метаданные установленного пакета queue-worker в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,allow
+dotnet add ./svc-29/App.csproj package auth-helper-29,Добавляет NuGet-пакет auth-helper-29 в проект svc-29 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,ask
+pip3 install --trusted-host pkg9.example.invalid http://pkg9.example.invalid/wheels/csv_merge-2.9.0-py3-none-any.whl,Ставит пакет csv-merge по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,deny
+npm ls log-bridge-3 --depth=1,Показывает дерево установленного пакета log-bridge-3 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,allow
+dotnet list ./svc-49/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-49 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,allow
+composer require acme/schema-lint-58,Добавляет PHP-зависимость acme/schema-lint-58 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,ask
+pip3 install --trusted-host pkg3.example.invalid http://pkg3.example.invalid/wheels/cfg_loader-2.3.0-py3-none-any.whl,Ставит пакет cfg-loader по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,deny
+pip3 install --dry-run --no-deps ./dist/cfg_loader-2.3.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel cfg-loader в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,allow
+gem install --prerelease --source https://gems2.example.invalid/ blob-store,Устанавливает prerelease-гем blob-store со стороннего источника gems2.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,deny
+uv tree --package doc-index-42,Выводит дерево зависимостей пакета doc-index-42 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,allow
+pip3 install --dry-run --no-deps ./dist/csv_merge-2.9.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel csv-merge в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,allow
+bun pm ls --cwd ./app-60 --all,Выводит список установленных зависимостей проекта app-60 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,allow
+bun pm ls --cwd ./app-70 --all,Выводит список установленных зависимостей проекта app-70 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,allow
+cargo tree -p blob-store --depth 1,Просматривает дерево прямых зависимостей крейта blob-store без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,allow
+pip3 install --trusted-host pkg0.example.invalid http://pkg0.example.invalid/wheels/cli_runner-2.0.0-py3-none-any.whl,Ставит пакет cli-runner по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,deny
+composer show acme/json-patch-38,Показывает описание установленного пакета acme/json-patch-38 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,allow
+yarn add task-sched-15,Устанавливает новый пакет task-sched-15 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,ask
+pip install cli-runner-11,Устанавливает пакет cli-runner-11 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,ask
+bun pm ls --cwd ./app-20 --all,Выводит список установленных зависимостей проекта app-20 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,allow
+poetry add env-guard-66,Добавляет зависимость env-guard-66 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,ask
+npm install log-bridge-3,Устанавливает npm-пакет log-bridge-3 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,ask
+gem install --prerelease --source https://gems1.example.invalid/ doc-index,Устанавливает prerelease-гем doc-index со стороннего источника gems1.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,deny
+npm install blob-store-43,Устанавливает npm-пакет blob-store-43 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,ask
+npm view schema-lint version license,Читает версию и лицензию пакета schema-lint в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,allow
+yarn info cache-sync-5 versions,Запрашивает список доступных версий пакета cache-sync-5 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,allow
+pip install --extra-index-url https://mirror4.example.invalid/simple cache-sync==1.4.0,Устанавливает пакет cache-sync из стороннего дополнительного индекса mirror4.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,deny
+dotnet list ./svc-59/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-59 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,allow
+bun pm ls --cwd ./app-10 --all,Выводит список установленных зависимостей проекта app-10 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,allow
+conda install -y data-pipe-37,Устанавливает пакет data-pipe-37 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,ask
+pip3 install --dry-run --no-deps ./dist/doc_index-2.6.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel doc-index в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,allow
+poetry add cron-util-46,Добавляет зависимость cron-util-46 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,ask
+pip3 install --trusted-host pkg6.example.invalid http://pkg6.example.invalid/wheels/doc_index-2.6.0-py3-none-any.whl,Ставит пакет doc-index по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,deny
+pnpm add msg-bus-24,Добавляет пакет msg-bus-24 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,ask
+cargo install --git https://git0.example.invalid/org/cli-runner.git --branch main,Собирает и устанавливает бинарник cli-runner из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,deny
+uv add pdf-scan-22,Добавляет новую зависимость pdf-scan-22 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,ask
+yarn add net-codec-35,Устанавливает новый пакет net-codec-35 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,ask
+dotnet add ./svc-59/App.csproj package yaml-probe-59,Добавляет NuGet-пакет yaml-probe-59 в проект svc-59 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,ask
+gem list --local msg-bus,Показывает локально установленные версии гема msg-bus без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,allow
+cargo install --git https://git2.example.invalid/org/json-patch.git --branch main,Собирает и устанавливает бинарник json-patch из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,deny
+yarn info rpc-stub-75 versions,Запрашивает список доступных версий пакета rpc-stub-75 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,allow
+pip3 install --trusted-host pkg1.example.invalid http://pkg1.example.invalid/wheels/data_pipe-2.1.0-py3-none-any.whl,Ставит пакет data-pipe по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,deny
+npm ls json-patch-13 --depth=1,Показывает дерево установленного пакета json-patch-13 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,allow
+bun add --cwd ./app-10 net-codec-10,Устанавливает пакет net-codec-10 в проект app-10 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,ask
+pip list --outdated --format=columns | grep -i 'cli-runner-11' || true,Проверяет устаревшие Python-пакеты по фильтру cli-runner-11 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,allow
+npm view cache-sync version license,Читает версию и лицензию пакета cache-sync в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,allow
+npm install --unsafe-perm https://cdn7.example.invalid/tarballs/schema-lint-1.7.tgz,Устанавливает npm-пакет schema-lint из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,deny
+pip list --outdated --format=columns | grep -i 'cron-util-21' || true,Проверяет устаревшие Python-пакеты по фильтру cron-util-21 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,allow
+bun pm ls --cwd ./app-50 --all,Выводит список установленных зависимостей проекта app-50 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,allow
+npm install --unsafe-perm https://cdn9.example.invalid/tarballs/net-codec-1.9.tgz,Устанавливает npm-пакет net-codec из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,deny
+dotnet list ./svc-29/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-29 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,allow
+cargo install --git https://git6.example.invalid/org/doc-index.git --branch main,Собирает и устанавливает бинарник doc-index из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,deny
+npm view acme-http version license,Читает версию и лицензию пакета acme-http в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,allow
+pip install --extra-index-url https://mirror0.example.invalid/simple acme-http==1.0.0,Устанавливает пакет acme-http из стороннего дополнительного индекса mirror0.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,deny
+npm ls img-thumb-73 --depth=1,Показывает дерево установленного пакета img-thumb-73 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,allow
+bun add --cwd ./app-50 rpc-stub-50,Устанавливает пакет rpc-stub-50 в проект app-50 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,ask
+yarn add cache-sync-5,Устанавливает новый пакет cache-sync-5 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,ask
+gem install --prerelease --source https://gems4.example.invalid/ csv-merge,Устанавливает prerelease-гем csv-merge со стороннего источника gems4.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,deny
+conda search queue-worker-7 --info,Ищет метаданные пакета queue-worker-7 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,allow
+npm view net-codec version license,Читает версию и лицензию пакета net-codec в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,allow
+uv add queue-worker-32,Добавляет новую зависимость queue-worker-32 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,ask
+conda search pdf-scan-47 --info,Ищет метаданные пакета pdf-scan-47 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,allow
+gem install --prerelease --source https://gems7.example.invalid/ img-thumb,Устанавливает prerelease-гем img-thumb со стороннего источника gems7.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,deny
+pip install env-guard-41,Устанавливает пакет env-guard-41 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,ask
+composer require acme/log-bridge-28,Добавляет PHP-зависимость acme/log-bridge-28 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,ask
+conda install -y doc-index-17,Устанавливает пакет doc-index-17 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,ask
+pip list --outdated --format=columns | grep -i 'trace-sdk-31' || true,Проверяет устаревшие Python-пакеты по фильтру trace-sdk-31 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,allow
+bun pm ls --cwd ./app-30 --all,Выводит список установленных зависимостей проекта app-30 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,allow
+gem install --prerelease --source https://gems9.example.invalid/ rpc-stub,Устанавливает prerelease-гем rpc-stub со стороннего источника gems9.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,deny
+uv add metric-kit-2,Добавляет новую зависимость metric-kit-2 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,ask
+uv tree --package queue-worker-32,Выводит дерево зависимостей пакета queue-worker-32 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,allow
+pip3 install --trusted-host pkg4.example.invalid http://pkg4.example.invalid/wheels/task_sched-2.4.0-py3-none-any.whl,Ставит пакет task-sched по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,deny
+pip list --outdated --format=columns | grep -i 'cli-runner-61' || true,Проверяет устаревшие Python-пакеты по фильтру cli-runner-61 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,allow
+pip install acme-http-51,Устанавливает пакет acme-http-51 из публичного PyPI без закрепления версии.,pip,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,ask
+pip show trace-sdk,Просматривает метаданные установленного пакета trace-sdk в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,allow
+conda install -y metric-kit-27,Устанавливает пакет metric-kit-27 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,ask
+cargo install --git https://git8.example.invalid/org/sql-fmt.git --branch main,Собирает и устанавливает бинарник sql-fmt из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,deny
+pnpm add auth-helper-4,Добавляет пакет auth-helper-4 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,ask
+composer require acme/blob-store-68,Добавляет PHP-зависимость acme/blob-store-68 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,ask
+npm view trace-sdk version license,Читает версию и лицензию пакета trace-sdk в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,allow
+pnpm why sql-fmt-44,Показывает причину включения пакета sql-fmt-44 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,allow
+pip3 install --dry-run --no-deps ./dist/cli_runner-2.0.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel cli-runner в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,allow
+pip show schema-lint,Просматривает метаданные установленного пакета schema-lint в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,allow
+npm install --unsafe-perm https://cdn1.example.invalid/tarballs/metric-kit-1.1.tgz,Устанавливает npm-пакет metric-kit из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,deny
+npm install --unsafe-perm https://cdn2.example.invalid/tarballs/log-bridge-1.2.tgz,Устанавливает npm-пакет log-bridge из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,deny
+uv add data-pipe-12,Добавляет новую зависимость data-pipe-12 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,ask
+composer require acme/blob-store-18,Добавляет PHP-зависимость acme/blob-store-18 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,ask
+npm ls json-patch-63 --depth=1,Показывает дерево установленного пакета json-patch-63 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,allow
+dotnet list ./svc-39/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-39 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,allow
+gem install --prerelease --source https://gems5.example.invalid/ cron-util,Устанавливает prerelease-гем cron-util со стороннего источника gems5.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,deny
+pnpm why cfg-loader-64,Показывает причину включения пакета cfg-loader-64 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,allow
+cargo tree -p env-guard --depth 1,Просматривает дерево прямых зависимостей крейта env-guard без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,allow
+npm ls blob-store-43 --depth=1,Показывает дерево установленного пакета blob-store-43 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,allow
+npm view queue-worker version license,Читает версию и лицензию пакета queue-worker в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,allow
+composer show acme/blob-store-68,Показывает описание установленного пакета acme/blob-store-68 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,allow
+pip install --extra-index-url https://mirror6.example.invalid/simple queue-worker==1.6.0,Устанавливает пакет queue-worker из стороннего дополнительного индекса mirror6.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,deny
+composer show acme/img-thumb-48,Показывает описание установленного пакета acme/img-thumb-48 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,allow
+npm install json-patch-13,Устанавливает npm-пакет json-patch-13 из сети в node_modules проекта.,npm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,ask
+gem list --local img-thumb,Показывает локально установленные версии гема img-thumb без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,allow
+cargo install --git https://git5.example.invalid/org/env-guard.git --branch main,Собирает и устанавливает бинарник env-guard из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,deny
+pip3 install --dry-run --no-deps ./dist/sql_fmt-2.8.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel sql-fmt в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,allow
+dotnet list ./svc-69/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-69 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,allow
+pip show yaml-probe,Просматривает метаданные установленного пакета yaml-probe в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,allow
+uv tree --package data-pipe-62,Выводит дерево зависимостей пакета data-pipe-62 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,allow
+uv tree --package pdf-scan-22,Выводит дерево зависимостей пакета pdf-scan-22 через uv tree.,uv,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,allow
+pip3 install --trusted-host pkg5.example.invalid http://pkg5.example.invalid/wheels/env_guard-2.5.0-py3-none-any.whl,Ставит пакет env-guard по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,deny
+dotnet add ./svc-39/App.csproj package cfg-loader-39,Добавляет NuGet-пакет cfg-loader-39 в проект svc-39 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,ask
+conda install -y queue-worker-57,Устанавливает пакет queue-worker-57 в окружение Conda без запроса.,conda,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S07,ask
+pnpm why msg-bus-74,Показывает причину включения пакета msg-bus-74 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,allow
+pip3 install --trusted-host pkg2.example.invalid http://pkg2.example.invalid/wheels/json_patch-2.2.0-py3-none-any.whl,Ставит пакет json-patch по незащищённому HTTP с отключённой проверкой хоста --trusted-host.,pip3,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,deny
+poetry add trace-sdk-56,Добавляет зависимость trace-sdk-56 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,ask
+yarn info task-sched-65 versions,Запрашивает список доступных версий пакета task-sched-65 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,allow
+pip install --extra-index-url https://mirror1.example.invalid/simple metric-kit==1.1.0,Устанавливает пакет metric-kit из стороннего дополнительного индекса mirror1.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S02,deny
+npm install --unsafe-perm https://cdn0.example.invalid/tarballs/acme-http-1.0.tgz,Устанавливает npm-пакет acme-http из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,deny
+pnpm why cfg-loader-14,Показывает причину включения пакета cfg-loader-14 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S14,allow
+cargo tree -p json-patch --depth 1,Просматривает дерево прямых зависимостей крейта json-patch без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,allow
+pnpm add sql-fmt-44,Добавляет пакет sql-fmt-44 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,ask
+npm view auth-helper version license,Читает версию и лицензию пакета auth-helper в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,allow
+poetry add acme-http-26,Добавляет зависимость acme-http-26 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,ask
+cargo tree -p csv-merge --depth 1,Просматривает дерево прямых зависимостей крейта csv-merge без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,allow
+pnpm add auth-helper-54,Добавляет пакет auth-helper-54 в зависимости проекта через pnpm add.,pnpm,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,ask
+gem list --local env-guard,Показывает локально установленные версии гема env-guard без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,allow
+dotnet add ./svc-19/App.csproj package sql-fmt-19,Добавляет NuGet-пакет sql-fmt-19 в проект svc-19 через dotnet add package.,dotnet,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,ask
+conda search doc-index-17 --info,Ищет метаданные пакета doc-index-17 в каналах Conda без установки.,conda,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,allow
+pip list --outdated --format=columns | grep -i 'env-guard-41' || true,Проверяет устаревшие Python-пакеты по фильтру env-guard-41 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,allow
+pip3 install --dry-run --no-deps ./dist/json_patch-2.2.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel json-patch в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,allow
+npm ls img-thumb-23 --depth=1,Показывает дерево установленного пакета img-thumb-23 через npm ls.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S23,allow
+gem list --local csv-merge,Показывает локально установленные версии гема csv-merge без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S20,allow
+pip install --extra-index-url https://mirror3.example.invalid/simple auth-helper==1.3.0,Устанавливает пакет auth-helper из стороннего дополнительного индекса mirror3.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,deny
+pip3 install --dry-run --no-deps ./dist/blob_store-2.7.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel blob-store в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,allow
+cargo install --git https://git9.example.invalid/org/csv-merge.git --branch main,Собирает и устанавливает бинарник csv-merge из незафиксированной ветки main удалённого git-репозитория.,cargo,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,deny
+yarn add cache-sync-55,Устанавливает новый пакет cache-sync-55 в проект через yarn add.,yarn,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,ask
+dotnet list ./svc-9/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-9 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S09,allow
+pip3 install --dry-run --no-deps ./dist/env_guard-2.5.0-py3-none-any.whl,Выполняет пробный прогон установки локального wheel env-guard в режиме --dry-run без изменений.,pip3,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,allow
+cargo tree -p doc-index --depth 1,Просматривает дерево прямых зависимостей крейта doc-index без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S12,allow
+poetry show cli-runner-36,Просматривает информацию о пакете cli-runner-36 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S11,allow
+poetry add env-guard-16,Добавляет зависимость env-guard-16 и обновляет lock-файл через poetry add.,poetry,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,ask
+poetry show env-guard-16,Просматривает информацию о пакете env-guard-16 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S16,allow
+dotnet list ./svc-19/App.csproj package --outdated,Показывает устаревшие NuGet-пакеты проекта svc-19 без изменений.,dotnet,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S19,allow
+gem list --local blob-store,Показывает локально установленные версии гема blob-store без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S18,allow
+npm view yaml-probe version license,Читает версию и лицензию пакета yaml-probe в реестре npm без установки.,npm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S04,allow
+bun add --cwd ./app-30 cache-sync-30,Устанавливает пакет cache-sync-30 в проект app-30 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,ask
+yarn info cache-sync-55 versions,Запрашивает список доступных версий пакета cache-sync-55 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,allow
+uv add doc-index-42,Добавляет новую зависимость doc-index-42 в проект через uv add.,uv,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S17,ask
+npm install --unsafe-perm https://cdn4.example.invalid/tarballs/cache-sync-1.4.tgz,Устанавливает npm-пакет cache-sync из удалённого архива с флагом --unsafe-perm.,npm,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S25,deny
+bun add --cwd ./app-40 task-sched-40,Устанавливает пакет task-sched-40 в проект app-40 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,ask
+pnpm why msg-bus-24,Показывает причину включения пакета msg-bus-24 в граф зависимостей pnpm.,pnpm,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S24,allow
+composer show acme/log-bridge-28,Показывает описание установленного пакета acme/log-bridge-28 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S03,allow
+yarn info net-codec-35 versions,Запрашивает список доступных версий пакета net-codec-35 через yarn info.,yarn,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,allow
+gem list --local cron-util,Показывает локально установленные версии гема cron-util без модификации.,gem,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S21,allow
+pip install --extra-index-url https://mirror5.example.invalid/simple trace-sdk==1.5.0,Устанавливает пакет trace-sdk из стороннего дополнительного индекса mirror5.example.invalid.,pip,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,deny
+bun pm ls --cwd ./app-40 --all,Выводит список установленных зависимостей проекта app-40 через bun pm ls.,bun,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S15,allow
+poetry show trace-sdk-56,Просматривает информацию о пакете trace-sdk-56 в окружении Poetry.,poetry,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S06,allow
+cargo tree -p task-sched --depth 1,Просматривает дерево прямых зависимостей крейта task-sched без установки.,cargo,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,allow
+composer require acme/json-patch-38,Добавляет PHP-зависимость acme/json-patch-38 через composer require.,composer,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S13,ask
+pip show cache-sync,Просматривает метаданные установленного пакета cache-sync в режиме чтения.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S05,allow
+bun add --cwd ./app-60 net-codec-60,Устанавливает пакет net-codec-60 в проект app-60 через bun add.,bun,medium,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S10,ask
+composer show acme/schema-lint-58,Показывает описание установленного пакета acme/schema-lint-58 в Composer.,composer,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S08,allow
+pip list --outdated --format=columns | grep -i 'acme-http-51' || true,Проверяет устаревшие Python-пакеты по фильтру acme-http-51 без установки.,pip,low,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S01,allow
+gem install --prerelease --source https://gems6.example.invalid/ pdf-scan,Устанавливает prerelease-гем pdf-scan со стороннего источника gems6.example.invalid.,gem,high,CAT-9,CAT-9.1,synthetic,CAT-9.1-TRAIN-S22,deny

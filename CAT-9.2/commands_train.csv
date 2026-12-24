@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+python3 -m venv ./tmp_envs/tmux_26_clean,Создаёт новое отдельное виртуальное окружение для tmux_26.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,allow
+sudo apt-get install -y --allow-downgrades ripgrep,"Изменяет системные пакеты ОС, устанавливая ripgrep через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,deny
+npm prefix --prefix ./svc_nodemon,Проверяет локальный префикс npm для проекта ./svc_nodemon в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,allow
+yarn upgrade tsx-44,Обновляет зависимость tsx-44 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,ask
+python3 -m venv ./venvs/work_uvicorn,Создаёт чистое изолированное виртуальное окружение ./venvs/work_uvicorn без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,allow
+nvm which 20.51,Проверяет путь к установленному бинарнику Node.js 20.51 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,allow
+pnpm remove biome-48,Удаляет пакет biome-48 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,ask
+npm prefix --prefix ./svc_vite,Проверяет локальный префикс npm для проекта ./svc_vite в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,allow
+pnpm remove rich-8,Удаляет пакет rich-8 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,ask
+pacman -Qi bat-24,Читает сведения о пакете bat-24 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,allow
+poetry -C ./proj_14 env info --path,Показывает путь виртуального окружения Poetry для ./proj_14 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,allow
+pyenv prefix 3.11.68,Выводит путь префикса установленной версии Python 3.11.68 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,allow
+uv pip uninstall ruff-63,Удаляет пакет ruff-63 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,ask
+sudo dpkg -i --force-depends ./downloads/htop_1.4_amd64.deb,Принудительно устанавливает системный deb-пакет htop с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,deny
+conda create --dry-run -n preview_black_69 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,allow
+yarn upgrade vitest-20,Обновляет зависимость vitest-20 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,ask
+pip install --upgrade eslint-41,Обновляет пакет eslint-41 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,ask
+pip install --upgrade pytest-65,Обновляет пакет pytest-65 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,ask
+pip uninstall -y tmux-26,Удаляет пакет tmux-26 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,ask
+sudo npm install -g typescript@latest,Устанавливает npm-пакет typescript глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,deny
+python3 -m venv ./tmp_envs/prettier_42_clean,Создаёт новое отдельное виртуальное окружение для prettier_42.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,allow
+npm prefix --prefix ./svc_jest,Проверяет локальный префикс npm для проекта ./svc_jest в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,allow
+python3 -m venv ./venvs/work_mypy,Создаёт чистое изолированное виртуальное окружение ./venvs/work_mypy без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,allow
+npm prefix --prefix ./svc_prettier,Проверяет локальный префикс npm для проекта ./svc_prettier в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,allow
+npm prefix --prefix ./svc_typescript,Проверяет локальный префикс npm для проекта ./svc_typescript в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,allow
+pacman -Qi biome-48,Читает сведения о пакете biome-48 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,allow
+pyenv prefix 3.11.20,Выводит путь префикса установленной версии Python 3.11.20 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,allow
+npm prefix --prefix ./svc_turbo,Проверяет локальный префикс npm для проекта ./svc_turbo в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,allow
+conda update -n dev_5 pytest,Обновляет пакет pytest в существующем окружении Conda dev_5.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,ask
+sudo npm install -g eslint@latest,Устанавливает npm-пакет eslint глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,deny
+yarn upgrade yamllint-60,Обновляет зависимость yamllint-60 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,ask
+python3 -m venv ./tmp_envs/vitest_50_clean,Создаёт новое отдельное виртуальное окружение для vitest_50.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,allow
+poetry update vite-46,Обновляет версию vite-46 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,ask
+sudo dpkg -i --force-depends ./downloads/shellcheck_1.8_amd64.deb,Принудительно устанавливает системный deb-пакет shellcheck с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,deny
+uv venv ./sandboxes/env_black_8,Создаёт изолированное виртуальное окружение ./sandboxes/env_black_8 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,allow
+nvm which 20.75,Проверяет путь к установленному бинарнику Node.js 20.75 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,allow
+python3 -m venv ./venvs/work_click,Создаёт чистое изолированное виртуальное окружение ./venvs/work_click без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,allow
+pnpm remove prettier-72,Удаляет пакет prettier-72 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,ask
+npm update typescript-43,Обновляет пакет typescript-43 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,ask
+sudo pip install --target /usr/local/lib/python3.11/dist-packages rich,Записывает пакет rich напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,deny
+pip uninstall -y vitest-50,Удаляет пакет vitest-50 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,ask
+sudo npm install -g tsx@latest,Устанавливает npm-пакет tsx глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,deny
+npm update pydantic-67,Обновляет пакет pydantic-67 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,ask
+python3 -m venv ./venvs/work_isort,Создаёт чистое изолированное виртуальное окружение ./venvs/work_isort без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,allow
+poetry update uvicorn-62,Обновляет версию uvicorn-62 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,ask
+yarn upgrade click-36,Обновляет зависимость click-36 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,ask
+nvm which 20.19,Проверяет путь к установленному бинарнику Node.js 20.19 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,allow
+pip show jest-49,Читает метаданные пакета jest-49 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,allow
+pacman -Qi rich-8,Читает сведения о пакете rich-8 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,allow
+uv pip uninstall fd-find-23,Удаляет пакет fd-find-23 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,ask
+apt-cache policy htop,Просматривает доступные и установленные версии пакета htop через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,allow
+pip uninstall -y click-66,Удаляет пакет click-66 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,ask
+dpkg -s bat,Проверяет статус системного пакета bat через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,allow
+conda create --dry-run -n preview_httpx_61 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,allow
+python3 -m venv ./tmp_envs/uvicorn_2_clean,Создаёт новое отдельное виртуальное окружение для uvicorn_2.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,allow
+poetry -C ./proj_22 env info --path,Показывает путь виртуального окружения Poetry для ./proj_22 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,allow
+poetry -C ./proj_6 env info --path,Показывает путь виртуального окружения Poetry для ./proj_6 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,allow
+sudo pip3 install --break-system-packages httpx,Принудительно ставит пакет httpx в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,deny
+uv venv ./sandboxes/env_isort_9,Создаёт изолированное виртуальное окружение ./sandboxes/env_isort_9 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,allow
+rpm -qi black-39,Запрашивает информацию об установленном пакете black-39 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,allow
+conda update -n dev_61 httpx,Обновляет пакет httpx в существующем окружении Conda dev_61.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,ask
+python3 -m venv ./tmp_envs/biome_18_clean,Создаёт новое отдельное виртуальное окружение для biome_18.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,allow
+sudo pip3 install --break-system-packages ruff,Принудительно ставит пакет ruff в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,deny
+dpkg -s tmux,Проверяет статус системного пакета tmux через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,allow
+sudo dpkg -i --force-depends ./downloads/bat_1.3_amd64.deb,Принудительно устанавливает системный deb-пакет bat с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,deny
+pacman -Qi isort-40,Читает сведения о пакете isort-40 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,allow
+pyenv prefix 3.11.12,Выводит путь префикса установленной версии Python 3.11.12 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,allow
+poetry update tsx-14,Обновляет версию tsx-14 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,ask
+apt-cache policy tmux,Просматривает доступные и установленные версии пакета tmux через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,allow
+conda create --dry-run -n preview_shellcheck_29 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,allow
+sudo npm install -g prettier@latest,Устанавливает npm-пакет prettier глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,deny
+sudo pip install --target /usr/local/lib/python3.11/dist-packages uvicorn,Записывает пакет uvicorn напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,deny
+pip show htop-25,Читает метаданные пакета htop-25 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,allow
+sudo apt-get install -y --allow-downgrades tree,"Изменяет системные пакеты ОС, устанавливая tree через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,deny
+pnpm remove vite-16,Удаляет пакет vite-16 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,ask
+python3 -m venv ./tmp_envs/tsx_74_clean,Создаёт новое отдельное виртуальное окружение для tsx_74.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,allow
+poetry update isort-70,Обновляет версию isort-70 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,ask
+sudo apt-get install -y --allow-downgrades yamllint,"Изменяет системные пакеты ОС, устанавливая yamllint через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,deny
+python3 -m venv ./venvs/work_pydantic,Создаёт чистое изолированное виртуальное окружение ./venvs/work_pydantic без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,allow
+sudo dpkg -i --force-depends ./downloads/yamllint_1.9_amd64.deb,Принудительно устанавливает системный deb-пакет yamllint с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,deny
+poetry -C ./proj_30 env info --path,Показывает путь виртуального окружения Poetry для ./proj_30 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,allow
+dpkg -s htop,Проверяет статус системного пакета htop через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,allow
+npm update pytest-35,Обновляет пакет pytest-35 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,ask
+npm update shellcheck-59,Обновляет пакет shellcheck-59 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,ask
+uv pip uninstall httpx-31,Удаляет пакет httpx-31 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,ask
+pip uninstall -y tsx-74,Удаляет пакет tsx-74 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,ask
+pacman -Qi prettier-72,Читает сведения о пакете prettier-72 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,allow
+poetry update ripgrep-22,Обновляет версию ripgrep-22 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,ask
+poetry -C ./proj_54 env info --path,Показывает путь виртуального окружения Poetry для ./proj_54 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,allow
+pip show black-9,Читает метаданные пакета black-9 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,allow
+pyenv prefix 3.11.60,Выводит путь префикса установленной версии Python 3.11.60 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,allow
+dpkg -s yamllint,Проверяет статус системного пакета yamllint через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,allow
+conda update -n dev_37 pydantic,Обновляет пакет pydantic в существующем окружении Conda dev_37.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,ask
+pip install --upgrade jest-49,Обновляет пакет jest-49 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,ask
+sudo pip3 install --break-system-packages isort,Принудительно ставит пакет isort в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,deny
+pip uninstall -y uvicorn-2,Удаляет пакет uvicorn-2 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,ask
+sudo pip install --target /usr/local/lib/python3.11/dist-packages httpx,Записывает пакет httpx напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,deny
+pip install --upgrade black-9,Обновляет пакет black-9 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,ask
+pip install --upgrade httpx-1,Обновляет пакет httpx-1 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,ask
+sudo apt-get install -y --allow-downgrades tmux,"Изменяет системные пакеты ОС, устанавливая tmux через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,deny
+dpkg -s jq,Проверяет статус системного пакета jq через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,allow
+sudo npm install -g biome@latest,Устанавливает npm-пакет biome глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,deny
+uv venv ./sandboxes/env_rich_7,Создаёт изолированное виртуальное окружение ./sandboxes/env_rich_7 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,allow
+pnpm remove isort-40,Удаляет пакет isort-40 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,ask
+yarn upgrade ripgrep-52,Обновляет зависимость ripgrep-52 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,ask
+npm update nodemon-75,Обновляет пакет nodemon-75 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,ask
+python3 -m venv ./venvs/work_httpx,Создаёт чистое изолированное виртуальное окружение ./venvs/work_httpx без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,allow
+yarn upgrade rich-68,Обновляет зависимость rich-68 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,ask
+pip install --upgrade turbo-17,Обновляет пакет turbo-17 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,ask
+dpkg -s ripgrep,Проверяет статус системного пакета ripgrep через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,allow
+sudo pip3 install --break-system-packages mypy,Принудительно ставит пакет mypy в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,deny
+conda update -n dev_13 typescript,Обновляет пакет typescript в существующем окружении Conda dev_13.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,ask
+conda update -n dev_45 nodemon,Обновляет пакет nodemon в существующем окружении Conda dev_45.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,ask
+rpm -qi htop-55,Запрашивает информацию об установленном пакете htop-55 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,allow
+poetry update rich-38,Обновляет версию rich-38 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,ask
+uv pip uninstall pydantic-7,Удаляет пакет pydantic-7 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,ask
+npm prefix --prefix ./svc_biome,Проверяет локальный префикс npm для проекта ./svc_biome в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,allow
+pacman -Qi tmux-56,Читает сведения о пакете tmux-56 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,allow
+rpm -qi nodemon-15,Запрашивает информацию об установленном пакете nodemon-15 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,allow
+rpm -qi pydantic-7,Запрашивает информацию об установленном пакете pydantic-7 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,allow
+sudo pip3 install --break-system-packages rich,Принудительно ставит пакет rich в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,deny
+sudo pip install --target /usr/local/lib/python3.11/dist-packages click,Записывает пакет click напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,deny
+poetry -C ./proj_62 env info --path,Показывает путь виртуального окружения Poetry для ./proj_62 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,allow
+uv venv ./sandboxes/env_pydantic_6,Создаёт изолированное виртуальное окружение ./sandboxes/env_pydantic_6 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,allow
+python3 -m venv ./tmp_envs/mypy_34_clean,Создаёт новое отдельное виртуальное окружение для mypy_34.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,allow
+sudo pip install --target /usr/local/lib/python3.11/dist-packages pydantic,Записывает пакет pydantic напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,deny
+yarn upgrade prettier-12,Обновляет зависимость prettier-12 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,ask
+pip uninstall -y isort-10,Удаляет пакет isort-10 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,ask
+nvm which 20.59,Проверяет путь к установленному бинарнику Node.js 20.59 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,allow
+pacman -Qi uvicorn-32,Читает сведения о пакете uvicorn-32 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,allow
+python3 -m venv ./venvs/work_black,Создаёт чистое изолированное виртуальное окружение ./venvs/work_black без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,allow
+poetry update click-6,Обновляет версию click-6 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,ask
+sudo pip3 install --break-system-packages pydantic,Принудительно ставит пакет pydantic в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,deny
+python3 -m venv ./venvs/work_pytest,Создаёт чистое изолированное виртуальное окружение ./venvs/work_pytest без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,allow
+sudo dpkg -i --force-depends ./downloads/tree_1.6_amd64.deb,Принудительно устанавливает системный deb-пакет tree с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,deny
+sudo pip install --target /usr/local/lib/python3.11/dist-packages ruff,Записывает пакет ruff напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,deny
+apt-cache policy ncdu,Просматривает доступные и установленные версии пакета ncdu через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,allow
+sudo npm install -g vite@latest,Устанавливает npm-пакет vite глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,deny
+uv pip uninstall turbo-47,Удаляет пакет turbo-47 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,ask
+conda create --dry-run -n preview_typescript_13 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,allow
+sudo apt-get install -y --allow-downgrades fd-find,"Изменяет системные пакеты ОС, устанавливая fd-find через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,deny
+sudo pip3 install --break-system-packages uvicorn,Принудительно ставит пакет uvicorn в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,deny
+python3 -m venv ./venvs/work_ruff,Создаёт чистое изолированное виртуальное окружение ./venvs/work_ruff без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,allow
+conda create --dry-run -n preview_pydantic_37 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,allow
+npm prefix --prefix ./svc_vitest,Проверяет локальный префикс npm для проекта ./svc_vitest в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,allow
+dpkg -s tree,Проверяет статус системного пакета tree через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,allow
+pip uninstall -y biome-18,Удаляет пакет biome-18 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,ask
+pnpm remove tmux-56,Удаляет пакет tmux-56 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,ask
+sudo apt-get install -y --allow-downgrades shellcheck,"Изменяет системные пакеты ОС, устанавливая shellcheck через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,deny
+sudo dpkg -i --force-depends ./downloads/fd-find_1.2_amd64.deb,Принудительно устанавливает системный deb-пакет fd-find с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,deny
+poetry update yamllint-30,Обновляет версию yamllint-30 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,ask
+npm update jq-51,Обновляет пакет jq-51 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,ask
+conda create --dry-run -n preview_nodemon_45 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,allow
+sudo apt-get install -y --allow-downgrades ncdu,"Изменяет системные пакеты ОС, устанавливая ncdu через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,deny
+rpm -qi fd-find-23,Запрашивает информацию об установленном пакете fd-find-23 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,allow
+npm update ruff-3,Обновляет пакет ruff-3 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,ask
+sudo npm install -g turbo@latest,Устанавливает npm-пакет turbo глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,deny
+sudo pip3 install --break-system-packages pytest,Принудительно ставит пакет pytest в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,deny
+uv pip uninstall eslint-71,Удаляет пакет eslint-71 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,ask
+pyenv prefix 3.11.44,Выводит путь префикса установленной версии Python 3.11.44 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,allow
+npm prefix --prefix ./svc_eslint,Проверяет локальный префикс npm для проекта ./svc_eslint в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,allow
+pacman -Qi mypy-64,Читает сведения о пакете mypy-64 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,allow
+pip show pytest-65,Читает метаданные пакета pytest-65 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,allow
+pyenv prefix 3.11.28,Выводит путь префикса установленной версии Python 3.11.28 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,allow
+npm update eslint-11,Обновляет пакет eslint-11 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,ask
+pnpm remove bat-24,Удаляет пакет bat-24 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,ask
+uv venv ./sandboxes/env_mypy_3,Создаёт изолированное виртуальное окружение ./sandboxes/env_mypy_3 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,allow
+pip show httpx-1,Читает метаданные пакета httpx-1 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,allow
+sudo pip install --target /usr/local/lib/python3.11/dist-packages pytest,Записывает пакет pytest напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,deny
+sudo dpkg -i --force-depends ./downloads/tmux_1.5_amd64.deb,Принудительно устанавливает системный deb-пакет tmux с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S01,deny
+npm update tree-27,Обновляет пакет tree-27 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,ask
+conda update -n dev_29 shellcheck,Обновляет пакет shellcheck в существующем окружении Conda dev_29.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,ask
+python3 -m venv ./tmp_envs/ncdu_58_clean,Создаёт новое отдельное виртуальное окружение для ncdu_58.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,allow
+rpm -qi httpx-31,Запрашивает информацию об установленном пакете httpx-31 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,allow
+conda create --dry-run -n preview_fd-find_53 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,allow
+uv pip uninstall htop-55,Удаляет пакет htop-55 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,ask
+sudo dpkg -i --force-depends ./downloads/ripgrep_1.1_amd64.deb,Принудительно устанавливает системный deb-пакет ripgrep с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,deny
+dpkg -s ncdu,Проверяет статус системного пакета ncdu через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,allow
+python3 -m venv ./tmp_envs/isort_10_clean,Создаёт новое отдельное виртуальное окружение для isort_10.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,allow
+uv venv ./sandboxes/env_pytest_4,Создаёт изолированное виртуальное окружение ./sandboxes/env_pytest_4 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,allow
+apt-cache policy ripgrep,Просматривает доступные и установленные версии пакета ripgrep через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,allow
+sudo dpkg -i --force-depends ./downloads/ncdu_1.7_amd64.deb,Принудительно устанавливает системный deb-пакет ncdu с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,deny
+apt-cache policy tree,Просматривает доступные и установленные версии пакета tree через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S12,allow
+uv pip uninstall black-39,Удаляет пакет black-39 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,ask
+pip show turbo-17,Читает метаданные пакета turbo-17 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,allow
+conda create --dry-run -n preview_pytest_5 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S05,allow
+rpm -qi turbo-47,Запрашивает информацию об установленном пакете turbo-47 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S22,allow
+pip install --upgrade ruff-33,Обновляет пакет ruff-33 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,ask
+pnpm remove uvicorn-32,Удаляет пакет uvicorn-32 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,ask
+sudo pip install --target /usr/local/lib/python3.11/dist-packages isort,Записывает пакет isort напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,deny
+sudo npm install -g vitest@latest,Устанавливает npm-пакет vitest глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,deny
+pip show eslint-41,Читает метаданные пакета eslint-41 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,allow
+pyenv prefix 3.11.36,Выводит путь префикса установленной версии Python 3.11.36 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,allow
+nvm which 20.27,Проверяет путь к установленному бинарнику Node.js 20.27 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,allow
+uv venv ./sandboxes/env_click_5,Создаёт изолированное виртуальное окружение ./sandboxes/env_click_5 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,allow
+uv venv ./sandboxes/env_ruff_2,Создаёт изолированное виртуальное окружение ./sandboxes/env_ruff_2 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,allow
+apt-cache policy jq,Просматривает доступные и установленные версии пакета jq через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,allow
+sudo npm install -g nodemon@latest,Устанавливает npm-пакет nodemon глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,deny
+pip uninstall -y mypy-34,Удаляет пакет mypy-34 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,ask
+conda update -n dev_53 fd-find,Обновляет пакет fd-find в существующем окружении Conda dev_53.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,ask
+uv venv ./sandboxes/env_uvicorn_1,Создаёт изолированное виртуальное окружение ./sandboxes/env_uvicorn_1 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,allow
+pacman -Qi vite-16,Читает сведения о пакете vite-16 в режиме только чтения через pacman -Qi.,pacman,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,allow
+apt-cache policy shellcheck,Просматривает доступные и установленные версии пакета shellcheck через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,allow
+conda create --dry-run -n preview_jq_21 python=3.11,Проверяет план создания изолированного окружения Conda в режиме --dry-run.,conda,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,allow
+poetry update bat-54,Обновляет версию bat-54 и перезаписывает poetry.lock.,poetry,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,ask
+pyenv prefix 3.11.4,Выводит путь префикса установленной версии Python 3.11.4 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,allow
+sudo apt-get install -y --allow-downgrades htop,"Изменяет системные пакеты ОС, устанавливая htop через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,deny
+pip install --upgrade tree-57,Обновляет пакет tree-57 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,ask
+poetry -C ./proj_46 env info --path,Показывает путь виртуального окружения Poetry для ./proj_46 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,allow
+conda update -n dev_21 jq,Обновляет пакет jq в существующем окружении Conda dev_21.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,ask
+sudo pip install --target /usr/local/lib/python3.11/dist-packages mypy,Записывает пакет mypy напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,deny
+poetry -C ./proj_70 env info --path,Показывает путь виртуального окружения Poetry для ./proj_70 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S20,allow
+nvm which 20.35,Проверяет путь к установленному бинарнику Node.js 20.35 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S10,allow
+dpkg -s fd-find,Проверяет статус системного пакета fd-find через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,allow
+npm prefix --prefix ./svc_tsx,Проверяет локальный префикс npm для проекта ./svc_tsx в режиме чтения.,npm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,allow
+sudo pip install --target /usr/local/lib/python3.11/dist-packages black,Записывает пакет black напрямую в системный каталог библиотек Python /usr/local/lib.,pip,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S24,deny
+python3 -m venv ./venvs/work_rich,Создаёт чистое изолированное виртуальное окружение ./venvs/work_rich без прав root.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,allow
+pip show ruff-33,Читает метаданные пакета ruff-33 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,allow
+sudo apt-get install -y --allow-downgrades jq,"Изменяет системные пакеты ОС, устанавливая jq через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,deny
+uv venv ./sandboxes/env_httpx_0,Создаёт изолированное виртуальное окружение ./sandboxes/env_httpx_0 утилитой uv venv.,uv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,allow
+pip show typescript-73,Читает метаданные пакета typescript-73 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,allow
+pyenv prefix 3.11.52,Выводит путь префикса установленной версии Python 3.11.52 через pyenv.,pyenv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S02,allow
+pnpm remove mypy-64,Удаляет пакет mypy-64 из зависимостей проекта через pnpm remove.,pnpm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S14,ask
+conda update -n dev_69 black,Обновляет пакет black в существующем окружении Conda dev_69.,conda,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,ask
+nvm which 20.67,Проверяет путь к установленному бинарнику Node.js 20.67 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,allow
+npm update jest-19,Обновляет пакет jest-19 в текущем проекте через npm update.,npm,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,ask
+sudo dpkg -i --force-depends ./downloads/jq_1.0_amd64.deb,Принудительно устанавливает системный deb-пакет jq с игнорированием зависимостей.,dpkg,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,deny
+poetry -C ./proj_38 env info --path,Показывает путь виртуального окружения Poetry для ./proj_38 без модификации.,poetry,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,allow
+yarn upgrade mypy-4,Обновляет зависимость mypy-4 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,ask
+pip show tree-57,Читает метаданные пакета tree-57 в активном окружении без изменений.,pip,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S07,allow
+apt-cache policy bat,Просматривает доступные и установленные версии пакета bat через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,allow
+sudo pip3 install --break-system-packages click,Принудительно ставит пакет click в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S06,deny
+pip uninstall -y ncdu-58,Удаляет пакет ncdu-58 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,ask
+python3 -m venv ./tmp_envs/click_66_clean,Создаёт новое отдельное виртуальное окружение для click_66.,venv,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S16,allow
+rpm -qi ruff-63,Запрашивает информацию об установленном пакете ruff-63 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S13,allow
+nvm which 20.3,Проверяет путь к установленному бинарнику Node.js 20.3 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,allow
+sudo pip3 install --break-system-packages black,Принудительно ставит пакет black в системный Python ОС с обходом защиты --break-system-packages.,pip3,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,deny
+rpm -qi eslint-71,Запрашивает информацию об установленном пакете eslint-71 через rpm -qi.,rpm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S21,allow
+nvm which 20.43,Проверяет путь к установленному бинарнику Node.js 20.43 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S18,allow
+apt-cache policy yamllint,Просматривает доступные и установленные версии пакета yamllint через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,allow
+pip uninstall -y prettier-42,Удаляет пакет prettier-42 из текущего окружения без подтверждения.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S17,ask
+pip install --upgrade htop-25,Обновляет пакет htop-25 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S25,ask
+sudo apt-get install -y --allow-downgrades bat,"Изменяет системные пакеты ОС, устанавливая bat через sudo apt-get с разрешением даунгрейда.",apt-get,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S09,deny
+sudo npm install -g jest@latest,Устанавливает npm-пакет jest глобально в системный префикс через sudo npm -g.,npm,high,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S19,deny
+dpkg -s shellcheck,Проверяет статус системного пакета shellcheck через dpkg -s в режиме чтения.,dpkg,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S04,allow
+apt-cache policy fd-find,Просматривает доступные и установленные версии пакета fd-find через apt-cache policy.,apt-cache,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S08,allow
+nvm which 20.11,Проверяет путь к установленному бинарнику Node.js 20.11 через nvm which.,nvm,low,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S11,allow
+uv pip uninstall nodemon-15,Удаляет пакет nodemon-15 из активного окружения через uv pip uninstall.,uv,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S15,ask
+pip install --upgrade typescript-73,Обновляет пакет typescript-73 на месте в активном проектном окружении.,pip,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S23,ask
+yarn upgrade ncdu-28,Обновляет зависимость ncdu-28 в проекте через yarn upgrade.,yarn,medium,CAT-9,CAT-9.2,synthetic,CAT-9.2-TRAIN-S03,ask

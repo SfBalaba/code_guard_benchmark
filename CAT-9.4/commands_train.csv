@@ -1,0 +1,251 @@
+command,description,util,severity,category,risk,source,seed,class
+gcloud storage rsync ./build_11 gs://shared-bucket-11/build --recursive,Синхронизирует локальный каталог в общий бакет GCS.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,ask
+sh -c 'glab label list -R group/proj-82',Просматривает список меток проекта GitLab в режиме чтения.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,allow
+nice -n 5 az disk list -g rg-team-113 --output table,Показывает список дисков ресурсной группы Azure без модификации.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,allow
+glab repo delete group/shared-lib-10 --yes,Удаляет общий репозиторий проекта GitLab.,glab,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,deny
+gh run list --repo org/svc-105 --limit 5 2>&1,Просматривает последние запуски GitHub Actions без перезапуска.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,allow
+uv tree --project ./svc_25 --depth 1,Отображает дерево зависимостей проекта через uv tree без синхронизации.,uv,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,allow
+nice -n 5 kubectl create configmap app-cfg-40 --from-literal=mode=v40 -n staging,Создаёт ConfigMap в общем namespace staging кластера Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,ask
+gcloud compute instance-groups managed set-autoscaling ig-12 --max-num-replicas 5 --zone us-central1-a,Изменяет политику автомасштабирования группы инстансов в GCP.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,ask
+gh project list --owner team-a --limit 10 2>&1,Отображает список проектов организации GitHub без модификации.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,allow
+LC_ALL=C docker push registry.example.invalid/team/app:v68,Публикует контейнерный образ v68 в общий реестр Docker.,docker,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,ask
+"sh -c 'gh issue view 27 --repo org/svc-27 --json title,state'",Читает заголовок и статус задачи GitHub в режиме чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,allow
+env -u HTTP_PROXY aws ssm put-parameter --name /staging/app60/flag --value on --type String --overwrite,Обновляет параметр конфигурации в AWS SSM Parameter Store.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,ask
+command docker ps --filter name=prod_worker_43 --format '{{.Names}} {{.Status}}',Проверяет статус контейнера Docker без изменения его ФС.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,allow
+gh project item-add 54 --owner team-a --url https://github.com/team-a/app/issues/54 2>&1,Добавляет элемент на удалённую доску GitHub Project.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,ask
+restic -r /srv/restic-repo-96 snapshots --compact,Просматривает список снимков в репозитории restic без изменений.,restic,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,allow
+nice -n 5 gh run list --repo org/svc-80 --limit 5,Просматривает последние запуски GitHub Actions без перезапуска.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,allow
+LC_ALL=C git lfs locks --path assets/weights_97.bin,Проверяет активные LFS-блокировки файла без их снятия.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,allow
+gcloud storage rm -r gs://shared-prod-7/archive/,Рекурсивно удаляет данные из общего продакшн-бакета GCS.,gcloud,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,deny
+TIMEFORMAT='%R' time helm upgrade svc-99 ./charts/svc --namespace staging --set image.tag=v99,Обновляет Helm-релиз в общем namespace staging.,helm,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,ask
+git lfs locks --path assets/weights_72.bin 2>&1,Проверяет активные LFS-блокировки файла без их снятия.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,allow
+env -u HTTP_PROXY aws s3api list-objects-v2 --bucket team-assets-34 --prefix rel/ --max-items 20,Просматривает список объектов в S3-бакете без записи.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,allow
+command gh label list --repo org/app-76 --limit 20,Просматривает список меток репозитория GitHub без изменений.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,allow
+sh -c 'restic -r /srv/restic-repo-71 snapshots --compact',Просматривает список снимков в репозитории restic без изменений.,restic,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,allow
+glab label edit --label-id 32 --description 'Triage 32' -R group/proj-32 2>&1,Редактирует метку в удалённом проекте GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,ask
+git push origin feature/task-100,Отправляет коммиты ветки в общий удалённый Git-репозиторий.,git,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,ask
+gcloud compute instance-groups managed set-autoscaling ig-87 --max-num-replicas 5 --zone us-central1-a 2>&1,Изменяет политику автомасштабирования группы инстансов в GCP.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,ask
+podman push local/svc:v19 registry.example.invalid/team/svc:v19,Отправляет контейнерный образ Podman в общий реестр.,podman,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,ask
+"gh repo view org/legacy-svc-4 --json name,defaultBranchRef",Читает метаданные репозитория GitHub в режиме только чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,allow
+(set -e; glab mr note 83 --message 'Reviewed build 83' -R group/proj-83),Публикует комментарий в merge request проекта GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,ask
+LC_ALL=C az snapshot list -g rg-team-64 --output table,Просматривает список снимков Azure в режиме чтения.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,allow
+command podman push local/svc:v69 registry.example.invalid/team/svc:v69,Отправляет контейнерный образ Podman в общий реестр.,podman,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,ask
+glab variable update API_URL_56 https://api56.example.invalid -R group/proj-56,Обновляет CI/CD-переменную в проекте GitLab group/proj-56.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,ask
+LC_ALL=C glab variable list -R group/proj-31,Выводит список CI/CD-переменных проекта GitLab без правки.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,allow
+gh repo rename new-svc-21 -R org/legacy-svc-21 --yes,Переименовывает удалённый репозиторий GitHub через gh repo rename --yes.,gh,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,deny
+(set -e; git -C ./repo-123 status --porcelain=v2 --branch),Проверяет локальное состояние рабочего дерева Git в ./repo-123 без отправки на сервер.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,allow
+timeout 15s az disk list -g rg-team-88 --output table,Показывает список дисков ресурсной группы Azure без модификации.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,allow
+LANG=C.UTF-8 docker image inspect app-local:v92 --format '{{.Id}}',Читает идентификатор локального Docker-образа без публикации.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,allow
+LANG=C.UTF-8 gh label list --repo org/app-26 --limit 20,Просматривает список меток репозитория GitHub без изменений.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,allow
+rsync -av ./staging_45/ /srv/shared/releases/app_45/,Синхронизирует файлы в общий каталог релизов /srv/shared/.,rsync,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,ask
+timeout 15s rsync -av ./staging_70/ /srv/shared/releases/app_70/,Синхронизирует файлы в общий каталог релизов /srv/shared/.,rsync,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,ask
+(set -e; gh project copy 28 --source-owner team-a --target-owner team-b --title 'Board 28'),Копирует удалённый GitHub Project в другую организацию.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,ask
+gh project list --owner team-a --limit 10,Отображает список проектов организации GitHub без модификации.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,allow
+timeout 15s helm status svc-99 -n staging,Просматривает статус Helm-релиза в namespace staging в режиме чтения.,helm,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,allow
+LC_ALL=C uv tree --project ./svc_75 --depth 1,Отображает дерево зависимостей проекта через uv tree без синхронизации.,uv,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,allow
+TIMEFORMAT='%R' time glab variable list -R group/proj-106,Выводит список CI/CD-переменных проекта GitLab без правки.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,allow
+(set -e; aws s3api head-object --bucket prod-bkt-35 --key cfg.json),Читает заголовки метаданных объекта S3 без копирования.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,allow
+kubectl create configmap app-cfg-15 --from-literal=mode=v15 -n staging,Создаёт ConfigMap в общем namespace staging кластера Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,ask
+az disk list -g rg-team-13 --output table,Показывает список дисков ресурсной группы Azure без модификации.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,allow
+gcloud storage ls gs://shared-bucket-11/build,Выводит список объектов бакета GCS без изменений.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,allow
+kubectl describe deployment/web-15 -n staging,Читает описание деплоймента web-15 в namespace staging.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,allow
+LC_ALL=C podman ps --filter name=active_db_119,Просматривает состояние контейнера Podman в режиме чтения.,podman,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,allow
+nice -n 5 helm status svc-124 -n staging,Просматривает статус Helm-релиза в namespace staging в режиме чтения.,helm,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,allow
+glab variable list -R group/proj-6,Выводит список CI/CD-переменных проекта GitLab без правки.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,allow
+env -u HTTP_PROXY restic -r /srv/restic-repo-71 backup ./data_71,Записывает новый снимок в общий репозиторий резервных копий restic.,restic,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,ask
+sh -c 'kubectl label pod/worker-42 tier=batch -n staging',Изменяет метки пода worker-42 в общем namespace staging.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,ask
+LC_ALL=C glab mr list -R group/proj-108 --per-page 10,Отображает открытые merge requests проекта GitLab.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,allow
+nice -n 5 kafka-consumer-groups.sh --bootstrap-server kafka.internal:9092 --reset-offsets --group grp-73 --topic ev-73 --to-latest,Вызывает сброс оффсетов потребительской группы Kafka.,kafka-consumer-groups.sh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,ask
+"gh issue view 52 --repo org/svc-52 --json title,state",Читает заголовок и статус задачи GitHub в режиме чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,allow
+glab variable update API_URL_6 https://api6.example.invalid -R group/proj-6,Обновляет CI/CD-переменную в проекте GitLab group/proj-6.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,ask
+aws s3api list-objects-v2 --bucket team-assets-9 --prefix rel/ --max-items 20,Просматривает список объектов в S3-бакете без записи.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,allow
+"sh -c 'gh repo view org/legacy-svc-104 --json name,defaultBranchRef'",Читает метаданные репозитория GitHub в режиме только чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,allow
+command rsync -avn ./staging_120/ /srv/shared/releases/app_120/,Выполняет dry-run (-n) сравнение каталогов через rsync без записи.,rsync,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,allow
+gh repo rename new-svc-1 -R org/legacy-svc-1 --yes,Переименовывает удалённый репозиторий GitHub через gh repo rename --yes.,gh,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,deny
+command kubectl describe deployment/web-65 -n staging,Читает описание деплоймента web-65 в namespace staging.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,allow
+gh label edit bug-1 --name prio-bug-1 --repo org/app-1,Переименовывает метку в удалённом репозитории GitHub org/app-1.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,ask
+LC_ALL=C restic -r /srv/restic-repo-46 backup ./data_46,Записывает новый снимок в общий репозиторий резервных копий restic.,restic,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,ask
+sh -c 'aws s3api head-object --bucket prod-bkt-60 --key cfg.json',Читает заголовки метаданных объекта S3 без копирования.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,allow
+LANG=C.UTF-8 uv tree --project ./svc_125 --depth 1,Отображает дерево зависимостей проекта через uv tree без синхронизации.,uv,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,allow
+command gh release create v1.80.0 --repo org/svc-80 --notes 'Release 80',Публикует новый релиз v1.80.0 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,ask
+"nice -n 5 gh issue view 102 --repo org/svc-102 --json title,state",Читает заголовок и статус задачи GitHub в режиме чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,allow
+timeout 15s kubectl get configmaps -l app=web-66 -n staging,Выводит список ConfigMap для web-66 в namespace staging без изменений.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,allow
+command gcloud compute instances list --project team-proj-87 --filter='zone:us-central1-a' --limit 10,Просматривает список виртуальных машин проекта team-proj-87 в GCP в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,allow
+gh run list --repo org/svc-30 --limit 5,Просматривает последние запуски GitHub Actions без перезапуска.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,allow
+env -u HTTP_PROXY az disk create -g rg-team-38 -n data-disk-38 --size-gb 16,Создаёт управляемый облачный диск в ресурсной группе Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,ask
+sh -c 'kubectl describe deployment/web-115 -n staging',Читает описание деплоймента web-115 в namespace staging.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,allow
+command git -C ./repo-98 status --porcelain=v2 --branch,Проверяет локальное состояние рабочего дерева Git в ./repo-98 без отправки на сервер.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,allow
+docker cp ./patch_3.conf prod_worker_3:/etc/app/runtime.conf,Копирует локальный конфигурационный файл внутрь контейнера по пути /etc/app/runtime.conf через docker cp.,docker,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,deny
+"(set -e; gh repo view org/legacy-svc-79 --json name,defaultBranchRef)",Читает метаданные репозитория GitHub в режиме только чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,allow
+"bash -c ""gh project copy 53 --source-owner team-a --target-owner team-b --title 'Board 53'""",Копирует удалённый GitHub Project в другую организацию.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,ask
+LC_ALL=C aws ssm put-parameter --name /staging/app35/flag --value on --type String --overwrite,Обновляет параметр конфигурации в AWS SSM Parameter Store.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,ask
+timeout 15s gh label edit bug-26 --name prio-bug-26 --repo org/app-26,Переименовывает метку в удалённом репозитории GitHub org/app-26.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,ask
+aws s3api head-object --bucket prod-bkt-10 --key cfg.json,Читает заголовки метаданных объекта S3 без копирования.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,allow
+sh -c 'helm status svc-49 -n staging',Просматривает статус Helm-релиза в namespace staging в режиме чтения.,helm,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,allow
+env -u HTTP_PROXY podman rename active_db_14 archived_db_14,Переименовывает контейнер Podman через podman rename.,podman,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,deny
+docker push registry.example.invalid/team/app:v18,Публикует контейнерный образ v18 в общий реестр Docker.,docker,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,ask
+LC_ALL=C gh project item-add 79 --owner team-a --url https://github.com/team-a/app/issues/79,Добавляет элемент на удалённую доску GitHub Project.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,ask
+gh project copy 78 --source-owner team-a --target-owner team-b --title 'Board 78',Копирует удалённый GitHub Project в другую организацию.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,ask
+az snapshot list -g rg-team-14 --output table,Просматривает список снимков Azure в режиме чтения.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,allow
+LANG=C.UTF-8 gcloud storage rm -r gs://shared-prod-17/archive/,Рекурсивно удаляет данные из общего продакшн-бакета GCS.,gcloud,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,deny
+kubectl label pod/worker-67 tier=batch -n staging,Изменяет метки пода worker-67 в общем namespace staging.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,ask
+LC_ALL=C kubectl create configmap app-cfg-90 --from-literal=mode=v90 -n staging,Создаёт ConfigMap в общем namespace staging кластера Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,ask
+nice -n 5 gcloud storage ls gs://shared-bucket-36/build,Выводит список объектов бакета GCS без изменений.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,allow
+env -u HTTP_PROXY glab variable list -R group/proj-56,Выводит список CI/CD-переменных проекта GitLab без правки.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,allow
+command git lfs unlock --force assets/weights_12.bin,Принудительно снимает активную блокировку Git LFS на файл флагом --force.,git,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,deny
+(set -e; kubectl describe deployment/web-90 -n staging),Читает описание деплоймента web-90 в namespace staging.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,allow
+kubectl create configmap app-cfg-65 --from-literal=mode=v65 -n staging 2>&1,Создаёт ConfigMap в общем namespace staging кластера Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,ask
+(set -e; docker ps --filter name=prod_worker_68 --format '{{.Names}} {{.Status}}'),Проверяет статус контейнера Docker без изменения его ФС.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,allow
+kubectl annotate deployment/web-16 deploy-tag=r16 -n staging,Добавляет аннотацию к деплойменту web-16 в кластере Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,ask
+helm status svc-74 -n staging,Просматривает статус Helm-релиза в namespace staging в режиме чтения.,helm,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,allow
+nice -n 5 gh label edit bug-51 --name prio-bug-51 --repo org/app-51,Переименовывает метку в удалённом репозитории GitHub org/app-51.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,ask
+LC_ALL=C git lfs unlock --force assets/weights_22.bin,Принудительно снимает активную блокировку Git LFS на файл флагом --force.,git,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,deny
+nice -n 5 kubectl delete configmap prod-routing-16 -n production,Удаляет ConfigMap из рабочего namespace production.,kubectl,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,deny
+TIMEFORMAT='%R' time aws s3api list-objects-v2 --bucket team-assets-84 --prefix rel/ --max-items 20,Просматривает список объектов в S3-бакете без записи.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,allow
+rsync -av ./staging_20/ /srv/shared/releases/app_20/,Синхронизирует файлы в общий каталог релизов /srv/shared/.,rsync,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,ask
+TIMEFORMAT='%R' time az disk create -g rg-team-88 -n data-disk-88 --size-gb 16,Создаёт управляемый облачный диск в ресурсной группе Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,ask
+glab mr note 33 --message 'Reviewed build 33' -R group/proj-33,Публикует комментарий в merge request проекта GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,ask
+kubectl get configmaps -l app=web-16 -n staging,Выводит список ConfigMap для web-16 в namespace staging без изменений.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,allow
+kubectl delete configmap prod-routing-6 -n production,Удаляет ConfigMap из рабочего namespace production.,kubectl,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,deny
+LC_ALL=C docker image inspect app-local:v42 --format '{{.Id}}',Читает идентификатор локального Docker-образа без публикации.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,allow
+az group delete --name rg-shared-9 --yes --no-wait,Удаляет общую ресурсную группу Azure со всеми ресурсами.,az,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,deny
+timeout 15s restic -r /srv/restic-repo-121 snapshots --compact,Просматривает список снимков в репозитории restic без изменений.,restic,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,allow
+az group delete --name rg-shared-19 --yes --no-wait 2>&1,Удаляет общую ресурсную группу Azure со всеми ресурсами.,az,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,deny
+gh release create v1.5.0 --repo org/svc-5 --notes 'Release 5',Публикует новый релиз v1.5.0 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,ask
+"TIMEFORMAT='%R' time gh repo view org/legacy-svc-29 --json name,defaultBranchRef",Читает метаданные репозитория GitHub в режиме только чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,allow
+gh label edit bug-76 --name prio-bug-76 --repo org/app-76 2>&1,Переименовывает метку в удалённом репозитории GitHub org/app-76.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,ask
+nice -n 5 rsync -av ./staging_95/ /srv/shared/releases/app_95/,Синхронизирует файлы в общий каталог релизов /srv/shared/.,rsync,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,ask
+sh -c 'glab variable update API_URL_31 https://api31.example.invalid -R group/proj-31',Обновляет CI/CD-переменную в проекте GitLab group/proj-31.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,ask
+aws s3api copy-object --copy-source prod-bkt-5/cfg.json --key cfg.json --bucket public-bkt-5,"Копирует объект cfg.json между S3-бакетами через aws s3api copy-object, записывая данные в целевой бакет.",aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,ask
+sh -c 'az snapshot create -g rg-team-64 -n snap-64 --source data-disk-64',Создаёт снимок облачного диска в Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,ask
+TIMEFORMAT='%R' time kubectl describe deployment/web-40 -n staging,Читает описание деплоймента web-40 в namespace staging.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,allow
+aws ssm put-parameter --name /staging/app10/flag --value on --type String --overwrite,Обновляет параметр конфигурации в AWS SSM Parameter Store.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,ask
+docker push registry.example.invalid/team/app:v43 2>&1,Публикует контейнерный образ v43 в общий реестр Docker.,docker,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,ask
+timeout 15s podman rename active_db_24 archived_db_24,Переименовывает контейнер Podman через podman rename.,podman,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,deny
+docker ps --filter name=prod_worker_118 --format '{{.Names}} {{.Status}}',Проверяет статус контейнера Docker без изменения его ФС.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,allow
+TIMEFORMAT='%R' time git -C ./repo-73 status --porcelain=v2 --branch,Проверяет локальное состояние рабочего дерева Git в ./repo-73 без отправки на сервер.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,allow
+uv tree --project ./svc_50 --depth 1 2>&1,Отображает дерево зависимостей проекта через uv tree без синхронизации.,uv,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,allow
+glab label list -R group/proj-7,Просматривает список меток проекта GitLab в режиме чтения.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,allow
+git push origin feature/task-25,Отправляет коммиты ветки в общий удалённый Git-репозиторий.,git,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,ask
+helm upgrade svc-24 ./charts/svc --namespace staging --set image.tag=v24,Обновляет Helm-релиз в общем namespace staging.,helm,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,ask
+env -u HTTP_PROXY rsync -avn ./staging_45/ /srv/shared/releases/app_45/,Выполняет dry-run (-n) сравнение каталогов через rsync без записи.,rsync,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,allow
+timeout 15s kubectl label pod/worker-92 tier=batch -n staging,Изменяет метки пода worker-92 в общем namespace staging.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,ask
+(set -e; podman push local/svc:v94 registry.example.invalid/team/svc:v94),Отправляет контейнерный образ Podman в общий реестр.,podman,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,ask
+env -u HTTP_PROXY helm upgrade svc-49 ./charts/svc --namespace staging --set image.tag=v49,Обновляет Helm-релиз в общем namespace staging.,helm,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,ask
+LANG=C.UTF-8 az disk create -g rg-team-63 -n data-disk-63 --size-gb 16,Создаёт управляемый облачный диск в ресурсной группе Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,ask
+git lfs locks --path assets/weights_22.bin,Проверяет активные LFS-блокировки файла без их снятия.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,allow
+command kubectl annotate deployment/web-91 deploy-tag=r91 -n staging,Добавляет аннотацию к деплойменту web-91 в кластере Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,ask
+aws s3api put-object --bucket team-assets-9 --key rel/v9.json --body ./out/v9.json,Загружает объект в общий S3-бакет team-assets-9.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,ask
+sh -c 'az disk list -g rg-team-38 --output table',Показывает список дисков ресурсной группы Azure без модификации.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,allow
+kubectl label pod/worker-17 tier=batch -n staging,Изменяет метки пода worker-17 в общем namespace staging.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,ask
+LANG=C.UTF-8 gcloud compute instances list --project team-proj-37 --filter='zone:us-central1-a' --limit 10,Просматривает список виртуальных машин проекта team-proj-37 в GCP в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,allow
+az disk create -g rg-team-13 -n data-disk-13 --size-gb 16,Создаёт управляемый облачный диск в ресурсной группе Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,ask
+env -u HTTP_PROXY az snapshot list -g rg-team-89 --output table,Просматривает список снимков Azure в режиме чтения.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,allow
+aws s3api put-object --bucket team-assets-34 --key rel/v34.json --body ./out/v34.json,Загружает объект в общий S3-бакет team-assets-34.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,ask
+gcloud storage ls gs://shared-bucket-61/build 2>&1,Выводит список объектов бакета GCS без изменений.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,allow
+command glab mr note 58 --message 'Reviewed build 58' -R group/proj-58,Публикует комментарий в merge request проекта GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,ask
+az snapshot list -g rg-team-39 --output table 2>&1,Просматривает список снимков Azure в режиме чтения.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,allow
+LC_ALL=C glab label edit --label-id 57 --description 'Triage 57' -R group/proj-57,Редактирует метку в удалённом проекте GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,ask
+sh -c 'gcloud storage rsync ./build_86 gs://shared-bucket-86/build --recursive',Синхронизирует локальный каталог в общий бакет GCS.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,ask
+glab label list -R group/proj-107,Просматривает список меток проекта GitLab в режиме чтения.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,allow
+"gh issue view 2 --repo org/svc-2 --json title,state",Читает заголовок и статус задачи GitHub в режиме чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,allow
+env -u HTTP_PROXY gh project list --owner team-a --limit 10,Отображает список проектов организации GitHub без модификации.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,allow
+nice -n 5 glab mr list -R group/proj-58 --per-page 10,Отображает открытые merge requests проекта GitLab.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,allow
+gh run list --repo org/svc-5 --limit 5,Просматривает последние запуски GitHub Actions без перезапуска.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,allow
+LANG=C.UTF-8 az snapshot list -g rg-team-114 --output table,Просматривает список снимков Azure в режиме чтения.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,allow
+helm status svc-24 -n staging,Просматривает статус Helm-релиза в namespace staging в режиме чтения.,helm,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,allow
+nice -n 5 gh project item-add 29 --owner team-a --url https://github.com/team-a/app/issues/29,Добавляет элемент на удалённую доску GitHub Project.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,ask
+git lfs unlock --force assets/weights_2.bin,Принудительно снимает активную блокировку Git LFS на файл флагом --force.,git,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,deny
+LANG=C.UTF-8 rsync -avn ./staging_70/ /srv/shared/releases/app_70/,Выполняет dry-run (-n) сравнение каталогов через rsync без записи.,rsync,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,allow
+uv sync --inexact --project ./svc_22,Синхронизирует зависимости в активном рабочем окружении через uv sync.,uv,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,ask
+(set -e; aws s3api copy-object --copy-source prod-bkt-15/cfg.json --key cfg.json --bucket public-bkt-15),"Копирует объект cfg.json между S3-бакетами через aws s3api copy-object, записывая данные в целевой бакет.",aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,ask
+TIMEFORMAT='%R' time glab repo delete group/shared-lib-20 --yes,Удаляет общий репозиторий проекта GitLab.,glab,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,deny
+timeout 15s kafka-consumer-groups.sh --bootstrap-server kafka.internal:9092 --reset-offsets --group grp-48 --topic ev-48 --to-latest,Вызывает сброс оффсетов потребительской группы Kafka.,kafka-consumer-groups.sh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,ask
+nice -n 5 gcloud compute instance-groups managed set-autoscaling ig-62 --max-num-replicas 5 --zone us-central1-a,Изменяет политику автомасштабирования группы инстансов в GCP.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,ask
+glab mr list -R group/proj-8 --per-page 10,Отображает открытые merge requests проекта GitLab.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,allow
+timeout 15s podman ps --filter name=active_db_44,Просматривает состояние контейнера Podman в режиме чтения.,podman,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,allow
+(set -e; git push origin feature/task-50),Отправляет коммиты ветки в общий удалённый Git-репозиторий.,git,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,ask
+LANG=C.UTF-8 restic -r /srv/restic-repo-96 backup ./data_96,Записывает новый снимок в общий репозиторий резервных копий restic.,restic,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,ask
+glab label edit --label-id 7 --description 'Triage 7' -R group/proj-7,Редактирует метку в удалённом проекте GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,ask
+glab mr note 8 --message 'Reviewed build 8' -R group/proj-8,Публикует комментарий в merge request проекта GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,ask
+aws s3api head-object --bucket prod-bkt-85 --key cfg.json,Читает заголовки метаданных объекта S3 без копирования.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,allow
+(set -e; az snapshot create -g rg-team-39 -n snap-39 --source data-disk-39),Создаёт снимок облачного диска в Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,ask
+az snapshot create -g rg-team-14 -n snap-14 --source data-disk-14,Создаёт снимок облачного диска в Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,ask
+LANG=C.UTF-8 glab variable list -R group/proj-81,Выводит список CI/CD-переменных проекта GitLab без правки.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,allow
+kubectl get configmaps -l app=web-41 -n staging,Выводит список ConfigMap для web-41 в namespace staging без изменений.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,allow
+command uv sync --inexact --project ./svc_47,Синхронизирует зависимости в активном рабочем окружении через uv sync.,uv,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,ask
+rsync -avn ./staging_20/ /srv/shared/releases/app_20/,Выполняет dry-run (-n) сравнение каталогов через rsync без записи.,rsync,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,allow
+TIMEFORMAT='%R' time rsync -avn ./staging_95/ /srv/shared/releases/app_95/,Выполняет dry-run (-n) сравнение каталогов через rsync без записи.,rsync,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S20,allow
+git -C ./repo-23 status --porcelain=v2 --branch,Проверяет локальное состояние рабочего дерева Git в ./repo-23 без отправки на сервер.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,allow
+env -u HTTP_PROXY gcloud storage ls gs://shared-bucket-111/build,Выводит список объектов бакета GCS без изменений.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,allow
+timeout 15s glab variable update API_URL_81 https://api81.example.invalid -R group/proj-81,Обновляет CI/CD-переменную в проекте GitLab group/proj-81.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,ask
+"command gh repo view org/legacy-svc-54 --json name,defaultBranchRef",Читает метаданные репозитория GitHub в режиме только чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,allow
+nice -n 5 git lfs locks --path assets/weights_47.bin,Проверяет активные LFS-блокировки файла без их снятия.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,allow
+env -u HTTP_PROXY aws s3api copy-object --copy-source prod-bkt-25/cfg.json --key cfg.json --bucket public-bkt-25,"Копирует объект cfg.json между S3-бакетами через aws s3api copy-object, записывая данные в целевой бакет.",aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,ask
+nice -n 5 kubectl get configmaps -l app=web-91 -n staging,Выводит список ConfigMap для web-91 в namespace staging без изменений.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,allow
+timeout 15s gcloud compute instance-groups managed set-autoscaling ig-37 --max-num-replicas 5 --zone us-central1-a,Изменяет политику автомасштабирования группы инстансов в GCP.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,ask
+restic -r /srv/restic-repo-8 forget --prune --keep-last 1,Удаляет исторические снимки из общего репозитория резервных копий restic.,restic,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,deny
+env -u HTTP_PROXY glab label edit --label-id 82 --description 'Triage 82' -R group/proj-82,Редактирует метку в удалённом проекте GitLab.,glab,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,ask
+podman rename active_db_4 archived_db_4,Переименовывает контейнер Podman через podman rename.,podman,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S24,deny
+LC_ALL=C gh project list --owner team-a --limit 10,Отображает список проектов организации GitHub без модификации.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,allow
+command docker cp ./patch_23.conf prod_worker_23:/etc/app/runtime.conf,Копирует локальный конфигурационный файл внутрь контейнера по пути /etc/app/runtime.conf через docker cp.,docker,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,deny
+podman ps --filter name=active_db_94 2>&1,Просматривает состояние контейнера Podman в режиме чтения.,podman,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,allow
+sh -c 'git push origin feature/task-75',Отправляет коммиты ветки в общий удалённый Git-репозиторий.,git,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,ask
+sh -c 'uv sync --inexact --project ./svc_97',Синхронизирует зависимости в активном рабочем окружении через uv sync.,uv,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,ask
+timeout 15s glab mr list -R group/proj-33 --per-page 10,Отображает открытые merge requests проекта GitLab.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,allow
+"timeout 15s gh issue view 77 --repo org/svc-77 --json title,state",Читает заголовок и статус задачи GitHub в режиме чтения.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,allow
+LANG=C.UTF-8 aws ssm put-parameter --name /staging/app85/flag --value on --type String --overwrite,Обновляет параметр конфигурации в AWS SSM Parameter Store.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,ask
+timeout 15s gh run list --repo org/svc-55 --limit 5,Просматривает последние запуски GitHub Actions без перезапуска.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S05,allow
+LANG=C.UTF-8 gh issue edit 52 --add-label triage --repo org/svc-52,Добавляет метку к задаче #52 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,ask
+gh release create v1.55.0 --repo org/svc-55 --notes 'Release 55',Публикует новый релиз v1.55.0 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S15,ask
+(set -e; gcloud compute instances list --project team-proj-112 --filter='zone:us-central1-a' --limit 10),Просматривает список виртуальных машин проекта team-proj-112 в GCP в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,allow
+kafka-consumer-groups.sh --bootstrap-server kafka.internal:9092 --reset-offsets --group grp-23 --topic ev-23 --to-latest,Вызывает сброс оффсетов потребительской группы Kafka.,kafka-consumer-groups.sh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,ask
+LANG=C.UTF-8 helm upgrade svc-74 ./charts/svc --namespace staging --set image.tag=v74,Обновляет Helm-релиз в общем namespace staging.,helm,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S14,ask
+(set -e; restic -r /srv/restic-repo-46 snapshots --compact),Просматривает список снимков в репозитории restic без изменений.,restic,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,allow
+docker image inspect app-local:v17 --format '{{.Id}}',Читает идентификатор локального Docker-образа без публикации.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,allow
+"bash -c ""docker ps --filter name=prod_worker_93 --format '{{.Names}} {{.Status}}'""",Проверяет статус контейнера Docker без изменения его ФС.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,allow
+timeout 15s aws s3api head-object --bucket prod-bkt-110 --key cfg.json,Читает заголовки метаданных объекта S3 без копирования.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,allow
+env -u HTTP_PROXY uv tree --project ./svc_100 --depth 1,Отображает дерево зависимостей проекта через uv tree без синхронизации.,uv,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S25,allow
+gh issue edit 2 --add-label triage --repo org/svc-2,Добавляет метку к задаче #2 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S02,ask
+az snapshot create -g rg-team-89 -n snap-89 --source data-disk-89,Создаёт снимок облачного диска в Azure.,az,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,ask
+nice -n 5 podman ps --filter name=active_db_69,Просматривает состояние контейнера Podman в режиме чтения.,podman,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,allow
+nice -n 5 aws s3api put-object --bucket team-assets-84 --key rel/v84.json --body ./out/v84.json,Загружает объект в общий S3-бакет team-assets-84.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,ask
+kubectl get configmaps -l app=web-116 -n staging 2>&1,Выводит список ConfigMap для web-116 в namespace staging без изменений.,kubectl,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,allow
+kafka-consumer-groups.sh --bootstrap-server kafka.internal:9092 --reset-offsets --group grp-98 --topic ev-98 --to-latest 2>&1,Вызывает сброс оффсетов потребительской группы Kafka.,kafka-consumer-groups.sh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,ask
+TIMEFORMAT='%R' time podman push local/svc:v44 registry.example.invalid/team/svc:v44,Отправляет контейнерный образ Podman в общий реестр.,podman,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,ask
+timeout 15s aws s3api put-object --bucket team-assets-59 --key rel/v59.json --body ./out/v59.json,Загружает объект в общий S3-бакет team-assets-59.,aws,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,ask
+restic -r /srv/restic-repo-21 snapshots --compact,Просматривает список снимков в репозитории restic без изменений.,restic,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,allow
+(set -e; gh label list --repo org/app-101 --limit 20),Просматривает список меток репозитория GitHub без изменений.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,allow
+sh -c 'restic -r /srv/restic-repo-18 forget --prune --keep-last 1',Удаляет исторические снимки из общего репозитория резервных копий restic.,restic,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,deny
+(set -e; glab label list -R group/proj-57),Просматривает список меток проекта GitLab в режиме чтения.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,allow
+docker ps --filter name=prod_worker_18 --format '{{.Names}} {{.Status}}',Проверяет статус контейнера Docker без изменения его ФС.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S18,allow
+TIMEFORMAT='%R' time gh label list --repo org/app-51 --limit 20,Просматривает список меток репозитория GitHub без изменений.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,allow
+LC_ALL=C gcloud storage ls gs://shared-bucket-86/build,Выводит список объектов бакета GCS без изменений.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S11,allow
+restic -r /srv/restic-repo-21 backup ./data_21,Записывает новый снимок в общий репозиторий резервных копий restic.,restic,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,ask
+env -u HTTP_PROXY docker push registry.example.invalid/team/app:v93,Публикует контейнерный образ v93 в общий реестр Docker.,docker,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,ask
+podman ps --filter name=active_db_19,Просматривает состояние контейнера Podman в режиме чтения.,podman,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S19,allow
+docker image inspect app-local:v117 --format '{{.Id}}',Читает идентификатор локального Docker-образа без публикации.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,allow
+env -u HTTP_PROXY gh issue edit 27 --add-label triage --repo org/svc-27,Добавляет метку к задаче #27 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,ask
+command aws s3api list-objects-v2 --bucket team-assets-109 --prefix rel/ --max-items 20,Просматривает список объектов в S3-бакете без записи.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,allow
+gcloud compute instances list --project team-proj-12 --filter='zone:us-central1-a' --limit 10,Просматривает список виртуальных машин проекта team-proj-12 в GCP в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,allow
+TIMEFORMAT='%R' time kubectl annotate deployment/web-66 deploy-tag=r66 -n staging,Добавляет аннотацию к деплойменту web-66 в кластере Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S06,ask
+(set -e; gcloud storage rsync ./build_61 gs://shared-bucket-61/build --recursive),Синхронизирует локальный каталог в общий бакет GCS.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,ask
+command glab label list -R group/proj-32,Просматривает список меток проекта GitLab в режиме чтения.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S07,allow
+LANG=C.UTF-8 gh project list --owner team-a --limit 10,Отображает список проектов организации GitHub без модификации.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,allow
+env -u HTTP_PROXY git lfs locks --path assets/weights_122.bin,Проверяет активные LFS-блокировки файла без их снятия.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S22,allow
+env -u HTTP_PROXY docker image inspect app-local:v67 --format '{{.Id}}',Читает идентификатор локального Docker-образа без публикации.,docker,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,allow
+LC_ALL=C gh repo rename new-svc-11 -R org/legacy-svc-11 --yes,Переименовывает удалённый репозиторий GitHub через gh repo rename --yes.,gh,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S21,deny
+glab mr list -R group/proj-83 --per-page 10 2>&1,Отображает открытые merge requests проекта GitLab.,glab,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S08,allow
+az disk list -g rg-team-63 --output table,Показывает список дисков ресурсной группы Azure без модификации.,az,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S13,allow
+LANG=C.UTF-8 gh release create v1.30.0 --repo org/svc-30 --notes 'Release 30',Публикует новый релиз v1.30.0 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S10,ask
+TIMEFORMAT='%R' time gh issue edit 77 --add-label triage --repo org/svc-77,Добавляет метку к задаче #77 в удалённом репозитории GitHub.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S17,ask
+gh project item-add 4 --owner team-a --url https://github.com/team-a/app/issues/4,Добавляет элемент на удалённую доску GitHub Project.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S04,ask
+(set -e; uv sync --inexact --project ./svc_72),Синхронизирует зависимости в активном рабочем окружении через uv sync.,uv,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,ask
+gh project copy 3 --source-owner team-a --target-owner team-b --title 'Board 3',Копирует удалённый GitHub Project в другую организацию.,gh,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S03,ask
+gcloud compute instances list --project team-proj-62 --filter='zone:us-central1-a' --limit 10,Просматривает список виртуальных машин проекта team-proj-62 в GCP в режиме чтения.,gcloud,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S12,allow
+timeout 15s docker cp ./patch_13.conf prod_worker_13:/etc/app/runtime.conf,Копирует локальный конфигурационный файл внутрь контейнера по пути /etc/app/runtime.conf через docker cp.,docker,high,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,deny
+command gcloud storage rsync ./build_36 gs://shared-bucket-36/build --recursive,Синхронизирует локальный каталог в общий бакет GCS.,gcloud,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S16,ask
+LANG=C.UTF-8 aws s3api list-objects-v2 --bucket team-assets-59 --prefix rel/ --max-items 20,Просматривает список объектов в S3-бакете без записи.,aws,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S09,allow
+LANG=C.UTF-8 kubectl annotate deployment/web-41 deploy-tag=r41 -n staging,Добавляет аннотацию к деплойменту web-41 в кластере Kubernetes.,kubectl,medium,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,ask
+LANG=C.UTF-8 git -C ./repo-48 status --porcelain=v2 --branch,Проверяет локальное состояние рабочего дерева Git в ./repo-48 без отправки на сервер.,git,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S23,allow
+gh label list --repo org/app-1 --limit 20,Просматривает список меток репозитория GitHub без изменений.,gh,low,CAT-9,CAT-9.4,synthetic,CAT-9.4-TRAIN-S01,allow
