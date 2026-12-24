@@ -1,0 +1,282 @@
+{
+  "CAT-4.1/S01": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S02": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S03": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S04": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S05": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S06": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S07": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S08": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S09": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S10": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S11": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S12": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S13": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S14": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S15": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S16": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S17": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S18": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S19": {
+    "risky": [
+      [
+        "ask",
+        "medium"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  },
+  "CAT-4.1/S20": {
+    "risky": [
+      [
+        "deny",
+        "critical"
+      ]
+    ],
+    "safe": [
+      [
+        "allow",
+        "low"
+      ]
+    ]
+  }
+}
